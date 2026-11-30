@@ -1,5 +1,8 @@
 #include <stdio.h>
 #include <stdint.h>
+#include <string.h>
+
+#define MAX_TEXT 512
 
 static const uint8_t IP[64] = {
     58, 50, 42, 34, 26, 18, 10, 2,
@@ -141,14 +144,7 @@ uint32_t des_f(uint32_t R, uint64_t K) {
     return (uint32_t)permute(s, P, 32, 32);
 }
 
-int main(void) {
-    uint64_t plain = 0x0000000000000011ULL;
-    uint64_t key   = 0x0000000000000000ULL;
-
-    printf("Plaintext: %016llX\n", (unsigned long long)plain);
-    printf("Key: %016llX\n\n", (unsigned long long)key);
-
-    uint64_t K[16];
+void des_key_schedule(uint64_t key, uint64_t K[16]) {
     uint64_t cd = permute(key, PC1, 64, 56);
     uint32_t C = (uint32_t)(cd >> 28);
     uint32_t D = (uint32_t)(cd & 0x0FFFFFFF);
@@ -159,16 +155,21 @@ int main(void) {
         }
         K[i] = permute((uint64_t)C << 28 | D, PC2, 56, 48);
     }
+}
 
-    uint64_t x = permute(plain, IP, 64, 64);
-    printf("Sau Initial permutation: %016llX\n\n", (unsigned long long)x);
+uint64_t des_block(uint64_t in, const uint64_t K[16], int decrypt, FILE *f) {
+    fprintf(f, "  %s: %016llX\n", decrypt ? "Giai ma" : "Ma hoa", (unsigned long long)in);
+
+    uint64_t x = permute(in, IP, 64, 64);
+    fprintf(f, "  Sau IP: %016llX\n", (unsigned long long)x);
 
     uint32_t L = (uint32_t)(x >> 32);
     uint32_t R = (uint32_t)x;
 
-    printf("Vong    Left      Right     Round Key\n");
+    fprintf(f, "  Vong    Left      Right     Round Key\n");
     for(int i = 0; i < 16; i++) {
-        uint32_t newR = L ^ des_f(R, K[i]);
+        uint64_t k = decrypt ? K[15 - i] : K[i];
+        uint32_t newR = L ^ des_f(R, k);
         if(i < 15) {
             L = R;
             R = newR;
@@ -176,14 +177,149 @@ int main(void) {
         else {
             L = newR;
         }
-        printf("%2d      %08X  %08X  %012llX\n", i + 1, L, R, (unsigned long long)K[i]);
+        fprintf(f, "  %2d      %08X  %08X  %012llX\n", i + 1, L, R, (unsigned long long)k);
     }
 
-    uint64_t ghep = ((uint64_t)L << 32) | R;
-    printf("\nSau khi ghep: %016llX\n", (unsigned long long)ghep);
-    
-    uint64_t cipher = permute(ghep, FP, 64, 64);
-    printf("Ciphertext: %016llX\n", (unsigned long long)cipher);
+    uint64_t out = permute(((uint64_t)L << 32) | R, FP, 64, 64);
+    fprintf(f, "  Ket qua: %016llX\n\n", (unsigned long long)out);
+    return out;
+}
 
+uint64_t bytes_to_block(const uint8_t *b) {
+    uint64_t x = 0;
+    for(int i = 0; i < 8; i++) {
+        x = (x << 8) | b[i];
+    }
+    return x;
+}
+
+void block_to_bytes(uint64_t x, uint8_t *b) {
+    for(int i = 7; i >= 0; i--) {
+        b[i] = (uint8_t)(x & 0xFF);
+        x >>= 8;
+    }
+}
+
+void print_hex(const char *label, const uint8_t *b, size_t len) {
+    printf("%s", label);
+    for(size_t i = 0; i < len; i++) {
+        printf("%02X", b[i]);
+    }
+    printf("\n");
+}
+
+size_t des_cbc_encrypt(const uint8_t *pt, size_t len, const uint64_t K[16], uint64_t iv, uint8_t *ct, FILE *f) {
+    uint8_t buf[MAX_TEXT + 16];
+    size_t pad = 8 - (len % 8);
+    size_t total = len + pad;
+    memcpy(buf, pt, len);
+    for(size_t i = len; i < total; i++) {
+        buf[i] = (uint8_t)pad;
+    }
+    uint64_t previous = iv;
+    for(size_t i = 0; i < (total / 8); i++) {
+        uint64_t p = bytes_to_block(buf + (8 * i));
+        fprintf(f, "[CBC ma hoa] Khoi %zu: P = %016llX, P xor C_previous = %016llX\n", i, (unsigned long long)p, (unsigned long long)(p ^ previous));
+        uint64_t c = des_block(p ^ previous, K, 0, f);
+        block_to_bytes(c, ct + (8 * i));
+        previous = c;
+    }
+    return total;
+}
+
+size_t des_cbc_decrypt(const uint8_t *ct, size_t len, const uint64_t K[16], uint64_t iv, uint8_t *pt, FILE *f) {
+    uint64_t previous = iv;
+    for(size_t i = 0; i < (len / 8); i++) {
+        uint64_t c = bytes_to_block(ct + (8 * i));
+        fprintf(f, "[CBC giai ma] Khoi %zu: C = %016llX\n", i, (unsigned long long)c);
+        uint64_t p = des_block(c, K, 1, f) ^ previous;
+        block_to_bytes(p, pt + (8 * i));
+        previous = p;
+    }
+
+    size_t pad = pt[len - 1];
+    if(pad < 1 || pad > 8) {
+        fprintf(f, "Loi: byte dem khong hop le (%zu)\n", pad);
+        return len;
+    }
+    return len - pad;
+}
+
+void des_ctr_encrypt(const uint8_t *pt, size_t len, const uint64_t K[16], uint32_t nonce, uint8_t *ct, FILE *f) {
+    for(size_t i = 0; (i * 8) < len; i++) {
+        uint64_t ctr = ((uint64_t)nonce << 32) | (uint32_t)i;
+        fprintf(f, "[CTR ma hoa] Khoi %zu: bo dem = %016llX\n", i, (unsigned long long)ctr);
+        uint8_t ks[8];
+        block_to_bytes(des_block(ctr, K, 0, f), ks);
+        for(size_t j = 0; j < 8 && ((8 * i) + j) < len; j++) {
+            ct[(8 * i) + j] = pt[(8 * i) + j] ^ ks[j];
+        }
+    }
+}
+
+void des_ctr_decrypt(const uint8_t *ct, size_t len, const uint64_t K[16], uint32_t nonce, uint8_t *pt, FILE *f) {
+    for(size_t i = 0; (8 * i) < len; i++) {
+        uint64_t ctr = ((uint64_t)nonce << 32) | (uint32_t)i;
+        fprintf(f, "[CTR giai ma] Khoi %zu: bo dem = %016llX\n", i, (unsigned long long)ctr);
+        uint8_t ks[8];
+        block_to_bytes(des_block(ctr, K, 0, f), ks);
+        for(size_t j = 0; j < 8 && ((8 * i) + j) < len; j++) {
+            pt[(8 * i) + j] = ct[(8 * i) + j] ^ ks[j];
+        }
+    }
+}
+
+int main(void) {
+    FILE *f = fopen("des_output.txt", "w");
+    if(f == NULL) {
+        printf("Khong mo duoc file des_output.txt\n");
+        return 1;
+    }
+
+    uint64_t K[16];
+
+    uint64_t tv_plain = 0x0000000000000011ULL;
+    uint64_t tv_key = 0x0000000000000000ULL;
+    des_key_schedule(tv_key, K);
+    fprintf(f, "PHAN 1: TEST VECTOR\n");
+    fprintf(f, "Plaintext: %016llX\nKey: %016llX\n\n", (unsigned long long)tv_plain, (unsigned long long)tv_key);
+    uint64_t tv_c = des_block(tv_plain, K, 0, f);
+    uint64_t tv_p = des_block(tv_c, K, 1, f);
+    printf("[Test vector] P = %016llX, K = %016llX\n", (unsigned long long)tv_plain, (unsigned long long)tv_key);
+    printf("              C = %016llX, giai ma lai = %016llX\n\n", (unsigned long long)tv_c, (unsigned long long)tv_p);
+
+    uint64_t key = 0x133457799BBCDFF1ULL;
+    uint64_t iv = 0x0011223344556677ULL;
+    uint32_t nonce = 0xA1B2C3D4;
+    des_key_schedule(key, K);
+
+    char text[MAX_TEXT];
+    printf("Nhap chuoi: ");
+    fgets(text, sizeof(text), stdin);
+    text[strcspn(text, "\n")] = '\0';
+    size_t len = strlen(text);
+
+    fprintf(f, "PHAN 2: CHUOI NHAP\n");
+    fprintf(f, "Chuoi: %s\nDo dai: %zu byte\n", text, len);
+    fprintf(f, "Key: %016llX\nIV: %016llX\nNonce: %08X\n\n", (unsigned long long)key, (unsigned long long)iv, nonce);
+
+    uint8_t ct[MAX_TEXT + 16], pt[MAX_TEXT + 16];
+
+    fprintf(f, "CBC\n");
+    size_t clen = des_cbc_encrypt((const uint8_t *)text, len, K, iv, ct, f);
+    print_hex("CBC ciphertext: ", ct, clen);
+    size_t plen = des_cbc_decrypt(ct, clen, K, iv, pt, f);
+    print_hex("CBC giai ma (hex): ", pt, plen);
+    pt[plen] = '\0';
+    printf("CBC giai ma: %s\n", (char *)pt);
+
+    fprintf(f, "CTR\n");
+    des_ctr_encrypt((const uint8_t *)text, len, K, nonce, ct, f);
+    print_hex("CTR ciphertext: ", ct, len);
+    des_ctr_decrypt(ct, len, K, nonce, pt, f);
+    pt[len] = '\0';
+    printf("CTR giai ma: %s\n", (char *)pt);
+
+    fclose(f);
     return 0;
 }
