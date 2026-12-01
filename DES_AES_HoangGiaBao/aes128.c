@@ -1,12 +1,17 @@
 #include <stdio.h>
 #include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
 
+#define AES_BLOCK_SIZE  16
 #define SO_TU_KHOI_NB   4
 #define SO_TU_KHOA_NK   4
 #define SO_VONG_NR      10
 
-// Bảng S-box chuẩn AES
+/* =========================================================================
+ * PHẦN 1: CÁC BẢNG HẰNG SỐ CHUẨN FIPS 197 CỦA THUẬT TOÁN AES-128
+ * ========================================================================= */
+
 static const uint8_t HOP_S[256] = {
     0x63, 0x7C, 0x77, 0x7B, 0xF2, 0x6B, 0x6F, 0xC5, 0x30, 0x01, 0x67, 0x2B, 0xFE, 0xD7, 0xAB, 0x76,
     0xCA, 0x82, 0xC9, 0x7D, 0xFA, 0x59, 0x47, 0xF0, 0xAD, 0xD4, 0xA2, 0xAF, 0x9C, 0xA4, 0x72, 0xC0,
@@ -26,7 +31,6 @@ static const uint8_t HOP_S[256] = {
     0x8C, 0xA1, 0x89, 0x0D, 0xBF, 0xE6, 0x42, 0x68, 0x41, 0x99, 0x2D, 0x0F, 0xB0, 0x54, 0xBB, 0x16
 };
 
-// Bảng InvS-box dùng cho giải mã
 static const uint8_t HOP_S_NGUOC[256] = {
     0x52, 0x09, 0x6A, 0xD5, 0x30, 0x36, 0xA5, 0x38, 0xBF, 0x40, 0xA3, 0x9E, 0x81, 0xF3, 0xD7, 0xFB,
     0x7C, 0xE3, 0x39, 0x82, 0x9B, 0x2F, 0xFF, 0x87, 0x34, 0x8E, 0x43, 0x44, 0xC4, 0xDE, 0xE9, 0xCB,
@@ -46,43 +50,14 @@ static const uint8_t HOP_S_NGUOC[256] = {
     0x17, 0x2B, 0x04, 0x7E, 0xBA, 0x77, 0xD6, 0x26, 0xE1, 0x69, 0x14, 0x63, 0x55, 0x21, 0x0C, 0x7D
 };
 
-// Hằng số vòng Rcon[1..10]
 static const uint8_t HANG_SO_RCON[11] = {
     0x00, 0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80, 0x1B, 0x36
 };
 
-void in_chuoi_16byte_hex(const uint8_t du_lieu[16]) {
-    for (int i = 0; i < 16; i++) {
-        printf("%02X", du_lieu[i]);
-        if (i % 2 == 1 && i < 15) {
-            printf(" ");
-        }
-    }
-}
+/* =========================================================================
+ * PHẦN 2: CÁC HÀM TOÁN HỌC TRƯỜNG GF(2^8), HIỂN THỊ & CHUYỂN ĐỔI KHỐI 16 BYTE
+ * ========================================================================= */
 
-void in_trang_thai_hex(const char *nhan, uint8_t state[4][4]) {
-    uint8_t tam[16];
-    for (int cot = 0; cot < 4; cot++) {
-        for (int hang = 0; hang < 4; hang++) {
-            tam[cot * 4 + hang] = state[hang][cot];
-        }
-    }
-    printf("    + %-22s: ", nhan);
-    in_chuoi_16byte_hex(tam);
-    printf("\n");
-}
-
-void in_ma_tran_4x4(uint8_t state[4][4]) {
-    for (int hang = 0; hang < 4; hang++) {
-        printf("      [ ");
-        for (int cot = 0; cot < 4; cot++) {
-            printf("%02X ", state[hang][cot]);
-        }
-        printf("]\n");
-    }
-}
-
-// Nhân với 0x02 trong trường GF(2^8)
 uint8_t nhan_xtime(uint8_t x) {
     uint8_t ket_qua = (uint8_t)(x << 1);
     if (x & 0x80) {
@@ -91,7 +66,6 @@ uint8_t nhan_xtime(uint8_t x) {
     return ket_qua;
 }
 
-// Nhân hai byte bất kỳ trong GF(2^8)
 uint8_t nhan_gf28(uint8_t a, uint8_t b) {
     uint8_t ket_qua = 0;
     uint8_t p = a;
@@ -105,7 +79,54 @@ uint8_t nhan_gf28(uint8_t a, uint8_t b) {
     return ket_qua;
 }
 
-// Mở rộng khóa 16 byte thành 11 khóa vòng (44 từ w[0..43])
+void ghep_16byte_thanh_ma_tran(const uint8_t buf[16], uint8_t state[4][4]) {
+    for (int i = 0; i < 16; i++) {
+        state[i % 4][i / 4] = buf[i];
+    }
+}
+
+void tach_ma_tran_thanh_16byte(const uint8_t state[4][4], uint8_t buf[16]) {
+    for (int cot = 0; cot < 4; cot++) {
+        for (int hang = 0; hang < 4; hang++) {
+            buf[cot * 4 + hang] = state[hang][cot];
+        }
+    }
+}
+
+void in_chuoi_16byte_hex(const uint8_t du_lieu[16]) {
+    for (int i = 0; i < 16; i++) {
+        printf("%02X%s", du_lieu[i], (i % 2 == 1 && i < 15) ? " " : "");
+    }
+}
+
+void in_mang_byte_hex(const uint8_t *du_lieu, size_t do_dai) {
+    for (size_t i = 0; i < do_dai; i++) {
+        printf("%02X ", du_lieu[i]);
+    }
+}
+
+void in_trang_thai_hex(const char *nhan, const uint8_t state[4][4]) {
+    uint8_t tam[16];
+    tach_ma_tran_thanh_16byte(state, tam);
+    printf("      + %-22s: ", nhan);
+    in_chuoi_16byte_hex(tam);
+    printf("\n");
+}
+
+void in_ma_tran_4x4(const uint8_t state[4][4]) {
+    for (int hang = 0; hang < 4; hang++) {
+        printf("        [ ");
+        for (int cot = 0; cot < 4; cot++) {
+            printf("%02X ", state[hang][cot]);
+        }
+        printf("]\n");
+    }
+}
+
+/* =========================================================================
+ * PHẦN 3: LẬP LỊCH KHÓA (KEY EXPANSION: 16 BYTE -> 11 KHÓA VÒNG)
+ * ========================================================================= */
+
 void mo_rong_khoa(const uint8_t khoa_goc[16], uint8_t khoa_vong[11][16], int in_chi_tiet) {
     uint8_t w[44][4];
 
@@ -120,19 +141,15 @@ void mo_rong_khoa(const uint8_t khoa_goc[16], uint8_t khoa_vong[11][16], int in_
         uint8_t tam[4] = { w[i - 1][0], w[i - 1][1], w[i - 1][2], w[i - 1][3] };
 
         if (i % SO_TU_KHOA_NK == 0) {
-            // RotWord: dịch vòng trái 1 byte
             uint8_t byte_dau = tam[0];
             tam[0] = tam[1];
             tam[1] = tam[2];
             tam[2] = tam[3];
             tam[3] = byte_dau;
 
-            // SubWord: thay thế từng byte qua S-box
             for (int k = 0; k < 4; k++) {
                 tam[k] = HOP_S[tam[k]];
             }
-
-            // XOR với hằng số vòng Rcon[i / 4]
             tam[0] ^= HANG_SO_RCON[i / SO_TU_KHOA_NK];
         }
 
@@ -150,14 +167,18 @@ void mo_rong_khoa(const uint8_t khoa_goc[16], uint8_t khoa_vong[11][16], int in_
     }
 
     if (in_chi_tiet) {
-        printf("\n--- [GIAI DOAN 1] MO RONG KHOA (KEY EXPANSION: 16 -> 176 BYTE) ---\n");
+        printf("\n  --- [MO RONG KHOA AES-128 - KEY EXPANSION] ---\n");
         for (int vong = 0; vong <= SO_VONG_NR; vong++) {
-            printf("  Khoa vong k_%-2d : ", vong);
+            printf("    Khoa vong k_%-2d : ", vong);
             in_chuoi_16byte_hex(khoa_vong[vong]);
             printf("\n");
         }
     }
 }
+
+/* =========================================================================
+ * PHẦN 4: MÃ HÓA & GIẢI MÃ 1 KHỐI LÕI 128-BIT AES-128
+ * ========================================================================= */
 
 void add_round_key(uint8_t state[4][4], const uint8_t k_vong[16]) {
     for (int cot = 0; cot < 4; cot++) {
@@ -175,37 +196,17 @@ void sub_bytes(uint8_t state[4][4]) {
     }
 }
 
-// Dịch vòng trái hàng r đi r vị trí
 void shift_rows(uint8_t state[4][4]) {
     uint8_t tam;
-
-    tam = state[1][0];
-    state[1][0] = state[1][1];
-    state[1][1] = state[1][2];
-    state[1][2] = state[1][3];
-    state[1][3] = tam;
-
-    tam = state[2][0];
-    state[2][0] = state[2][2];
-    state[2][2] = tam;
-    tam = state[2][1];
-    state[2][1] = state[2][3];
-    state[2][3] = tam;
-
-    tam = state[3][3];
-    state[3][3] = state[3][2];
-    state[3][2] = state[3][1];
-    state[3][1] = state[3][0];
-    state[3][0] = tam;
+    tam = state[1][0]; state[1][0] = state[1][1]; state[1][1] = state[1][2]; state[1][2] = state[1][3]; state[1][3] = tam;
+    tam = state[2][0]; state[2][0] = state[2][2]; state[2][2] = tam;
+    tam = state[2][1]; state[2][1] = state[2][3]; state[2][3] = tam;
+    tam = state[3][3]; state[3][3] = state[3][2]; state[3][2] = state[3][1]; state[3][1] = state[3][0]; state[3][0] = tam;
 }
 
 void mix_columns(uint8_t state[4][4]) {
     for (int cot = 0; cot < 4; cot++) {
-        uint8_t a0 = state[0][cot];
-        uint8_t a1 = state[1][cot];
-        uint8_t a2 = state[2][cot];
-        uint8_t a3 = state[3][cot];
-
+        uint8_t a0 = state[0][cot], a1 = state[1][cot], a2 = state[2][cot], a3 = state[3][cot];
         state[0][cot] = nhan_gf28(0x02, a0) ^ nhan_gf28(0x03, a1) ^ a2 ^ a3;
         state[1][cot] = a0 ^ nhan_gf28(0x02, a1) ^ nhan_gf28(0x03, a2) ^ a3;
         state[2][cot] = a0 ^ a1 ^ nhan_gf28(0x02, a2) ^ nhan_gf28(0x03, a3);
@@ -223,34 +224,15 @@ void inv_sub_bytes(uint8_t state[4][4]) {
 
 void inv_shift_rows(uint8_t state[4][4]) {
     uint8_t tam;
-
-    tam = state[1][3];
-    state[1][3] = state[1][2];
-    state[1][2] = state[1][1];
-    state[1][1] = state[1][0];
-    state[1][0] = tam;
-
-    tam = state[2][0];
-    state[2][0] = state[2][2];
-    state[2][2] = tam;
-    tam = state[2][1];
-    state[2][1] = state[2][3];
-    state[2][3] = tam;
-
-    tam = state[3][0];
-    state[3][0] = state[3][1];
-    state[3][1] = state[3][2];
-    state[3][2] = state[3][3];
-    state[3][3] = tam;
+    tam = state[1][3]; state[1][3] = state[1][2]; state[1][2] = state[1][1]; state[1][1] = state[1][0]; state[1][0] = tam;
+    tam = state[2][0]; state[2][0] = state[2][2]; state[2][2] = tam;
+    tam = state[2][1]; state[2][1] = state[2][3]; state[2][3] = tam;
+    tam = state[3][0]; state[3][0] = state[3][1]; state[3][1] = state[3][2]; state[3][2] = state[3][3]; state[3][3] = tam;
 }
 
 void inv_mix_columns(uint8_t state[4][4]) {
     for (int cot = 0; cot < 4; cot++) {
-        uint8_t a0 = state[0][cot];
-        uint8_t a1 = state[1][cot];
-        uint8_t a2 = state[2][cot];
-        uint8_t a3 = state[3][cot];
-
+        uint8_t a0 = state[0][cot], a1 = state[1][cot], a2 = state[2][cot], a3 = state[3][cot];
         state[0][cot] = nhan_gf28(0x0E, a0) ^ nhan_gf28(0x0B, a1) ^ nhan_gf28(0x0D, a2) ^ nhan_gf28(0x09, a3);
         state[1][cot] = nhan_gf28(0x09, a0) ^ nhan_gf28(0x0E, a1) ^ nhan_gf28(0x0B, a2) ^ nhan_gf28(0x0D, a3);
         state[2][cot] = nhan_gf28(0x0D, a0) ^ nhan_gf28(0x09, a1) ^ nhan_gf28(0x0E, a2) ^ nhan_gf28(0x0B, a3);
@@ -263,30 +245,24 @@ void ma_hoa_aes128(const uint8_t ban_ro[16], const uint8_t khoa[16],
     uint8_t khoa_vong[11][16];
     mo_rong_khoa(khoa, khoa_vong, in_chi_tiet);
 
-    // Nạp 16 byte vào ma trận trạng thái theo cột
     uint8_t state[4][4];
-    for (int i = 0; i < 16; i++) {
-        state[i % 4][i / 4] = ban_ro[i];
-    }
+    ghep_16byte_thanh_ma_tran(ban_ro, state);
 
     if (in_chi_tiet) {
-        printf("\n--- [GIAI DOAN 2] KHOI TAO & 10 VONG BIEN DOI AES-128 ---\n");
-        in_trang_thai_hex("Ban ro dau vao", state);
-        printf("  Ma tran trang thai ban dau (nap theo cot):\n");
+        printf("\n  --- [MA HOA AES-128: KHOI TAO & 10 VONG BIEN DOI] ---\n");
+        in_trang_thai_hex("Dau vao (128-bit)", state);
+        printf("    Ma tran trang thai ban dau (nap theo cot):\n");
         in_ma_tran_4x4(state);
     }
 
     add_round_key(state, khoa_vong[0]);
     if (in_chi_tiet) {
-        printf("\n  [Khoi tao] Cong khoa dau k_0:\n");
-        in_trang_thai_hex("Ban ro ^ k_0", state);
+        printf("    [Khoi tao] Cong khoa dau k_0:\n");
+        in_trang_thai_hex("Dau vao ^ k_0", state);
     }
 
-    // Vòng 1 đến Vòng 9
     for (int vong = 1; vong <= SO_VONG_NR - 1; vong++) {
-        if (in_chi_tiet) {
-            printf("\n  [Vong %2d]\n", vong);
-        }
+        if (in_chi_tiet) printf("    [Vong %2d]\n", vong);
 
         sub_bytes(state);
         if (in_chi_tiet) in_trang_thai_hex("Sau SubBytes", state);
@@ -298,7 +274,7 @@ void ma_hoa_aes128(const uint8_t ban_ro[16], const uint8_t khoa[16],
         if (in_chi_tiet) in_trang_thai_hex("Sau MixColumns", state);
 
         if (in_chi_tiet) {
-            printf("    + %-22s: ", "Khoa vong k_i");
+            printf("      + %-22s: ", "Khoa vong k_i");
             in_chuoi_16byte_hex(khoa_vong[vong]);
             printf("\n");
         }
@@ -311,10 +287,7 @@ void ma_hoa_aes128(const uint8_t ban_ro[16], const uint8_t khoa[16],
         }
     }
 
-    // Vòng 10 (bỏ qua MixColumns)
-    if (in_chi_tiet) {
-        printf("\n  [Vong 10 - Vong cuoi (bo qua MixColumns)]\n");
-    }
+    if (in_chi_tiet) printf("    [Vong 10 - Vong cuoi (bo qua MixColumns)]\n");
 
     sub_bytes(state);
     if (in_chi_tiet) in_trang_thai_hex("Sau SubBytes", state);
@@ -323,98 +296,388 @@ void ma_hoa_aes128(const uint8_t ban_ro[16], const uint8_t khoa[16],
     if (in_chi_tiet) in_trang_thai_hex("Sau ShiftRows", state);
 
     if (in_chi_tiet) {
-        printf("    + %-22s: ", "Khoa vong k_10");
+        printf("      + %-22s: ", "Khoa vong k_10");
         in_chuoi_16byte_hex(khoa_vong[10]);
         printf("\n");
     }
 
     add_round_key(state, khoa_vong[10]);
     if (in_chi_tiet) {
-        in_trang_thai_hex("Het vong 10 (Ban ma)", state);
-        printf("  Ma tran trang thai cuoi cung:\n");
+        in_trang_thai_hex("Het vong 10 (Dau ra)", state);
+        printf("    Ma tran trang thai cuoi cung:\n");
+        in_ma_tran_4x4(state);
+        printf("\n");
+    }
+
+    tach_ma_tran_thanh_16byte(state, ban_ma);
+}
+
+void giai_ma_aes128(const uint8_t ban_ma[16], const uint8_t khoa[16],
+                    uint8_t ban_ro[16], int in_chi_tiet) {
+    uint8_t khoa_vong[11][16];
+    mo_rong_khoa(khoa, khoa_vong, in_chi_tiet);
+
+    uint8_t state[4][4];
+    ghep_16byte_thanh_ma_tran(ban_ma, state);
+
+    if (in_chi_tiet) {
+        printf("\n  --- [GIAI MA AES-128: 10 VONG BIEN DOI NGUOC] ---\n");
+        in_trang_thai_hex("Ban ma vao (128-bit)", state);
+        printf("    Ma tran trang thai ban ma:\n");
         in_ma_tran_4x4(state);
     }
 
-    // Đọc ma trận trạng thái theo cột ra bản mã
-    for (int cot = 0; cot < 4; cot++) {
-        for (int hang = 0; hang < 4; hang++) {
-            ban_ma[cot * 4 + hang] = state[hang][cot];
-        }
-    }
-}
-
-void giai_ma_aes128(const uint8_t ban_ma[16], const uint8_t khoa[16], uint8_t ban_ro[16]) {
-    uint8_t khoa_vong[11][16];
-    mo_rong_khoa(khoa, khoa_vong, 0);
-
-    uint8_t state[4][4];
-    for (int i = 0; i < 16; i++) {
-        state[i % 4][i / 4] = ban_ma[i];
-    }
-
     add_round_key(state, khoa_vong[10]);
+    if (in_chi_tiet) {
+        printf("    [Khoi tao] Cong khoa k_10:\n");
+        in_trang_thai_hex("Ban ma ^ k_10", state);
+    }
 
     for (int vong = SO_VONG_NR - 1; vong >= 1; vong--) {
+        if (in_chi_tiet) printf("    [Vong nguoc %2d]\n", vong);
+
         inv_shift_rows(state);
+        if (in_chi_tiet) in_trang_thai_hex("Sau InvShiftRows", state);
+
         inv_sub_bytes(state);
+        if (in_chi_tiet) in_trang_thai_hex("Sau InvSubBytes", state);
+
+        if (in_chi_tiet) {
+            printf("      + %-22s: ", "Khoa vong k_i");
+            in_chuoi_16byte_hex(khoa_vong[vong]);
+            printf("\n");
+        }
+
         add_round_key(state, khoa_vong[vong]);
+        if (in_chi_tiet) in_trang_thai_hex("Sau AddRoundKey", state);
+
         inv_mix_columns(state);
+        if (in_chi_tiet) in_trang_thai_hex("Sau InvMixColumns", state);
     }
 
-    inv_shift_rows(state);
-    inv_sub_bytes(state);
-    add_round_key(state, khoa_vong[0]);
+    if (in_chi_tiet) printf("    [Buoc cuoi - Giai ma vong 0 (bo qua InvMixColumns)]\n");
 
-    for (int cot = 0; cot < 4; cot++) {
-        for (int hang = 0; hang < 4; hang++) {
-            ban_ro[cot * 4 + hang] = state[hang][cot];
-        }
+    inv_shift_rows(state);
+    if (in_chi_tiet) in_trang_thai_hex("Sau InvShiftRows", state);
+
+    inv_sub_bytes(state);
+    if (in_chi_tiet) in_trang_thai_hex("Sau InvSubBytes", state);
+
+    if (in_chi_tiet) {
+        printf("      + %-22s: ", "Khoa vong k_0");
+        in_chuoi_16byte_hex(khoa_vong[0]);
+        printf("\n");
+    }
+
+    add_round_key(state, khoa_vong[0]);
+    if (in_chi_tiet) {
+        in_trang_thai_hex("Sau k_0 (Ban ro)", state);
+        printf("    Ma tran trang thai giai ma:\n");
+        in_ma_tran_4x4(state);
+        printf("\n");
+    }
+
+    tach_ma_tran_thanh_16byte(state, ban_ro);
+}
+
+/* =========================================================================
+ * PHẦN 5: ĐỆM DỮ LIỆU PKCS#7 (CHO KHỐI 16 BYTE) & TĂNG BỘ ĐẾM
+ * ========================================================================= */
+
+size_t aes_pkcs7_pad(const uint8_t *dau_vao, size_t do_dai, uint8_t *dau_ra) {
+    uint8_t so_byte_dem = (uint8_t)(AES_BLOCK_SIZE - (do_dai % AES_BLOCK_SIZE));
+    memcpy(dau_ra, dau_vao, do_dai);
+    memset(dau_ra + do_dai, so_byte_dem, so_byte_dem);
+    return do_dai + so_byte_dem;
+}
+
+size_t aes_pkcs7_unpad(const uint8_t *dau_vao, size_t do_dai) {
+    if (do_dai == 0 || do_dai % AES_BLOCK_SIZE != 0) return 0;
+    uint8_t so_byte_dem = dau_vao[do_dai - 1];
+    if (so_byte_dem == 0 || so_byte_dem > AES_BLOCK_SIZE || so_byte_dem > do_dai) return 0;
+
+    for (size_t i = 0; i < so_byte_dem; i++) {
+        if (dau_vao[do_dai - 1 - i] != so_byte_dem) return 0;
+    }
+    return do_dai - so_byte_dem;
+}
+
+void aes_tang_counter(uint8_t counter[16]) {
+    for (int i = 15; i >= 0; i--) {
+        if (++counter[i] != 0) break;
     }
 }
 
+/* =========================================================================
+ * PHẦN 6: CHẾ ĐỘ CBC & CTR (4 HÀM MÃ HÓA VÀ GIẢI MÃ ĐỘC LẬP)
+ * ========================================================================= */
+
+size_t aes128_cbc_encrypt(const uint8_t *ban_ro, size_t do_dai_ro,
+                          const uint8_t khoa[16], const uint8_t iv[16],
+                          uint8_t *ban_ma, int in_trang_thai) {
+    size_t do_dai_dem = ((do_dai_ro / AES_BLOCK_SIZE) + 1) * AES_BLOCK_SIZE;
+    uint8_t *bo_dem = (uint8_t *)malloc(do_dai_dem);
+    if (!bo_dem) return 0;
+
+    aes_pkcs7_pad(ban_ro, do_dai_ro, bo_dem);
+    size_t so_khoi = do_dai_dem / AES_BLOCK_SIZE;
+    uint8_t byte_dem = bo_dem[do_dai_dem - 1];
+
+    if (in_trang_thai) {
+        printf(">>> [BAT DAU MA HOA AES-128-CBC] <<<\n");
+        printf("Do dai goc : %zu byte | Dem PKCS#7: %u byte gia tri 0x%02X => Tong: %zu byte (%zu khoi)\n",
+               do_dai_ro, byte_dem, byte_dem, do_dai_dem, so_khoi);
+        printf("IV (c_0)   : "); in_chuoi_16byte_hex(iv); printf("\n\n");
+    }
+
+    uint8_t khoi_truoc[16], dau_vao[16];
+    memcpy(khoi_truoc, iv, 16);
+
+    for (size_t k = 0; k < so_khoi; k++) {
+        const uint8_t *m_i = &bo_dem[k * AES_BLOCK_SIZE];
+        uint8_t *c_i = &ban_ma[k * AES_BLOCK_SIZE];
+
+        for (int i = 0; i < 16; i++) dau_vao[i] = m_i[i] ^ khoi_truoc[i];
+
+        if (in_trang_thai) {
+            printf("========================================================================\n");
+            printf("[AES-CBC ENC | Khoi %zu/%zu]\n", k + 1, so_khoi);
+            printf("  Ban ro m_%zu         : ", k + 1); in_chuoi_16byte_hex(m_i); printf("\n");
+            printf("  Vector c_%zu         : ", k); in_chuoi_16byte_hex(khoi_truoc); printf("\n");
+            printf("  m_%zu ^ c_%zu          : ", k + 1, k); in_chuoi_16byte_hex(dau_vao); printf("\n");
+        }
+
+        ma_hoa_aes128(dau_vao, khoa, c_i, in_trang_thai);
+        memcpy(khoi_truoc, c_i, 16);
+
+        if (in_trang_thai) {
+            printf("  => Khoi ma c_%zu     : ", k + 1); in_chuoi_16byte_hex(c_i); printf("\n\n");
+        }
+    }
+
+    free(bo_dem);
+    return do_dai_dem;
+}
+
+size_t aes128_cbc_decrypt(const uint8_t *ban_ma, size_t do_dai_ma,
+                          const uint8_t khoa[16], const uint8_t iv[16],
+                          uint8_t *ban_ro, int in_trang_thai) {
+    if (do_dai_ma == 0 || do_dai_ma % AES_BLOCK_SIZE != 0) return 0;
+
+    size_t so_khoi = do_dai_ma / AES_BLOCK_SIZE;
+    uint8_t *bo_dem = (uint8_t *)malloc(do_dai_ma);
+    if (!bo_dem) return 0;
+
+    if (in_trang_thai) {
+        printf(">>> [BAT DAU GIAI MA AES-128-CBC] <<<\n");
+        printf("Do dai ban ma : %zu byte (%zu khoi) | IV (c_0): ", do_dai_ma, so_khoi);
+        in_chuoi_16byte_hex(iv);
+        printf("\n\n");
+    }
+
+    uint8_t khoi_truoc[16], giai_loi[16];
+    memcpy(khoi_truoc, iv, 16);
+
+    for (size_t k = 0; k < so_khoi; k++) {
+        const uint8_t *c_i = &ban_ma[k * AES_BLOCK_SIZE];
+        uint8_t *m_i = &bo_dem[k * AES_BLOCK_SIZE];
+
+        if (in_trang_thai) {
+            printf("========================================================================\n");
+            printf("[AES-CBC DEC | Khoi %zu/%zu]\n", k + 1, so_khoi);
+            printf("  Khoi ma c_%zu        : ", k + 1); in_chuoi_16byte_hex(c_i); printf("\n");
+            printf("  Vector c_%zu         : ", k); in_chuoi_16byte_hex(khoi_truoc); printf("\n");
+        }
+
+        giai_ma_aes128(c_i, khoa, giai_loi, in_trang_thai);
+        for (int i = 0; i < 16; i++) m_i[i] = giai_loi[i] ^ khoi_truoc[i];
+        memcpy(khoi_truoc, c_i, 16);
+
+        if (in_trang_thai) {
+            printf("  D_k(c_%zu)           : ", k + 1); in_chuoi_16byte_hex(giai_loi); printf("\n");
+            printf("  => Ban ro m_%zu      : ", k + 1); in_chuoi_16byte_hex(m_i); printf("\n\n");
+        }
+    }
+
+    size_t do_dai_goc = aes_pkcs7_unpad(bo_dem, do_dai_ma);
+    if (do_dai_goc > 0) {
+        memcpy(ban_ro, bo_dem, do_dai_goc);
+        ban_ro[do_dai_goc] = '\0';
+        if (in_trang_thai) {
+            printf("Go dem PKCS#7: Bo %zu byte dem (0x%02X) => Con lai %zu byte goc.\n\n",
+                   do_dai_ma - do_dai_goc, bo_dem[do_dai_ma - 1], do_dai_goc);
+        }
+    }
+
+    free(bo_dem);
+    return do_dai_goc;
+}
+
+size_t aes128_ctr_encrypt(const uint8_t *ban_ro, size_t do_dai_ro,
+                          const uint8_t khoa[16], const uint8_t iv_counter[16],
+                          uint8_t *ban_ma, int in_trang_thai) {
+    uint8_t counter[16], dong_khoa[16];
+    memcpy(counter, iv_counter, 16);
+
+    if (in_trang_thai) {
+        printf(">>> [BAT DAU MA HOA AES-128-CTR (KHONG CAN DEM)] <<<\n");
+        printf("Do dai goc : %zu byte | Counter khoi dau: ", do_dai_ro);
+        in_chuoi_16byte_hex(iv_counter);
+        printf("\n\n");
+    }
+
+    size_t da_xu_ly = 0, khoi_idx = 0;
+    while (da_xu_ly < do_dai_ro) {
+        size_t con_lai = do_dai_ro - da_xu_ly;
+        size_t so_byte = (con_lai < AES_BLOCK_SIZE) ? con_lai : AES_BLOCK_SIZE;
+
+        if (in_trang_thai) {
+            printf("========================================================================\n");
+            printf("[AES-CTR ENC | Khoi %zu (%zu byte)]\n", khoi_idx + 1, so_byte);
+            printf("  Counter_%zu          : ", khoi_idx + 1); in_chuoi_16byte_hex(counter); printf("\n");
+            printf("  Ban ro m_%zu         : ", khoi_idx + 1);
+            in_mang_byte_hex(&ban_ro[da_xu_ly], so_byte);
+            printf("\n");
+        }
+
+        ma_hoa_aes128(counter, khoa, dong_khoa, in_trang_thai);
+
+        for (size_t i = 0; i < so_byte; i++) {
+            ban_ma[da_xu_ly + i] = ban_ro[da_xu_ly + i] ^ dong_khoa[i];
+        }
+
+        if (in_trang_thai) {
+            printf("  Keystream E_k(Ctr) : "); in_chuoi_16byte_hex(dong_khoa); printf("\n");
+            printf("  => Ban ma c_%zu      : ", khoi_idx + 1);
+            in_mang_byte_hex(&ban_ma[da_xu_ly], so_byte);
+            printf("\n\n");
+        }
+
+        aes_tang_counter(counter);
+        da_xu_ly += so_byte;
+        khoi_idx++;
+    }
+    return do_dai_ro;
+}
+
+size_t aes128_ctr_decrypt(const uint8_t *ban_ma, size_t do_dai_ma,
+                          const uint8_t khoa[16], const uint8_t iv_counter[16],
+                          uint8_t *ban_ro, int in_trang_thai) {
+    uint8_t counter[16], dong_khoa[16];
+    memcpy(counter, iv_counter, 16);
+
+    if (in_trang_thai) {
+        printf(">>> [BAT DAU GIAI MA AES-128-CTR (DUNG LAI HAM MA HOA E_k)] <<<\n");
+        printf("Do dai ma  : %zu byte | Counter khoi dau: ", do_dai_ma);
+        in_chuoi_16byte_hex(iv_counter);
+        printf("\n\n");
+    }
+
+    size_t da_xu_ly = 0, khoi_idx = 0;
+    while (da_xu_ly < do_dai_ma) {
+        size_t con_lai = do_dai_ma - da_xu_ly;
+        size_t so_byte = (con_lai < AES_BLOCK_SIZE) ? con_lai : AES_BLOCK_SIZE;
+
+        if (in_trang_thai) {
+            printf("========================================================================\n");
+            printf("[AES-CTR DEC | Khoi %zu (%zu byte)]\n", khoi_idx + 1, so_byte);
+            printf("  Counter_%zu          : ", khoi_idx + 1); in_chuoi_16byte_hex(counter); printf("\n");
+            printf("  Ban ma c_%zu         : ", khoi_idx + 1);
+            in_mang_byte_hex(&ban_ma[da_xu_ly], so_byte);
+            printf("\n");
+        }
+
+        ma_hoa_aes128(counter, khoa, dong_khoa, in_trang_thai);
+
+        for (size_t i = 0; i < so_byte; i++) {
+            ban_ro[da_xu_ly + i] = ban_ma[da_xu_ly + i] ^ dong_khoa[i];
+        }
+
+        if (in_trang_thai) {
+            printf("  Keystream E_k(Ctr) : "); in_chuoi_16byte_hex(dong_khoa); printf("\n");
+            printf("  => Ban ro m_%zu      : ", khoi_idx + 1);
+            in_mang_byte_hex(&ban_ro[da_xu_ly], so_byte);
+            printf("\n\n");
+        }
+
+        aes_tang_counter(counter);
+        da_xu_ly += so_byte;
+        khoi_idx++;
+    }
+    ban_ro[do_dai_ma] = '\0';
+    return do_dai_ma;
+}
+
+/* =========================================================================
+ * PHẦN 7: CHƯƠNG TRÌNH CHÍNH KIỂM ĐỊNH TOÀN BỘ QUÁ TRÌNH
+ * ========================================================================= */
+
 int main(void) {
-    // Bản rõ p: 15 byte 0x00 và byte cuối 0x11
-    uint8_t ban_ro[16] = {
-        0x00, 0x00, 0x00, 0x00,
-        0x00, 0x00, 0x00, 0x00,
-        0x00, 0x00, 0x00, 0x00,
-        0x00, 0x00, 0x00, 0x11
+    uint8_t ban_ro_mau[16] = {
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x11
     };
-
-    // Khóa K: 16 byte 0x00
     uint8_t khoa[16] = {
-        0x00, 0x00, 0x00, 0x00,
-        0x00, 0x00, 0x00, 0x00,
-        0x00, 0x00, 0x00, 0x00,
-        0x00, 0x00, 0x00, 0x00
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    };
+    uint8_t iv[16] = {
+        0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07,
+        0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F
+    };
+    uint8_t counter0[16] = {
+        0xF0, 0xF1, 0xF2, 0xF3, 0xF4, 0xF5, 0xF6, 0xF7,
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     };
 
-    uint8_t ban_ma[16];
-    uint8_t ban_giai_ma[16];
+    uint8_t ban_ma_1khoi[16], giai_ma_1khoi[16];
 
-    printf("========================================================================\n");
-    printf("KIEM DINH THUAT TOAN AES-128\n");
-    printf("========================================================================\n");
-    printf("Ban ro (128-bit) : ");
-    in_chuoi_16byte_hex(ban_ro);
-    printf("\nKhoa   (128-bit) : ");
-    in_chuoi_16byte_hex(khoa);
-    printf("\n");
+    printf("########################################################################\n");
+    printf("# PHAN 1: KIEM DINH 1 KHOI 128-BIT AES-128 (CHI TIET 10 VONG MA & GIAI) #\n");
+    printf("########################################################################\n");
+    printf("Ban ro (128-bit) : "); in_chuoi_16byte_hex(ban_ro_mau); printf("\n");
+    printf("Khoa   (128-bit) : "); in_chuoi_16byte_hex(khoa); printf("\n");
 
-    ma_hoa_aes128(ban_ro, khoa, ban_ma, 1);
-    giai_ma_aes128(ban_ma, khoa, ban_giai_ma);
+    ma_hoa_aes128(ban_ro_mau, khoa, ban_ma_1khoi, 1);
+    giai_ma_aes128(ban_ma_1khoi, khoa, giai_ma_1khoi, 1);
 
-    printf("\n>>> TONG KET KIEM DINH AES-128 <<<\n");
-    printf("Ban ro dau vao   : ");
-    in_chuoi_16byte_hex(ban_ro);
-    printf("\nKhoa 128-bit     : ");
-    in_chuoi_16byte_hex(khoa);
-    printf("\nBan ma tinh duoc : ");
-    in_chuoi_16byte_hex(ban_ma);
-    printf("\nBan giai ma      : ");
-    in_chuoi_16byte_hex(ban_giai_ma);
-    printf("\nKiem tra giai ma : %s\n\n",
-           (memcmp(ban_giai_ma, ban_ro, 16) == 0) ? "PASS - KHOP BAN RO GOC" : "FAIL");
+    printf(">>> TONG KET KIEM DINH 1 KHOI AES-128 <<<\n");
+    printf("Ban ro dau vao   : "); in_chuoi_16byte_hex(ban_ro_mau); printf("\n");
+    printf("Khoa 128-bit     : "); in_chuoi_16byte_hex(khoa); printf("\n");
+    printf("Ban ma tinh duoc : "); in_chuoi_16byte_hex(ban_ma_1khoi); printf("\n");
+    printf("Ban giai ma      : "); in_chuoi_16byte_hex(giai_ma_1khoi); printf("\n");
+    printf("Kiem tra giai ma : %s\n\n",
+           (memcmp(giai_ma_1khoi, ban_ro_mau, 16) == 0) ? "PASS - KHOP BAN RO GOC" : "FAIL");
+
+    const char *van_ban = "Bai tap lon Mat ma va An toan mang - Nhom 5 - Hoang Gia Bao!";
+    size_t len = strlen(van_ban);
+    uint8_t ma_cbc[256], giai_cbc[256];
+    uint8_t ma_ctr[256], giai_ctr[256];
+
+    printf("########################################################################\n");
+    printf("# PHAN 2: KIEM DINH AES-128 CHE DO CBC & CTR VOI CHUOI TEXT BAT KY (%zuB)#\n", len);
+    printf("########################################################################\n");
+    printf("Chuoi goc : \"%s\"\n\n", van_ban);
+
+    size_t len_ma_cbc = aes128_cbc_encrypt((const uint8_t *)van_ban, len, khoa, iv, ma_cbc, 1);
+    printf("Chuoi ban ma AES-CBC (%zu byte Hex): ", len_ma_cbc);
+    in_mang_byte_hex(ma_cbc, len_ma_cbc);
+    printf("\n\n");
+
+    size_t len_gm_cbc = aes128_cbc_decrypt(ma_cbc, len_ma_cbc, khoa, iv, giai_cbc, 1);
+    printf(">>> TONG KET AES-CBC: \"%s\" (%zuB -> %zuB ma -> %zuB giai) [%s]\n\n",
+           giai_cbc, len, len_ma_cbc, len_gm_cbc,
+           (len_gm_cbc == len && memcmp(van_ban, giai_cbc, len) == 0) ? "PASS" : "FAIL");
+
+    size_t len_ma_ctr = aes128_ctr_encrypt((const uint8_t *)van_ban, len, khoa, counter0, ma_ctr, 1);
+    printf("Chuoi ban ma AES-CTR (%zu byte Hex): ", len_ma_ctr);
+    in_mang_byte_hex(ma_ctr, len_ma_ctr);
+    printf("\n\n");
+
+    size_t len_gm_ctr = aes128_ctr_decrypt(ma_ctr, len_ma_ctr, khoa, counter0, giai_ctr, 1);
+    printf(">>> TONG KET AES-CTR: \"%s\" (%zuB -> %zuB ma -> %zuB giai) [%s]\n",
+           giai_ctr, len, len_ma_ctr, len_gm_ctr,
+           (len_gm_ctr == len && memcmp(van_ban, giai_ctr, len) == 0) ? "PASS" : "FAIL");
 
     return 0;
 }

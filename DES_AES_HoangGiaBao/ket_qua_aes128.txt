@@ -1,0 +1,1735 @@
+﻿########################################################################
+# PHAN 1: KIEM DINH 1 KHOI 128-BIT AES-128 (CHI TIET 10 VONG MA & GIAI) #
+########################################################################
+Ban ro (128-bit) : 0000 0000 0000 0000 0000 0000 0000 0011
+Khoa   (128-bit) : 0000 0000 0000 0000 0000 0000 0000 0000
+
+  --- [MO RONG KHOA AES-128 - KEY EXPANSION] ---
+    Khoa vong k_0  : 0000 0000 0000 0000 0000 0000 0000 0000
+    Khoa vong k_1  : 6263 6363 6263 6363 6263 6363 6263 6363
+    Khoa vong k_2  : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+    Khoa vong k_3  : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+    Khoa vong k_4  : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+    Khoa vong k_5  : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+    Khoa vong k_6  : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+    Khoa vong k_7  : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+    Khoa vong k_8  : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+    Khoa vong k_9  : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+    Khoa vong k_10 : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+
+  --- [MA HOA AES-128: KHOI TAO & 10 VONG BIEN DOI] ---
+      + Dau vao (128-bit)     : 0000 0000 0000 0000 0000 0000 0000 0011
+    Ma tran trang thai ban dau (nap theo cot):
+        [ 00 00 00 00 ]
+        [ 00 00 00 00 ]
+        [ 00 00 00 00 ]
+        [ 00 00 00 11 ]
+    [Khoi tao] Cong khoa dau k_0:
+      + Dau vao ^ k_0         : 0000 0000 0000 0000 0000 0000 0000 0011
+    [Vong  1]
+      + Sau SubBytes          : 6363 6363 6363 6363 6363 6363 6363 6382
+      + Sau ShiftRows         : 6363 6382 6363 6363 6363 6363 6363 6363
+      + Sau MixColumns        : 8282 5BBA 6363 6363 6363 6363 6363 6363
+      + Khoa vong k_i         : 6263 6363 6263 6363 6263 6363 6263 6363
+      + Het vong 1            : E0E1 38D9 0100 0000 0100 0000 0100 0000
+    [Vong  2]
+      + Sau SubBytes          : E1F8 0735 7C63 6363 7C63 6363 7C63 6363
+      + Sau ShiftRows         : E163 6363 7C63 6335 7C63 0763 7CF8 6363
+      + Sau MixColumns        : 7CE1 E1FE 0B2A 86EE 39D0 B426 EB51 E7D9
+      + Khoa vong k_i         : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+      + Het vong 2            : E779 7937 F2D1 7D44 A248 2CEF 12AA 1C73
+    [Vong  3]
+      + Sau SubBytes          : 94B6 B69A 893E FF1B 3A52 71DF C9AC 9C8F
+      + Sau ShiftRows         : 943E 718F 8952 9C9A 3AAC B61B C9B6 FFDF
+      + Sau MixColumns        : 8FF4 C2ED F908 4D61 36A3 CC62 687B E0AC
+      + Khoa vong k_i         : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+      + Het vong 3            : 1F63 F6BD 9064 829B C457 9B51 6374 4C35
+    [Vong  4]
+      + Sau SubBytes          : C0FB 427A 6043 1314 1C5B 14D1 FB92 2996
+      + Sau ShiftRows         : C043 1496 605B 297A 1C92 4214 FBFB 13D1
+      + Sau MixColumns        : DCEC 0A3B 7ED7 E726 C3F1 36DC 39F2 4E47
+      + Khoa vong k_i         : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+      + Het vong 4            : 32EA D040 F9BD F2A7 B66F 746E 4763 A06C
+    [Vong  5]
+      + Sau SubBytes          : 2387 7009 997A 895C 4EA8 929F A0FB E050
+      + Sau ShiftRows         : 237A 9250 99A8 E009 4EFB 705C A087 899F
+      + Sau MixColumns        : 0A2A 962D 23E0 F1EA A66F B1E1 DFAA 94D0
+      + Khoa vong k_i         : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+      + Het vong 5            : 7504 BDA5 DBA4 CFE3 2BB5 CD5A 2CE1 0640
+    [Vong  6]
+      + Sau SubBytes          : 9DF2 7A06 B949 8A11 F1D5 BDBE 71F8 6F09
+      + Sau ShiftRows         : 9D49 BD09 B9D5 6F06 F1F8 7A11 71F2 8ABE
+      + Sau MixColumns        : 4EDA AE5A 64BF B866 8185 CEA8 DBB5 558C
+      + Khoa vong k_i         : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+      + Het vong 6            : A2BB E5DF 709A CDEA 187A C79F B101 CE2B
+    [Vong  7]
+      + Sau SubBytes          : 3AEA D99E 51B8 BD87 ADDA C6DB C87C 8BF1
+      + Sau ShiftRows         : 3AB8 C6F1 51DA 8B9E AD7C D987 C8EA BDDB
+      + Sau MixColumns        : 90F1 1DC9 C2E6 3F85 9BA2 EA5C C800 35B9
+      + Khoa vong k_i         : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+      + Het vong 7            : B184 0A4E F7B6 5D8E 370D 8160 0E1B C522
+    [Vong  8]
+      + Sau SubBytes          : C85F 672F 684E 4C19 9AD7 0CD0 ABAF A693
+      + Sau ShiftRows         : C84E 0C93 68D7 A62F 9AAF 6719 AB5F 4CD0
+      + Sau MixColumns        : C6D3 303C 3B03 9997 BB6F D04F 3011 074E
+      + Khoa vong k_i         : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+      + Het vong 8            : C82A 330F 00AA F8AF 2C69 DA4B 610C FDD1
+    [Vong  9]
+      + Sau SubBytes          : E8E5 C376 63AC 4179 71F9 57B3 EFFE 543E
+      + Sau ShiftRows         : E8AC 573E 63F9 5476 71FE C379 EFE5 41B3
+      + Sau MixColumns        : 4D6C A8A4 F400 A8E4 41B1 995C 034E 46F3
+      + Khoa vong k_i         : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+      + Het vong 9            : FCB8 7046 7E7D 113E 5CCA 2A82 4F28 0FB2
+    [Vong 10 - Vong cuoi (bo qua MixColumns)]
+      + Sau SubBytes          : B06C 515A F3FF 82B2 4A74 E513 8434 7637
+      + Sau ShiftRows         : B0FF E537 F374 765A 4A34 51B2 846C 8213
+      + Khoa vong k_10        : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+      + Het vong 10 (Dau ra)  : 0410 BEFC CDE6 944B 69DD 007D EBE3 9A9D
+    Ma tran trang thai cuoi cung:
+        [ 04 CD 69 EB ]
+        [ 10 E6 DD E3 ]
+        [ BE 94 00 9A ]
+        [ FC 4B 7D 9D ]
+
+
+  --- [MO RONG KHOA AES-128 - KEY EXPANSION] ---
+    Khoa vong k_0  : 0000 0000 0000 0000 0000 0000 0000 0000
+    Khoa vong k_1  : 6263 6363 6263 6363 6263 6363 6263 6363
+    Khoa vong k_2  : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+    Khoa vong k_3  : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+    Khoa vong k_4  : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+    Khoa vong k_5  : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+    Khoa vong k_6  : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+    Khoa vong k_7  : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+    Khoa vong k_8  : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+    Khoa vong k_9  : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+    Khoa vong k_10 : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+
+  --- [GIAI MA AES-128: 10 VONG BIEN DOI NGUOC] ---
+      + Ban ma vao (128-bit)  : 0410 BEFC CDE6 944B 69DD 007D EBE3 9A9D
+    Ma tran trang thai ban ma:
+        [ 04 CD 69 EB ]
+        [ 10 E6 DD E3 ]
+        [ BE 94 00 9A ]
+        [ FC 4B 7D 9D ]
+    [Khoi tao] Cong khoa k_10:
+      + Ban ma ^ k_10         : B0FF E537 F374 765A 4A34 51B2 846C 8213
+    [Vong nguoc  9]
+      + Sau InvShiftRows      : B06C 515A F3FF 82B2 4A74 E513 8434 7637
+      + Sau InvSubBytes       : FCB8 7046 7E7D 113E 5CCA 2A82 4F28 0FB2
+      + Khoa vong k_i         : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+      + Sau AddRoundKey       : 4D6C A8A4 F400 A8E4 41B1 995C 034E 46F3
+      + Sau InvMixColumns     : E8AC 573E 63F9 5476 71FE C379 EFE5 41B3
+    [Vong nguoc  8]
+      + Sau InvShiftRows      : E8E5 C376 63AC 4179 71F9 57B3 EFFE 543E
+      + Sau InvSubBytes       : C82A 330F 00AA F8AF 2C69 DA4B 610C FDD1
+      + Khoa vong k_i         : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+      + Sau AddRoundKey       : C6D3 303C 3B03 9997 BB6F D04F 3011 074E
+      + Sau InvMixColumns     : C84E 0C93 68D7 A62F 9AAF 6719 AB5F 4CD0
+    [Vong nguoc  7]
+      + Sau InvShiftRows      : C85F 672F 684E 4C19 9AD7 0CD0 ABAF A693
+      + Sau InvSubBytes       : B184 0A4E F7B6 5D8E 370D 8160 0E1B C522
+      + Khoa vong k_i         : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+      + Sau AddRoundKey       : 90F1 1DC9 C2E6 3F85 9BA2 EA5C C800 35B9
+      + Sau InvMixColumns     : 3AB8 C6F1 51DA 8B9E AD7C D987 C8EA BDDB
+    [Vong nguoc  6]
+      + Sau InvShiftRows      : 3AEA D99E 51B8 BD87 ADDA C6DB C87C 8BF1
+      + Sau InvSubBytes       : A2BB E5DF 709A CDEA 187A C79F B101 CE2B
+      + Khoa vong k_i         : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+      + Sau AddRoundKey       : 4EDA AE5A 64BF B866 8185 CEA8 DBB5 558C
+      + Sau InvMixColumns     : 9D49 BD09 B9D5 6F06 F1F8 7A11 71F2 8ABE
+    [Vong nguoc  5]
+      + Sau InvShiftRows      : 9DF2 7A06 B949 8A11 F1D5 BDBE 71F8 6F09
+      + Sau InvSubBytes       : 7504 BDA5 DBA4 CFE3 2BB5 CD5A 2CE1 0640
+      + Khoa vong k_i         : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+      + Sau AddRoundKey       : 0A2A 962D 23E0 F1EA A66F B1E1 DFAA 94D0
+      + Sau InvMixColumns     : 237A 9250 99A8 E009 4EFB 705C A087 899F
+    [Vong nguoc  4]
+      + Sau InvShiftRows      : 2387 7009 997A 895C 4EA8 929F A0FB E050
+      + Sau InvSubBytes       : 32EA D040 F9BD F2A7 B66F 746E 4763 A06C
+      + Khoa vong k_i         : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+      + Sau AddRoundKey       : DCEC 0A3B 7ED7 E726 C3F1 36DC 39F2 4E47
+      + Sau InvMixColumns     : C043 1496 605B 297A 1C92 4214 FBFB 13D1
+    [Vong nguoc  3]
+      + Sau InvShiftRows      : C0FB 427A 6043 1314 1C5B 14D1 FB92 2996
+      + Sau InvSubBytes       : 1F63 F6BD 9064 829B C457 9B51 6374 4C35
+      + Khoa vong k_i         : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+      + Sau AddRoundKey       : 8FF4 C2ED F908 4D61 36A3 CC62 687B E0AC
+      + Sau InvMixColumns     : 943E 718F 8952 9C9A 3AAC B61B C9B6 FFDF
+    [Vong nguoc  2]
+      + Sau InvShiftRows      : 94B6 B69A 893E FF1B 3A52 71DF C9AC 9C8F
+      + Sau InvSubBytes       : E779 7937 F2D1 7D44 A248 2CEF 12AA 1C73
+      + Khoa vong k_i         : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+      + Sau AddRoundKey       : 7CE1 E1FE 0B2A 86EE 39D0 B426 EB51 E7D9
+      + Sau InvMixColumns     : E163 6363 7C63 6335 7C63 0763 7CF8 6363
+    [Vong nguoc  1]
+      + Sau InvShiftRows      : E1F8 0735 7C63 6363 7C63 6363 7C63 6363
+      + Sau InvSubBytes       : E0E1 38D9 0100 0000 0100 0000 0100 0000
+      + Khoa vong k_i         : 6263 6363 6263 6363 6263 6363 6263 6363
+      + Sau AddRoundKey       : 8282 5BBA 6363 6363 6363 6363 6363 6363
+      + Sau InvMixColumns     : 6363 6382 6363 6363 6363 6363 6363 6363
+    [Buoc cuoi - Giai ma vong 0 (bo qua InvMixColumns)]
+      + Sau InvShiftRows      : 6363 6363 6363 6363 6363 6363 6363 6382
+      + Sau InvSubBytes       : 0000 0000 0000 0000 0000 0000 0000 0011
+      + Khoa vong k_0         : 0000 0000 0000 0000 0000 0000 0000 0000
+      + Sau k_0 (Ban ro)      : 0000 0000 0000 0000 0000 0000 0000 0011
+    Ma tran trang thai giai ma:
+        [ 00 00 00 00 ]
+        [ 00 00 00 00 ]
+        [ 00 00 00 00 ]
+        [ 00 00 00 11 ]
+
+>>> TONG KET KIEM DINH 1 KHOI AES-128 <<<
+Ban ro dau vao   : 0000 0000 0000 0000 0000 0000 0000 0011
+Khoa 128-bit     : 0000 0000 0000 0000 0000 0000 0000 0000
+Ban ma tinh duoc : 0410 BEFC CDE6 944B 69DD 007D EBE3 9A9D
+Ban giai ma      : 0000 0000 0000 0000 0000 0000 0000 0011
+Kiem tra giai ma : PASS - KHOP BAN RO GOC
+
+########################################################################
+# PHAN 2: KIEM DINH AES-128 CHE DO CBC & CTR VOI CHUOI TEXT BAT KY (60B)#
+########################################################################
+Chuoi goc : "Bai tap lon Mat ma va An toan mang - Nhom 5 - Hoang Gia Bao!"
+
+>>> [BAT DAU MA HOA AES-128-CBC] <<<
+Do dai goc : 60 byte | Dem PKCS#7: 4 byte gia tri 0x04 => Tong: 64 byte (4 khoi)
+IV (c_0)   : 0001 0203 0405 0607 0809 0A0B 0C0D 0E0F
+
+========================================================================
+[AES-CBC ENC | Khoi 1/4]
+  Ban ro m_1         : 4261 6920 7461 7020 6C6F 6E20 4D61 7420
+  Vector c_0         : 0001 0203 0405 0607 0809 0A0B 0C0D 0E0F
+  m_1 ^ c_0          : 4260 6B23 7064 7627 6466 642B 416C 7A2F
+
+  --- [MO RONG KHOA AES-128 - KEY EXPANSION] ---
+    Khoa vong k_0  : 0000 0000 0000 0000 0000 0000 0000 0000
+    Khoa vong k_1  : 6263 6363 6263 6363 6263 6363 6263 6363
+    Khoa vong k_2  : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+    Khoa vong k_3  : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+    Khoa vong k_4  : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+    Khoa vong k_5  : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+    Khoa vong k_6  : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+    Khoa vong k_7  : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+    Khoa vong k_8  : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+    Khoa vong k_9  : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+    Khoa vong k_10 : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+
+  --- [MA HOA AES-128: KHOI TAO & 10 VONG BIEN DOI] ---
+      + Dau vao (128-bit)     : 4260 6B23 7064 7627 6466 642B 416C 7A2F
+    Ma tran trang thai ban dau (nap theo cot):
+        [ 42 70 64 41 ]
+        [ 60 64 66 6C ]
+        [ 6B 76 64 7A ]
+        [ 23 27 2B 2F ]
+    [Khoi tao] Cong khoa dau k_0:
+      + Dau vao ^ k_0         : 4260 6B23 7064 7627 6466 642B 416C 7A2F
+    [Vong  1]
+      + Sau SubBytes          : 2CD0 7F26 5143 38CC 4333 43F1 8350 DA15
+      + Sau ShiftRows         : 2C43 4315 5133 DA26 4350 7FCC 83D0 38F1
+      + Sau MixColumns        : CB7A D65E 0B64 A756 C5AE A269 BF81 2B8F
+      + Khoa vong k_i         : 6263 6363 6263 6363 6263 6363 6263 6363
+      + Het vong 1            : A919 B53D 6907 C435 A7CD C10A DDE2 48EC
+    [Vong  2]
+      + Sau SubBytes          : D3D4 D527 F9C5 1C96 5CBD 7867 C198 52CE
+      + Sau ShiftRows         : D3C5 78CE F9BD 5227 5C98 D596 C1D4 1C67
+      + Sau MixColumns        : 5F04 AF54 4049 89B1 4885 D49E 8531 845E
+      + Khoa vong k_i         : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+      + Het vong 2            : C49C 379D B9B2 721B D31D 4C57 7CCA 7FF4
+    [Vong  3]
+      + Sau SubBytes          : 1CDE 9A5E 5637 40AF 66A4 295B 1074 D2BF
+      + Sau ShiftRows         : 1C37 29BF 56A4 D25E 6674 9AAF 10DE 405B
+      + Sau MixColumns        : F7B6 A35F D736 AF30 6594 D701 422C A318
+      + Khoa vong k_i         : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+      + Het vong 3            : 6721 970F BE5A 60CA 9760 8032 4923 0F81
+    [Vong  4]
+      + Sau SubBytes          : 85FD 8876 AEBE D074 88D0 CD23 3B26 760C
+      + Sau ShiftRows         : 85BE CD0C AED0 7676 8826 8874 3BFD D023
+      + Sau MixColumns        : 09A2 AEFF 2CF9 08A3 9D33 39C5 9992 1826
+      + Khoa vong k_i         : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+      + Het vong 4            : E7A4 7484 AB93 1D22 E8AD 7B77 E703 F60D
+    [Vong  5]
+      + Sau SubBytes          : 9449 925F 62DC A493 9B95 21F5 947B 42D7
+      + Sau ShiftRows         : 94DC 21D7 6295 425F 9B7B 9293 9449 A4F5
+      + Sau MixColumns        : BA83 68EF 7DCA 92CF A153 7162 B904 8ABB
+      + Khoa vong k_i         : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+      + Het vong 5            : C5AD 4367 858E ACC6 2C89 0DD9 4A4F 182B
+    [Vong  6]
+      + Sau SubBytes          : A695 1A85 9719 91B4 71A7 D735 D684 ADF1
+      + Sau ShiftRows         : A619 D7F1 97A7 AD85 7184 1AB4 D695 9135
+      + Sau MixColumns        : 5A07 02C6 EFAB E5B9 DBF8 067E B77A 250F
+      + Khoa vong k_i         : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+      + Het vong 6            : B666 4943 FB8E 9035 4207 0F49 DDCE BEA8
+    [Vong  7]
+      + Sau SubBytes          : 4E33 3B1A 0F19 6096 2CC5 763B C18B AEC2
+      + Sau ShiftRows         : 4E19 76C2 0FC5 AE1A 2C8B 3B96 C133 603B
+      + Sau MixColumns        : 0324 E622 FE6D A34E 73FA 70F3 973C 7F7D
+      + Khoa vong k_i         : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+      + Het vong 7            : 2251 F1A5 CB3D C145 DF55 1BCF 5127 8FE6
+    [Vong  8]
+      + Sau SubBytes          : 93D1 A106 1F27 786E 9EFC AF8A D1CC 738E
+      + Sau ShiftRows         : 9327 AF8E 1FFC 7306 9ECC A16E D1D1 788A
+      + Sau MixColumns        : 75B9 7821 546F 0FA2 A78B B908 236A 75CE
+      + Khoa vong k_i         : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+      + Het vong 8            : 7B40 7B12 6FC6 6E9A 308D B30C 7277 8F51
+    [Vong  9]
+      + Sau SubBytes          : 2109 21C9 A8B4 9FB8 045D 6DFE 40F5 73D1
+      + Sau ShiftRows         : 21B4 6DD1 A85D 73C9 04F5 21B8 4009 9FFE
+      + Sau MixColumns        : 3934 2703 164E 5344 952E 60B3 FA16 75B1
+      + Khoa vong k_i         : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+      + Het vong 9            : 88E0 FFE1 9C33 EA9E 8855 D36D B670 3CF0
+    [Vong 10 - Vong cuoi (bo qua MixColumns)]
+      + Sau SubBytes          : C4E1 16F8 DEC3 870B C4FC 663C 4E51 EB8C
+      + Sau ShiftRows         : C4C3 668C DEFC EBF8 C451 160B 4EE1 873C
+      + Khoa vong k_10        : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+      + Het vong 10 (Dau ra)  : 702C 3D47 E06E 09E9 E7B8 47C4 216E 9FB2
+    Ma tran trang thai cuoi cung:
+        [ 70 E0 E7 21 ]
+        [ 2C 6E B8 6E ]
+        [ 3D 09 47 9F ]
+        [ 47 E9 C4 B2 ]
+
+  => Khoi ma c_1     : 702C 3D47 E06E 09E9 E7B8 47C4 216E 9FB2
+
+========================================================================
+[AES-CBC ENC | Khoi 2/4]
+  Ban ro m_2         : 6D61 2076 6120 416E 2074 6F61 6E20 6D61
+  Vector c_1         : 702C 3D47 E06E 09E9 E7B8 47C4 216E 9FB2
+  m_2 ^ c_1          : 1D4D 1D31 814E 4887 C7CC 28A5 4F4E F2D3
+
+  --- [MO RONG KHOA AES-128 - KEY EXPANSION] ---
+    Khoa vong k_0  : 0000 0000 0000 0000 0000 0000 0000 0000
+    Khoa vong k_1  : 6263 6363 6263 6363 6263 6363 6263 6363
+    Khoa vong k_2  : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+    Khoa vong k_3  : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+    Khoa vong k_4  : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+    Khoa vong k_5  : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+    Khoa vong k_6  : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+    Khoa vong k_7  : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+    Khoa vong k_8  : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+    Khoa vong k_9  : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+    Khoa vong k_10 : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+
+  --- [MA HOA AES-128: KHOI TAO & 10 VONG BIEN DOI] ---
+      + Dau vao (128-bit)     : 1D4D 1D31 814E 4887 C7CC 28A5 4F4E F2D3
+    Ma tran trang thai ban dau (nap theo cot):
+        [ 1D 81 C7 4F ]
+        [ 4D 4E CC 4E ]
+        [ 1D 48 28 F2 ]
+        [ 31 87 A5 D3 ]
+    [Khoi tao] Cong khoa dau k_0:
+      + Dau vao ^ k_0         : 1D4D 1D31 814E 4887 C7CC 28A5 4F4E F2D3
+    [Vong  1]
+      + Sau SubBytes          : A4E3 A4C7 0C2F 5217 C64B 3406 842F 8966
+      + Sau ShiftRows         : A42F 3466 0C4B 89C7 C62F A417 84E3 5206
+      + Sau MixColumns        : 70C0 4920 8BDD 1C43 5578 83F4 79A9 C92A
+      + Khoa vong k_i         : 6263 6363 6263 6363 6263 6363 6263 6363
+      + Het vong 1            : 12A3 2A43 E9BE 7F20 371B E097 1BCA AA49
+    [Vong  2]
+      + Sau SubBytes          : C90A E51A 1EAE D2B7 9AAF E188 AF74 AC3B
+      + Sau ShiftRows         : C9AE E13B 1EAF AC1A 9A74 E5B7 AF0A D288
+      + Sau MixColumns        : BA8D F379 60AE DC15 E1F1 FD51 015E 9939
+      + Khoa vong k_i         : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+      + Het vong 2            : 2115 6BB0 9955 27BF 7A69 6598 F8A5 6293
+    [Vong  3]
+      + Sau SubBytes          : FD59 7FE7 EEFC CC08 DAF9 4D46 4106 AADC
+      + Sau ShiftRows         : FDFC 4DDC EEF9 AAE7 DA06 7F08 4159 CC46
+      + Sau MixColumns        : 6F15 E40E 9A05 6AAF D25F 3A1C E3FA 51DA
+      + Khoa vong k_i         : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+      + Het vong 3            : FF82 D05E F369 A555 20AB 6D2F E8F5 FD43
+    [Vong  4]
+      + Sau SubBytes          : 1613 7058 0DF9 06FC B762 3C15 9BE6 541A
+      + Sau ShiftRows         : 16F9 3C1A 0D62 5458 B7E6 70FC 9B13 0615
+      + Sau MixColumns        : 1AA1 B9CB B06D 2F91 C80C AEB7 0BA2 BB89
+      + Khoa vong k_i         : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+      + Het vong 4            : F4A7 63B0 3707 3A10 BD92 EC05 7533 55A2
+    [Vong  5]
+      + Sau SubBytes          : BF5C FBE7 9AC5 80CA 7A4F CE6B 9DC3 FC3A
+      + Sau ShiftRows         : BFC5 CE3A 9A4F FCE7 7AC3 FBCA 9D5C 806B
+      + Sau MixColumns        : C55D B3A5 E5FC 04D3 9B3B 1139 2ED5 67B6
+      + Khoa vong k_i         : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+      + Het vong 5            : BA73 982D 1DB8 3ADA 16E1 6D82 DD9E F526
+    [Vong  6]
+      + Sau SubBytes          : F48F 46D8 A46C 8057 47F8 3C13 C10B E6F7
+      + Sau ShiftRows         : F46C 3CF7 A4F8 E6D8 470B 4657 C18F 8013
+      + Sau MixColumns        : 8C9F E2A2 7EA6 F842 82CC 392A 804C 6071
+      + Khoa vong k_i         : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+      + Het vong 6            : 60FE A927 6A83 8DCE 1B33 301D EAF8 FBD6
+    [Vong  7]
+      + Sau SubBytes          : D0BB D3CC 02EC 5D8B AFC3 04A4 8741 0FF6
+      + Sau ShiftRows         : D0EC 04F6 02C3 0FCC AF41 D38B 87BB 5DA4
+      + Sau MixColumns        : 66E9 3574 9942 9049 DEC8 D575 3AA9 7127
+      + Khoa vong k_i         : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+      + Het vong 7            : 479C 22F3 AC12 F242 7267 BE49 FCB2 81BC
+    [Vong  8]
+      + Sau SubBytes          : A0DE 930D 91C9 892C 4085 AE3B B037 0C65
+      + Sau ShiftRows         : A0C9 AE65 9185 0C0D 4037 932C B0DE 893B
+      + Sau MixColumns        : D0A5 8156 AC99 1B3B 66AC 3E3C B0AC 2AEA
+      + Khoa vong k_i         : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+      + Het vong 8            : DE5C 8265 9730 7A03 F1AA 3438 E1B1 D075
+    [Vong  9]
+      + Sau SubBytes          : 1D4A 134D 8804 DA7B A1AC 1807 F8C8 709D
+      + Sau ShiftRows         : 1D04 189D 88AC 704D A1C8 137B F84A DA07
+      + Sau MixColumns        : B3A0 951A D916 13C5 7264 C2D5 E81E 148D
+      + Khoa vong k_i         : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+      + Het vong 9            : 0274 4DF8 536B AA1F 6F1F 710B A478 5DCC
+    [Vong 10 - Vong cuoi (bo qua MixColumns)]
+      + Sau SubBytes          : 7792 E341 ED7F ACC0 A8C0 A32B 49BC 4C4B
+      + Sau ShiftRows         : 777F A34B EDC0 4C41 A8BC E3C0 4992 AC2B
+      + Khoa vong k_10        : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+      + Het vong 10 (Dau ra)  : C390 F880 D352 AE50 8B55 B20F 261D B4A5
+    Ma tran trang thai cuoi cung:
+        [ C3 D3 8B 26 ]
+        [ 90 52 55 1D ]
+        [ F8 AE B2 B4 ]
+        [ 80 50 0F A5 ]
+
+  => Khoi ma c_2     : C390 F880 D352 AE50 8B55 B20F 261D B4A5
+
+========================================================================
+[AES-CBC ENC | Khoi 3/4]
+  Ban ro m_3         : 6E67 202D 204E 686F 6D20 3520 2D20 486F
+  Vector c_2         : C390 F880 D352 AE50 8B55 B20F 261D B4A5
+  m_3 ^ c_2          : ADF7 D8AD F31C C63F E675 872F 0B3D FCCA
+
+  --- [MO RONG KHOA AES-128 - KEY EXPANSION] ---
+    Khoa vong k_0  : 0000 0000 0000 0000 0000 0000 0000 0000
+    Khoa vong k_1  : 6263 6363 6263 6363 6263 6363 6263 6363
+    Khoa vong k_2  : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+    Khoa vong k_3  : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+    Khoa vong k_4  : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+    Khoa vong k_5  : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+    Khoa vong k_6  : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+    Khoa vong k_7  : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+    Khoa vong k_8  : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+    Khoa vong k_9  : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+    Khoa vong k_10 : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+
+  --- [MA HOA AES-128: KHOI TAO & 10 VONG BIEN DOI] ---
+      + Dau vao (128-bit)     : ADF7 D8AD F31C C63F E675 872F 0B3D FCCA
+    Ma tran trang thai ban dau (nap theo cot):
+        [ AD F3 E6 0B ]
+        [ F7 1C 75 3D ]
+        [ D8 C6 87 FC ]
+        [ AD 3F 2F CA ]
+    [Khoi tao] Cong khoa dau k_0:
+      + Dau vao ^ k_0         : ADF7 D8AD F31C C63F E675 872F 0B3D FCCA
+    [Vong  1]
+      + Sau SubBytes          : 9568 6195 0D9C B475 8E9D 1715 2B27 B074
+      + Sau ShiftRows         : 959C 1774 0D9D B095 8E27 6175 2B68 B415
+      + Sau MixColumns        : EDFB BBC7 8372 4F0B 7A16 F425 4F29 0F8B
+      + Khoa vong k_i         : 6263 6363 6263 6363 6263 6363 6263 6363
+      + Het vong 1            : 8F98 D8A4 E111 2C68 1875 9746 2D4A 6CE8
+    [Vong  2]
+      + Sau SubBytes          : 7346 6149 F882 7145 AD9D 885A D8D6 509B
+      + Sau ShiftRows         : 7382 889B F89D 5049 ADD6 6145 D846 715A
+      + Sau MixColumns        : 6874 4CB2 4E60 1E4C 04FC 76D1 4A9D 92F0
+      + Khoa vong k_i         : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+      + Het vong 2            : F3EC D47B B79B E5E6 9F64 EE18 B366 695A
+    [Vong  3]
+      + Sau SubBytes          : 0DCE 4821 A914 D98E DB43 28AD 6D33 F9BE
+      + Sau ShiftRows         : 0D14 28BE A943 F921 DB33 488E 6DCE D9AD
+      + Sau MixColumns        : B0E3 904C 541E 6018 3EEB F10A E737 E6E1
+      + Khoa vong k_i         : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+      + Het vong 3            : 2074 A41C 3D72 AFE2 CC1F A639 EC38 4A78
+    [Vong  4]
+      + Sau SubBytes          : B792 499C 2740 7998 4BC0 2412 CE07 D6BC
+      + Sau ShiftRows         : B740 24BC 27C0 D69C 4B07 4998 CE92 7912
+      + Sau MixColumns        : 2DE7 60C5 5F41 EF5C 4E06 6DB8 4168 9886
+      + Khoa vong k_i         : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+      + Het vong 4            : C3E1 BABE D82B FADD 3B98 2F0A 3FF9 76AD
+    [Vong  5]
+      + Sau SubBytes          : 2EF8 F4AE 61F1 2DC1 E246 1567 7599 3895
+      + Sau ShiftRows         : 2EF1 1595 6146 38AE E299 F4C1 75F8 2D67
+      + Sau MixColumns        : D47D 51A7 9E0B BE9A 5A0D D0C9 B38E 7E84
+      + Khoa vong k_i         : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+      + Het vong 5            : AB53 7A2F 664F 8093 D7D7 AC72 40C5 EC14
+    [Vong  6]
+      + Sau SubBytes          : 62ED DA15 3384 CDDC 0E0E 9140 09A6 CEFA
+      + Sau ShiftRows         : 6284 91FA 330E CE15 0EA6 DADC 09ED CD40
+      + Sau MixColumns        : 3823 CA5C AF73 85BF EBF0 78CD B3C4 A5BB
+      + Khoa vong k_i         : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+      + Het vong 6            : D442 81D9 BB56 F033 720F 71FA D970 3E1C
+    [Vong  7]
+      + Sau SubBytes          : 482C 0C35 EAB1 8CC3 4076 A32D 3551 B29C
+      + Sau ShiftRows         : 48B1 A39C EA76 B235 4051 0CC3 352C 8C2D
+      + Sau MixColumns        : 6753 1BE9 D2FE BC8B BC35 5700 BFCF 6DA5
+      + Khoa vong k_i         : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+      + Het vong 7            : 4626 0C6E E7AE DE80 109A 3C3C 79D4 9D3E
+    [Vong  8]
+      + Sau SubBytes          : 5AF7 FE9F 94E4 1DCD CAB8 EBEB B648 5EB2
+      + Sau ShiftRows         : 5AE4 EBB2 94B8 5E9F CA48 FECD B6F7 1DEB
+      + Sau MixColumns        : DA1D BE9E 2182 2A64 648E 2972 838F 5DE6
+      + Khoa vong k_i         : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+      + Het vong 8            : D4E4 BDAD 1A2B 4B5C F388 2376 D292 A779
+    [Vong  9]
+      + Sau SubBytes          : 4869 7A95 A2F1 B34A 0DC4 2638 B54F 5CB6
+      + Sau ShiftRows         : 48F1 26B6 A2C4 5C95 0D4F 7A4A B569 B338
+      + Sau MixColumns        : 086D 3478 C140 7A54 FB57 68B6 4191 E96E
+      + Khoa vong k_i         : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+      + Het vong 9            : B9B9 EC9A 4B3D C38E E62C DB68 0DF7 A02F
+    [Vong 10 - Vong cuoi (bo qua MixColumns)]
+      + Sau SubBytes          : 5656 CEB8 B327 2E19 8E71 B945 D768 E015
+      + Sau ShiftRows         : 5627 B915 B371 E0B8 8E68 CE19 D756 2E45
+      + Khoa vong k_10        : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+      + Het vong 10 (Dau ra)  : E2C8 E2DE 8DE3 02A9 AD81 9FD6 B8D9 36CB
+    Ma tran trang thai cuoi cung:
+        [ E2 8D AD B8 ]
+        [ C8 E3 81 D9 ]
+        [ E2 02 9F 36 ]
+        [ DE A9 D6 CB ]
+
+  => Khoi ma c_3     : E2C8 E2DE 8DE3 02A9 AD81 9FD6 B8D9 36CB
+
+========================================================================
+[AES-CBC ENC | Khoi 4/4]
+  Ban ro m_4         : 616E 6720 4769 6120 4261 6F21 0404 0404
+  Vector c_3         : E2C8 E2DE 8DE3 02A9 AD81 9FD6 B8D9 36CB
+  m_4 ^ c_3          : 83A6 85FE CA8A 6389 EFE0 F0F7 BCDD 32CF
+
+  --- [MO RONG KHOA AES-128 - KEY EXPANSION] ---
+    Khoa vong k_0  : 0000 0000 0000 0000 0000 0000 0000 0000
+    Khoa vong k_1  : 6263 6363 6263 6363 6263 6363 6263 6363
+    Khoa vong k_2  : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+    Khoa vong k_3  : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+    Khoa vong k_4  : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+    Khoa vong k_5  : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+    Khoa vong k_6  : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+    Khoa vong k_7  : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+    Khoa vong k_8  : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+    Khoa vong k_9  : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+    Khoa vong k_10 : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+
+  --- [MA HOA AES-128: KHOI TAO & 10 VONG BIEN DOI] ---
+      + Dau vao (128-bit)     : 83A6 85FE CA8A 6389 EFE0 F0F7 BCDD 32CF
+    Ma tran trang thai ban dau (nap theo cot):
+        [ 83 CA EF BC ]
+        [ A6 8A E0 DD ]
+        [ 85 63 F0 32 ]
+        [ FE 89 F7 CF ]
+    [Khoi tao] Cong khoa dau k_0:
+      + Dau vao ^ k_0         : 83A6 85FE CA8A 6389 EFE0 F0F7 BCDD 32CF
+    [Vong  1]
+      + Sau SubBytes          : EC24 97BB 747E FBA7 DFE1 8C68 65C1 238A
+      + Sau ShiftRows         : EC7E 8C8A 74E1 23BB DFC1 97A7 6524 FB68
+      + Sau MixColumns        : 4715 14D2 4873 0533 CD43 D979 3553 14A0
+      + Khoa vong k_i         : 6263 6363 6263 6363 6263 6363 6263 6363
+      + Het vong 1            : 2576 77B1 2A10 6650 AF20 BA1A 5730 77C3
+    [Vong  2]
+      + Sau SubBytes          : 3F38 F5C8 E5CA 3353 79B7 F4A2 5B04 F52E
+      + Sau ShiftRows         : 3FCA F42E E5B7 F5C8 7904 F553 5B38 33A2
+      + Sau MixColumns        : E199 7423 2E5C E0FD 5826 79DC 6FDC F8B9
+      + Khoa vong k_i         : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+      + Het vong 2            : 7A01 ECEA D7A7 1B57 C3BE E115 9627 0313
+    [Vong  3]
+      + Sau SubBytes          : DA7C CE87 0E5C AF5B 2EAE F859 90CC 7B7D
+      + Sau ShiftRows         : DA5C F87D 0EAE 7B87 2ECC CE5B 907C AF59
+      + Sau MixColumns        : CE0C EA2B 0943 C4D2 86BF 88C6 49DB 42CA
+      + Khoa vong k_i         : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+      + Het vong 3            : 5E9B DE7B 602F 0B28 744B DFF5 42D4 EE53
+    [Vong  4]
+      + Sau SubBytes          : 5814 1D21 D015 2B34 92B3 9EE6 2C48 28ED
+      + Sau ShiftRows         : 5815 9EED D0B3 2821 9248 1D34 2C14 2BE6
+      + Sau MixColumns        : FC26 46A2 7CF4 50B2 CE11 BC90 A99F 5F9C
+      + Khoa vong k_i         : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+      + Het vong 4            : 1220 9CD9 FB9E 4533 BB8F FE22 D70E B1B7
+    [Vong  5]
+      + Sau SubBytes          : C9B7 DE35 0F0B 6EC3 EA73 BB93 0EAB C8A9
+      + Sau ShiftRows         : C90B BBA9 0F73 C835 EAAB DEC3 0EB7 6E93
+      + Sau MixColumns        : 86A0 4FB9 769F A8C0 341D B8CD 235A CBF6
+      + Khoa vong k_i         : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+      + Het vong 5            : F98E 6431 8EDB 96C9 B9C7 C476 D011 5966
+    [Vong  6]
+      + Sau SubBytes          : 9919 43C7 19B9 90DD 56C6 1C38 7082 CB33
+      + Sau ShiftRows         : 99B9 1C33 19C6 CBC7 5682 43DD 7019 9038
+      + Sau MixColumns        : D6E7 4D73 6F0F 00B3 AF51 2E9A 63D1 1A69
+      + Khoa vong k_i         : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+      + Het vong 6            : 3A86 06F6 7B2A 753F 36AE 27AD 0965 81CE
+    [Vong  7]
+      + Sau SubBytes          : 8044 6F42 21E5 9D75 05E4 CC95 014D 0C8B
+      + Sau ShiftRows         : 80E5 CC8B 21E4 0C42 054D 6F75 0144 9D95
+      + Sau MixColumns        : 6895 60BF 3BA4 1B0F C75B 09C7 C6A0 C0EB
+      + Khoa vong k_i         : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+      + Het vong 7            : 49E0 7738 0EF4 7904 6BF4 62FB 00BB 3070
+    [Vong  8]
+      + Sau SubBytes          : 3BE1 F507 ABBF B6F2 7FBF AA0F 63EA 0451
+      + Sau ShiftRows         : 3BBF AA51 ABBF 0407 7FEA F5F2 63E1 B60F
+      + Sau MixColumns        : 57EA 38FA 94C5 1553 DC46 6961 4774 E4EC
+      + Khoa vong k_i         : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+      + Het vong 8            : 5913 3BC9 AF6C 746B 4B40 6365 1669 1E73
+    [Vong  9]
+      + Sau SubBytes          : CB7D E2DD 7950 927F B309 FB4D 47F9 728F
+      + Sau ShiftRows         : CB50 FB8F 7909 72DD B3F9 E27F 477D 924D
+      + Sau MixColumns        : 09F2 FCE8 4620 E851 F018 142B D65D D2BC
+      + Khoa vong k_i         : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+      + Het vong 9            : B826 240A CC5D 518B ED63 A7F5 9A3B 9BFD
+    [Vong 10 - Vong cuoi (bo qua MixColumns)]
+      + Sau SubBytes          : 6CF7 3667 4B4C D13D 55FB 5CE6 B8E2 1454
+      + Sau ShiftRows         : 6C4C 5C54 4BFB 1467 55E2 363D B8F7 D1E6
+      + Khoa vong k_10        : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+      + Het vong 10 (Dau ra)  : D8A3 079F 7569 F676 760B 67F2 D778 C968
+    Ma tran trang thai cuoi cung:
+        [ D8 75 76 D7 ]
+        [ A3 69 0B 78 ]
+        [ 07 F6 67 C9 ]
+        [ 9F 76 F2 68 ]
+
+  => Khoi ma c_4     : D8A3 079F 7569 F676 760B 67F2 D778 C968
+
+Chuoi ban ma AES-CBC (64 byte Hex): 70 2C 3D 47 E0 6E 09 E9 E7 B8 47 C4 21 6E 9F B2 C3 90 F8 80 D3 52 AE 50 8B 55 B2 0F 26 1D B4 A5 E2 C8 E2 DE 8D E3 02 A9 AD 81 9F D6 B8 D9 36 CB D8 A3 07 9F 75 69 F6 76 76 0B 67 F2 D7 78 C9 68 
+
+>>> [BAT DAU GIAI MA AES-128-CBC] <<<
+Do dai ban ma : 64 byte (4 khoi) | IV (c_0): 0001 0203 0405 0607 0809 0A0B 0C0D 0E0F
+
+========================================================================
+[AES-CBC DEC | Khoi 1/4]
+  Khoi ma c_1        : 702C 3D47 E06E 09E9 E7B8 47C4 216E 9FB2
+  Vector c_0         : 0001 0203 0405 0607 0809 0A0B 0C0D 0E0F
+
+  --- [MO RONG KHOA AES-128 - KEY EXPANSION] ---
+    Khoa vong k_0  : 0000 0000 0000 0000 0000 0000 0000 0000
+    Khoa vong k_1  : 6263 6363 6263 6363 6263 6363 6263 6363
+    Khoa vong k_2  : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+    Khoa vong k_3  : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+    Khoa vong k_4  : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+    Khoa vong k_5  : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+    Khoa vong k_6  : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+    Khoa vong k_7  : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+    Khoa vong k_8  : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+    Khoa vong k_9  : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+    Khoa vong k_10 : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+
+  --- [GIAI MA AES-128: 10 VONG BIEN DOI NGUOC] ---
+      + Ban ma vao (128-bit)  : 702C 3D47 E06E 09E9 E7B8 47C4 216E 9FB2
+    Ma tran trang thai ban ma:
+        [ 70 E0 E7 21 ]
+        [ 2C 6E B8 6E ]
+        [ 3D 09 47 9F ]
+        [ 47 E9 C4 B2 ]
+    [Khoi tao] Cong khoa k_10:
+      + Ban ma ^ k_10         : C4C3 668C DEFC EBF8 C451 160B 4EE1 873C
+    [Vong nguoc  9]
+      + Sau InvShiftRows      : C4E1 16F8 DEC3 870B C4FC 663C 4E51 EB8C
+      + Sau InvSubBytes       : 88E0 FFE1 9C33 EA9E 8855 D36D B670 3CF0
+      + Khoa vong k_i         : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+      + Sau AddRoundKey       : 3934 2703 164E 5344 952E 60B3 FA16 75B1
+      + Sau InvMixColumns     : 21B4 6DD1 A85D 73C9 04F5 21B8 4009 9FFE
+    [Vong nguoc  8]
+      + Sau InvShiftRows      : 2109 21C9 A8B4 9FB8 045D 6DFE 40F5 73D1
+      + Sau InvSubBytes       : 7B40 7B12 6FC6 6E9A 308D B30C 7277 8F51
+      + Khoa vong k_i         : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+      + Sau AddRoundKey       : 75B9 7821 546F 0FA2 A78B B908 236A 75CE
+      + Sau InvMixColumns     : 9327 AF8E 1FFC 7306 9ECC A16E D1D1 788A
+    [Vong nguoc  7]
+      + Sau InvShiftRows      : 93D1 A106 1F27 786E 9EFC AF8A D1CC 738E
+      + Sau InvSubBytes       : 2251 F1A5 CB3D C145 DF55 1BCF 5127 8FE6
+      + Khoa vong k_i         : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+      + Sau AddRoundKey       : 0324 E622 FE6D A34E 73FA 70F3 973C 7F7D
+      + Sau InvMixColumns     : 4E19 76C2 0FC5 AE1A 2C8B 3B96 C133 603B
+    [Vong nguoc  6]
+      + Sau InvShiftRows      : 4E33 3B1A 0F19 6096 2CC5 763B C18B AEC2
+      + Sau InvSubBytes       : B666 4943 FB8E 9035 4207 0F49 DDCE BEA8
+      + Khoa vong k_i         : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+      + Sau AddRoundKey       : 5A07 02C6 EFAB E5B9 DBF8 067E B77A 250F
+      + Sau InvMixColumns     : A619 D7F1 97A7 AD85 7184 1AB4 D695 9135
+    [Vong nguoc  5]
+      + Sau InvShiftRows      : A695 1A85 9719 91B4 71A7 D735 D684 ADF1
+      + Sau InvSubBytes       : C5AD 4367 858E ACC6 2C89 0DD9 4A4F 182B
+      + Khoa vong k_i         : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+      + Sau AddRoundKey       : BA83 68EF 7DCA 92CF A153 7162 B904 8ABB
+      + Sau InvMixColumns     : 94DC 21D7 6295 425F 9B7B 9293 9449 A4F5
+    [Vong nguoc  4]
+      + Sau InvShiftRows      : 9449 925F 62DC A493 9B95 21F5 947B 42D7
+      + Sau InvSubBytes       : E7A4 7484 AB93 1D22 E8AD 7B77 E703 F60D
+      + Khoa vong k_i         : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+      + Sau AddRoundKey       : 09A2 AEFF 2CF9 08A3 9D33 39C5 9992 1826
+      + Sau InvMixColumns     : 85BE CD0C AED0 7676 8826 8874 3BFD D023
+    [Vong nguoc  3]
+      + Sau InvShiftRows      : 85FD 8876 AEBE D074 88D0 CD23 3B26 760C
+      + Sau InvSubBytes       : 6721 970F BE5A 60CA 9760 8032 4923 0F81
+      + Khoa vong k_i         : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+      + Sau AddRoundKey       : F7B6 A35F D736 AF30 6594 D701 422C A318
+      + Sau InvMixColumns     : 1C37 29BF 56A4 D25E 6674 9AAF 10DE 405B
+    [Vong nguoc  2]
+      + Sau InvShiftRows      : 1CDE 9A5E 5637 40AF 66A4 295B 1074 D2BF
+      + Sau InvSubBytes       : C49C 379D B9B2 721B D31D 4C57 7CCA 7FF4
+      + Khoa vong k_i         : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+      + Sau AddRoundKey       : 5F04 AF54 4049 89B1 4885 D49E 8531 845E
+      + Sau InvMixColumns     : D3C5 78CE F9BD 5227 5C98 D596 C1D4 1C67
+    [Vong nguoc  1]
+      + Sau InvShiftRows      : D3D4 D527 F9C5 1C96 5CBD 7867 C198 52CE
+      + Sau InvSubBytes       : A919 B53D 6907 C435 A7CD C10A DDE2 48EC
+      + Khoa vong k_i         : 6263 6363 6263 6363 6263 6363 6263 6363
+      + Sau AddRoundKey       : CB7A D65E 0B64 A756 C5AE A269 BF81 2B8F
+      + Sau InvMixColumns     : 2C43 4315 5133 DA26 4350 7FCC 83D0 38F1
+    [Buoc cuoi - Giai ma vong 0 (bo qua InvMixColumns)]
+      + Sau InvShiftRows      : 2CD0 7F26 5143 38CC 4333 43F1 8350 DA15
+      + Sau InvSubBytes       : 4260 6B23 7064 7627 6466 642B 416C 7A2F
+      + Khoa vong k_0         : 0000 0000 0000 0000 0000 0000 0000 0000
+      + Sau k_0 (Ban ro)      : 4260 6B23 7064 7627 6466 642B 416C 7A2F
+    Ma tran trang thai giai ma:
+        [ 42 70 64 41 ]
+        [ 60 64 66 6C ]
+        [ 6B 76 64 7A ]
+        [ 23 27 2B 2F ]
+
+  D_k(c_1)           : 4260 6B23 7064 7627 6466 642B 416C 7A2F
+  => Ban ro m_1      : 4261 6920 7461 7020 6C6F 6E20 4D61 7420
+
+========================================================================
+[AES-CBC DEC | Khoi 2/4]
+  Khoi ma c_2        : C390 F880 D352 AE50 8B55 B20F 261D B4A5
+  Vector c_1         : 702C 3D47 E06E 09E9 E7B8 47C4 216E 9FB2
+
+  --- [MO RONG KHOA AES-128 - KEY EXPANSION] ---
+    Khoa vong k_0  : 0000 0000 0000 0000 0000 0000 0000 0000
+    Khoa vong k_1  : 6263 6363 6263 6363 6263 6363 6263 6363
+    Khoa vong k_2  : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+    Khoa vong k_3  : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+    Khoa vong k_4  : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+    Khoa vong k_5  : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+    Khoa vong k_6  : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+    Khoa vong k_7  : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+    Khoa vong k_8  : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+    Khoa vong k_9  : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+    Khoa vong k_10 : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+
+  --- [GIAI MA AES-128: 10 VONG BIEN DOI NGUOC] ---
+      + Ban ma vao (128-bit)  : C390 F880 D352 AE50 8B55 B20F 261D B4A5
+    Ma tran trang thai ban ma:
+        [ C3 D3 8B 26 ]
+        [ 90 52 55 1D ]
+        [ F8 AE B2 B4 ]
+        [ 80 50 0F A5 ]
+    [Khoi tao] Cong khoa k_10:
+      + Ban ma ^ k_10         : 777F A34B EDC0 4C41 A8BC E3C0 4992 AC2B
+    [Vong nguoc  9]
+      + Sau InvShiftRows      : 7792 E341 ED7F ACC0 A8C0 A32B 49BC 4C4B
+      + Sau InvSubBytes       : 0274 4DF8 536B AA1F 6F1F 710B A478 5DCC
+      + Khoa vong k_i         : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+      + Sau AddRoundKey       : B3A0 951A D916 13C5 7264 C2D5 E81E 148D
+      + Sau InvMixColumns     : 1D04 189D 88AC 704D A1C8 137B F84A DA07
+    [Vong nguoc  8]
+      + Sau InvShiftRows      : 1D4A 134D 8804 DA7B A1AC 1807 F8C8 709D
+      + Sau InvSubBytes       : DE5C 8265 9730 7A03 F1AA 3438 E1B1 D075
+      + Khoa vong k_i         : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+      + Sau AddRoundKey       : D0A5 8156 AC99 1B3B 66AC 3E3C B0AC 2AEA
+      + Sau InvMixColumns     : A0C9 AE65 9185 0C0D 4037 932C B0DE 893B
+    [Vong nguoc  7]
+      + Sau InvShiftRows      : A0DE 930D 91C9 892C 4085 AE3B B037 0C65
+      + Sau InvSubBytes       : 479C 22F3 AC12 F242 7267 BE49 FCB2 81BC
+      + Khoa vong k_i         : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+      + Sau AddRoundKey       : 66E9 3574 9942 9049 DEC8 D575 3AA9 7127
+      + Sau InvMixColumns     : D0EC 04F6 02C3 0FCC AF41 D38B 87BB 5DA4
+    [Vong nguoc  6]
+      + Sau InvShiftRows      : D0BB D3CC 02EC 5D8B AFC3 04A4 8741 0FF6
+      + Sau InvSubBytes       : 60FE A927 6A83 8DCE 1B33 301D EAF8 FBD6
+      + Khoa vong k_i         : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+      + Sau AddRoundKey       : 8C9F E2A2 7EA6 F842 82CC 392A 804C 6071
+      + Sau InvMixColumns     : F46C 3CF7 A4F8 E6D8 470B 4657 C18F 8013
+    [Vong nguoc  5]
+      + Sau InvShiftRows      : F48F 46D8 A46C 8057 47F8 3C13 C10B E6F7
+      + Sau InvSubBytes       : BA73 982D 1DB8 3ADA 16E1 6D82 DD9E F526
+      + Khoa vong k_i         : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+      + Sau AddRoundKey       : C55D B3A5 E5FC 04D3 9B3B 1139 2ED5 67B6
+      + Sau InvMixColumns     : BFC5 CE3A 9A4F FCE7 7AC3 FBCA 9D5C 806B
+    [Vong nguoc  4]
+      + Sau InvShiftRows      : BF5C FBE7 9AC5 80CA 7A4F CE6B 9DC3 FC3A
+      + Sau InvSubBytes       : F4A7 63B0 3707 3A10 BD92 EC05 7533 55A2
+      + Khoa vong k_i         : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+      + Sau AddRoundKey       : 1AA1 B9CB B06D 2F91 C80C AEB7 0BA2 BB89
+      + Sau InvMixColumns     : 16F9 3C1A 0D62 5458 B7E6 70FC 9B13 0615
+    [Vong nguoc  3]
+      + Sau InvShiftRows      : 1613 7058 0DF9 06FC B762 3C15 9BE6 541A
+      + Sau InvSubBytes       : FF82 D05E F369 A555 20AB 6D2F E8F5 FD43
+      + Khoa vong k_i         : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+      + Sau AddRoundKey       : 6F15 E40E 9A05 6AAF D25F 3A1C E3FA 51DA
+      + Sau InvMixColumns     : FDFC 4DDC EEF9 AAE7 DA06 7F08 4159 CC46
+    [Vong nguoc  2]
+      + Sau InvShiftRows      : FD59 7FE7 EEFC CC08 DAF9 4D46 4106 AADC
+      + Sau InvSubBytes       : 2115 6BB0 9955 27BF 7A69 6598 F8A5 6293
+      + Khoa vong k_i         : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+      + Sau AddRoundKey       : BA8D F379 60AE DC15 E1F1 FD51 015E 9939
+      + Sau InvMixColumns     : C9AE E13B 1EAF AC1A 9A74 E5B7 AF0A D288
+    [Vong nguoc  1]
+      + Sau InvShiftRows      : C90A E51A 1EAE D2B7 9AAF E188 AF74 AC3B
+      + Sau InvSubBytes       : 12A3 2A43 E9BE 7F20 371B E097 1BCA AA49
+      + Khoa vong k_i         : 6263 6363 6263 6363 6263 6363 6263 6363
+      + Sau AddRoundKey       : 70C0 4920 8BDD 1C43 5578 83F4 79A9 C92A
+      + Sau InvMixColumns     : A42F 3466 0C4B 89C7 C62F A417 84E3 5206
+    [Buoc cuoi - Giai ma vong 0 (bo qua InvMixColumns)]
+      + Sau InvShiftRows      : A4E3 A4C7 0C2F 5217 C64B 3406 842F 8966
+      + Sau InvSubBytes       : 1D4D 1D31 814E 4887 C7CC 28A5 4F4E F2D3
+      + Khoa vong k_0         : 0000 0000 0000 0000 0000 0000 0000 0000
+      + Sau k_0 (Ban ro)      : 1D4D 1D31 814E 4887 C7CC 28A5 4F4E F2D3
+    Ma tran trang thai giai ma:
+        [ 1D 81 C7 4F ]
+        [ 4D 4E CC 4E ]
+        [ 1D 48 28 F2 ]
+        [ 31 87 A5 D3 ]
+
+  D_k(c_2)           : 1D4D 1D31 814E 4887 C7CC 28A5 4F4E F2D3
+  => Ban ro m_2      : 6D61 2076 6120 416E 2074 6F61 6E20 6D61
+
+========================================================================
+[AES-CBC DEC | Khoi 3/4]
+  Khoi ma c_3        : E2C8 E2DE 8DE3 02A9 AD81 9FD6 B8D9 36CB
+  Vector c_2         : C390 F880 D352 AE50 8B55 B20F 261D B4A5
+
+  --- [MO RONG KHOA AES-128 - KEY EXPANSION] ---
+    Khoa vong k_0  : 0000 0000 0000 0000 0000 0000 0000 0000
+    Khoa vong k_1  : 6263 6363 6263 6363 6263 6363 6263 6363
+    Khoa vong k_2  : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+    Khoa vong k_3  : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+    Khoa vong k_4  : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+    Khoa vong k_5  : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+    Khoa vong k_6  : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+    Khoa vong k_7  : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+    Khoa vong k_8  : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+    Khoa vong k_9  : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+    Khoa vong k_10 : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+
+  --- [GIAI MA AES-128: 10 VONG BIEN DOI NGUOC] ---
+      + Ban ma vao (128-bit)  : E2C8 E2DE 8DE3 02A9 AD81 9FD6 B8D9 36CB
+    Ma tran trang thai ban ma:
+        [ E2 8D AD B8 ]
+        [ C8 E3 81 D9 ]
+        [ E2 02 9F 36 ]
+        [ DE A9 D6 CB ]
+    [Khoi tao] Cong khoa k_10:
+      + Ban ma ^ k_10         : 5627 B915 B371 E0B8 8E68 CE19 D756 2E45
+    [Vong nguoc  9]
+      + Sau InvShiftRows      : 5656 CEB8 B327 2E19 8E71 B945 D768 E015
+      + Sau InvSubBytes       : B9B9 EC9A 4B3D C38E E62C DB68 0DF7 A02F
+      + Khoa vong k_i         : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+      + Sau AddRoundKey       : 086D 3478 C140 7A54 FB57 68B6 4191 E96E
+      + Sau InvMixColumns     : 48F1 26B6 A2C4 5C95 0D4F 7A4A B569 B338
+    [Vong nguoc  8]
+      + Sau InvShiftRows      : 4869 7A95 A2F1 B34A 0DC4 2638 B54F 5CB6
+      + Sau InvSubBytes       : D4E4 BDAD 1A2B 4B5C F388 2376 D292 A779
+      + Khoa vong k_i         : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+      + Sau AddRoundKey       : DA1D BE9E 2182 2A64 648E 2972 838F 5DE6
+      + Sau InvMixColumns     : 5AE4 EBB2 94B8 5E9F CA48 FECD B6F7 1DEB
+    [Vong nguoc  7]
+      + Sau InvShiftRows      : 5AF7 FE9F 94E4 1DCD CAB8 EBEB B648 5EB2
+      + Sau InvSubBytes       : 4626 0C6E E7AE DE80 109A 3C3C 79D4 9D3E
+      + Khoa vong k_i         : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+      + Sau AddRoundKey       : 6753 1BE9 D2FE BC8B BC35 5700 BFCF 6DA5
+      + Sau InvMixColumns     : 48B1 A39C EA76 B235 4051 0CC3 352C 8C2D
+    [Vong nguoc  6]
+      + Sau InvShiftRows      : 482C 0C35 EAB1 8CC3 4076 A32D 3551 B29C
+      + Sau InvSubBytes       : D442 81D9 BB56 F033 720F 71FA D970 3E1C
+      + Khoa vong k_i         : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+      + Sau AddRoundKey       : 3823 CA5C AF73 85BF EBF0 78CD B3C4 A5BB
+      + Sau InvMixColumns     : 6284 91FA 330E CE15 0EA6 DADC 09ED CD40
+    [Vong nguoc  5]
+      + Sau InvShiftRows      : 62ED DA15 3384 CDDC 0E0E 9140 09A6 CEFA
+      + Sau InvSubBytes       : AB53 7A2F 664F 8093 D7D7 AC72 40C5 EC14
+      + Khoa vong k_i         : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+      + Sau AddRoundKey       : D47D 51A7 9E0B BE9A 5A0D D0C9 B38E 7E84
+      + Sau InvMixColumns     : 2EF1 1595 6146 38AE E299 F4C1 75F8 2D67
+    [Vong nguoc  4]
+      + Sau InvShiftRows      : 2EF8 F4AE 61F1 2DC1 E246 1567 7599 3895
+      + Sau InvSubBytes       : C3E1 BABE D82B FADD 3B98 2F0A 3FF9 76AD
+      + Khoa vong k_i         : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+      + Sau AddRoundKey       : 2DE7 60C5 5F41 EF5C 4E06 6DB8 4168 9886
+      + Sau InvMixColumns     : B740 24BC 27C0 D69C 4B07 4998 CE92 7912
+    [Vong nguoc  3]
+      + Sau InvShiftRows      : B792 499C 2740 7998 4BC0 2412 CE07 D6BC
+      + Sau InvSubBytes       : 2074 A41C 3D72 AFE2 CC1F A639 EC38 4A78
+      + Khoa vong k_i         : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+      + Sau AddRoundKey       : B0E3 904C 541E 6018 3EEB F10A E737 E6E1
+      + Sau InvMixColumns     : 0D14 28BE A943 F921 DB33 488E 6DCE D9AD
+    [Vong nguoc  2]
+      + Sau InvShiftRows      : 0DCE 4821 A914 D98E DB43 28AD 6D33 F9BE
+      + Sau InvSubBytes       : F3EC D47B B79B E5E6 9F64 EE18 B366 695A
+      + Khoa vong k_i         : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+      + Sau AddRoundKey       : 6874 4CB2 4E60 1E4C 04FC 76D1 4A9D 92F0
+      + Sau InvMixColumns     : 7382 889B F89D 5049 ADD6 6145 D846 715A
+    [Vong nguoc  1]
+      + Sau InvShiftRows      : 7346 6149 F882 7145 AD9D 885A D8D6 509B
+      + Sau InvSubBytes       : 8F98 D8A4 E111 2C68 1875 9746 2D4A 6CE8
+      + Khoa vong k_i         : 6263 6363 6263 6363 6263 6363 6263 6363
+      + Sau AddRoundKey       : EDFB BBC7 8372 4F0B 7A16 F425 4F29 0F8B
+      + Sau InvMixColumns     : 959C 1774 0D9D B095 8E27 6175 2B68 B415
+    [Buoc cuoi - Giai ma vong 0 (bo qua InvMixColumns)]
+      + Sau InvShiftRows      : 9568 6195 0D9C B475 8E9D 1715 2B27 B074
+      + Sau InvSubBytes       : ADF7 D8AD F31C C63F E675 872F 0B3D FCCA
+      + Khoa vong k_0         : 0000 0000 0000 0000 0000 0000 0000 0000
+      + Sau k_0 (Ban ro)      : ADF7 D8AD F31C C63F E675 872F 0B3D FCCA
+    Ma tran trang thai giai ma:
+        [ AD F3 E6 0B ]
+        [ F7 1C 75 3D ]
+        [ D8 C6 87 FC ]
+        [ AD 3F 2F CA ]
+
+  D_k(c_3)           : ADF7 D8AD F31C C63F E675 872F 0B3D FCCA
+  => Ban ro m_3      : 6E67 202D 204E 686F 6D20 3520 2D20 486F
+
+========================================================================
+[AES-CBC DEC | Khoi 4/4]
+  Khoi ma c_4        : D8A3 079F 7569 F676 760B 67F2 D778 C968
+  Vector c_3         : E2C8 E2DE 8DE3 02A9 AD81 9FD6 B8D9 36CB
+
+  --- [MO RONG KHOA AES-128 - KEY EXPANSION] ---
+    Khoa vong k_0  : 0000 0000 0000 0000 0000 0000 0000 0000
+    Khoa vong k_1  : 6263 6363 6263 6363 6263 6363 6263 6363
+    Khoa vong k_2  : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+    Khoa vong k_3  : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+    Khoa vong k_4  : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+    Khoa vong k_5  : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+    Khoa vong k_6  : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+    Khoa vong k_7  : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+    Khoa vong k_8  : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+    Khoa vong k_9  : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+    Khoa vong k_10 : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+
+  --- [GIAI MA AES-128: 10 VONG BIEN DOI NGUOC] ---
+      + Ban ma vao (128-bit)  : D8A3 079F 7569 F676 760B 67F2 D778 C968
+    Ma tran trang thai ban ma:
+        [ D8 75 76 D7 ]
+        [ A3 69 0B 78 ]
+        [ 07 F6 67 C9 ]
+        [ 9F 76 F2 68 ]
+    [Khoi tao] Cong khoa k_10:
+      + Ban ma ^ k_10         : 6C4C 5C54 4BFB 1467 55E2 363D B8F7 D1E6
+    [Vong nguoc  9]
+      + Sau InvShiftRows      : 6CF7 3667 4B4C D13D 55FB 5CE6 B8E2 1454
+      + Sau InvSubBytes       : B826 240A CC5D 518B ED63 A7F5 9A3B 9BFD
+      + Khoa vong k_i         : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+      + Sau AddRoundKey       : 09F2 FCE8 4620 E851 F018 142B D65D D2BC
+      + Sau InvMixColumns     : CB50 FB8F 7909 72DD B3F9 E27F 477D 924D
+    [Vong nguoc  8]
+      + Sau InvShiftRows      : CB7D E2DD 7950 927F B309 FB4D 47F9 728F
+      + Sau InvSubBytes       : 5913 3BC9 AF6C 746B 4B40 6365 1669 1E73
+      + Khoa vong k_i         : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+      + Sau AddRoundKey       : 57EA 38FA 94C5 1553 DC46 6961 4774 E4EC
+      + Sau InvMixColumns     : 3BBF AA51 ABBF 0407 7FEA F5F2 63E1 B60F
+    [Vong nguoc  7]
+      + Sau InvShiftRows      : 3BE1 F507 ABBF B6F2 7FBF AA0F 63EA 0451
+      + Sau InvSubBytes       : 49E0 7738 0EF4 7904 6BF4 62FB 00BB 3070
+      + Khoa vong k_i         : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+      + Sau AddRoundKey       : 6895 60BF 3BA4 1B0F C75B 09C7 C6A0 C0EB
+      + Sau InvMixColumns     : 80E5 CC8B 21E4 0C42 054D 6F75 0144 9D95
+    [Vong nguoc  6]
+      + Sau InvShiftRows      : 8044 6F42 21E5 9D75 05E4 CC95 014D 0C8B
+      + Sau InvSubBytes       : 3A86 06F6 7B2A 753F 36AE 27AD 0965 81CE
+      + Khoa vong k_i         : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+      + Sau AddRoundKey       : D6E7 4D73 6F0F 00B3 AF51 2E9A 63D1 1A69
+      + Sau InvMixColumns     : 99B9 1C33 19C6 CBC7 5682 43DD 7019 9038
+    [Vong nguoc  5]
+      + Sau InvShiftRows      : 9919 43C7 19B9 90DD 56C6 1C38 7082 CB33
+      + Sau InvSubBytes       : F98E 6431 8EDB 96C9 B9C7 C476 D011 5966
+      + Khoa vong k_i         : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+      + Sau AddRoundKey       : 86A0 4FB9 769F A8C0 341D B8CD 235A CBF6
+      + Sau InvMixColumns     : C90B BBA9 0F73 C835 EAAB DEC3 0EB7 6E93
+    [Vong nguoc  4]
+      + Sau InvShiftRows      : C9B7 DE35 0F0B 6EC3 EA73 BB93 0EAB C8A9
+      + Sau InvSubBytes       : 1220 9CD9 FB9E 4533 BB8F FE22 D70E B1B7
+      + Khoa vong k_i         : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+      + Sau AddRoundKey       : FC26 46A2 7CF4 50B2 CE11 BC90 A99F 5F9C
+      + Sau InvMixColumns     : 5815 9EED D0B3 2821 9248 1D34 2C14 2BE6
+    [Vong nguoc  3]
+      + Sau InvShiftRows      : 5814 1D21 D015 2B34 92B3 9EE6 2C48 28ED
+      + Sau InvSubBytes       : 5E9B DE7B 602F 0B28 744B DFF5 42D4 EE53
+      + Khoa vong k_i         : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+      + Sau AddRoundKey       : CE0C EA2B 0943 C4D2 86BF 88C6 49DB 42CA
+      + Sau InvMixColumns     : DA5C F87D 0EAE 7B87 2ECC CE5B 907C AF59
+    [Vong nguoc  2]
+      + Sau InvShiftRows      : DA7C CE87 0E5C AF5B 2EAE F859 90CC 7B7D
+      + Sau InvSubBytes       : 7A01 ECEA D7A7 1B57 C3BE E115 9627 0313
+      + Khoa vong k_i         : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+      + Sau AddRoundKey       : E199 7423 2E5C E0FD 5826 79DC 6FDC F8B9
+      + Sau InvMixColumns     : 3FCA F42E E5B7 F5C8 7904 F553 5B38 33A2
+    [Vong nguoc  1]
+      + Sau InvShiftRows      : 3F38 F5C8 E5CA 3353 79B7 F4A2 5B04 F52E
+      + Sau InvSubBytes       : 2576 77B1 2A10 6650 AF20 BA1A 5730 77C3
+      + Khoa vong k_i         : 6263 6363 6263 6363 6263 6363 6263 6363
+      + Sau AddRoundKey       : 4715 14D2 4873 0533 CD43 D979 3553 14A0
+      + Sau InvMixColumns     : EC7E 8C8A 74E1 23BB DFC1 97A7 6524 FB68
+    [Buoc cuoi - Giai ma vong 0 (bo qua InvMixColumns)]
+      + Sau InvShiftRows      : EC24 97BB 747E FBA7 DFE1 8C68 65C1 238A
+      + Sau InvSubBytes       : 83A6 85FE CA8A 6389 EFE0 F0F7 BCDD 32CF
+      + Khoa vong k_0         : 0000 0000 0000 0000 0000 0000 0000 0000
+      + Sau k_0 (Ban ro)      : 83A6 85FE CA8A 6389 EFE0 F0F7 BCDD 32CF
+    Ma tran trang thai giai ma:
+        [ 83 CA EF BC ]
+        [ A6 8A E0 DD ]
+        [ 85 63 F0 32 ]
+        [ FE 89 F7 CF ]
+
+  D_k(c_4)           : 83A6 85FE CA8A 6389 EFE0 F0F7 BCDD 32CF
+  => Ban ro m_4      : 616E 6720 4769 6120 4261 6F21 0404 0404
+
+Go dem PKCS#7: Bo 4 byte dem (0x04) => Con lai 60 byte goc.
+
+>>> TONG KET AES-CBC: "Bai tap lon Mat ma va An toan mang - Nhom 5 - Hoang Gia Bao!" (60B -> 64B ma -> 60B giai) [PASS]
+
+>>> [BAT DAU MA HOA AES-128-CTR (KHONG CAN DEM)] <<<
+Do dai goc : 60 byte | Counter khoi dau: F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0000
+
+========================================================================
+[AES-CTR ENC | Khoi 1 (16 byte)]
+  Counter_1          : F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0000
+  Ban ro m_1         : 42 61 69 20 74 61 70 20 6C 6F 6E 20 4D 61 74 20 
+
+  --- [MO RONG KHOA AES-128 - KEY EXPANSION] ---
+    Khoa vong k_0  : 0000 0000 0000 0000 0000 0000 0000 0000
+    Khoa vong k_1  : 6263 6363 6263 6363 6263 6363 6263 6363
+    Khoa vong k_2  : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+    Khoa vong k_3  : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+    Khoa vong k_4  : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+    Khoa vong k_5  : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+    Khoa vong k_6  : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+    Khoa vong k_7  : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+    Khoa vong k_8  : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+    Khoa vong k_9  : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+    Khoa vong k_10 : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+
+  --- [MA HOA AES-128: KHOI TAO & 10 VONG BIEN DOI] ---
+      + Dau vao (128-bit)     : F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0000
+    Ma tran trang thai ban dau (nap theo cot):
+        [ F0 F4 00 00 ]
+        [ F1 F5 00 00 ]
+        [ F2 F6 00 00 ]
+        [ F3 F7 00 00 ]
+    [Khoi tao] Cong khoa dau k_0:
+      + Dau vao ^ k_0         : F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0000
+    [Vong  1]
+      + Sau SubBytes          : 8CA1 890D BFE6 4268 6363 6363 6363 6363
+      + Sau ShiftRows         : 8CE6 6363 BF63 630D 6363 8968 63A1 4263
+      + Sau MixColumns        : 329D 09CC AED1 0DC0 824D B19F 1F9F E380
+      + Khoa vong k_i         : 6263 6363 6263 6363 6263 6363 6263 6363
+      + Het vong 1            : 50FE 6AAF CCB2 6EA3 E02E D2FC 7DFC 80E3
+    [Vong  2]
+      + Sau SubBytes          : 53BB 0279 4B37 9F0A E131 B5B0 FFB0 CD11
+      + Sau ShiftRows         : 5337 B511 4B31 CD79 E1B0 020A FFBB 9FB0
+      + Sau MixColumns        : 5BE8 2655 711C 70D3 1A96 4B9E 1C98 AA45
+      + Khoa vong k_i         : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+      + Het vong 2            : C070 BE9C 88E7 8B79 810E D357 E563 51EF
+    [Vong  3]
+      + Sau SubBytes          : BA51 AEDE C494 3DB6 0CAB 665B D9FB D1DF
+      + Sau ShiftRows         : BA94 66DF C4AB D1DE 0CFB AEB6 D951 3D5B
+      + Sau MixColumns        : 71FC 9882 7A3F AF8A 16BE 7136 3C67 1FAA
+      + Khoa vong k_i         : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+      + Het vong 3            : E16B ACD2 1353 6070 E44A 2605 3768 B333
+    [Vong  4]
+      + Sau SubBytes          : F87F 91B5 7DED D051 69D6 F76B 9A45 6DC3
+      + Sau ShiftRows         : F8ED F7C3 7DD6 6DB5 6945 9151 9A7F D06B
+      + Sau MixColumns        : F3F8 BE94 43C8 B54D DD1A E6CD 1564 E3CC
+      + Khoa vong k_i         : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+      + Het vong 4            : 1DFE 64EF C4A2 A0CC A884 A47F 6BF5 0DE7
+    [Vong  5]
+      + Sau SubBytes          : A4BB 43DF 1C3A E04B C25F 49D2 7FE6 D794
+      + Sau ShiftRows         : A43A 4994 1C5F D7DF C2E6 434B 7FBB E0D2
+      + Sau MixColumns        : C09F ABB7 D11F 8C09 A69B 7F6E 1AFB 7265
+      + Khoa vong k_i         : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+      + Het vong 5            : BFB1 803F 295B B200 2B41 03D5 E9B0 E0F5
+    [Vong  6]
+      + Sau SubBytes          : 08C8 CD75 A539 3763 F183 7B03 1EE7 E1E6
+      + Sau ShiftRows         : 0839 7BE6 A583 E175 F1E7 CD63 1EC8 3703
+      + Sau MixColumns        : C611 F68D 5BF5 607C 650B 32E4 4BCF BDDB
+      + Khoa vong k_i         : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+      + Het vong 6            : 2A70 BD08 4FD0 15F0 FCF4 3BD3 217B 267C
+    [Vong  7]
+      + Sau SubBytes          : E551 7A30 8470 598C B0BF E266 FD21 F710
+      + Sau ShiftRows         : E570 E210 84BF F730 B021 7A8C FD51 5966
+      + Sau MixColumns        : B328 7A86 0ED3 9EBF EEF0 EA93 2DD2 B4D8
+      + Khoa vong k_i         : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+      + Het vong 7            : 925D 6D01 3B83 FCB4 425F 81AF EBC9 4443
+    [Vong  8]
+      + Sau SubBytes          : 4F4C 3C7C E2EC B08D 2CCF 0C79 E9DD 1B1A
+      + Sau ShiftRows         : 4FEC 0C1A E2CF 1B7C 2CDD 3C8D E94C B079
+      + Sau MixColumns        : A782 9505 F236 9F11 9544 0594 D4C3 552E
+      + Khoa vong k_i         : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+      + Het vong 8            : A97B 9636 C99F FE29 0242 0F90 85DE AFB1
+    [Vong  9]
+      + Sau SubBytes          : D321 9005 DDDB BBA5 772C 7660 971D 79C8
+      + Sau ShiftRows         : D3DB 76C8 DD2C 7905 771D 90A5 9721 BB60
+      + Sau MixColumns        : 752C A748 A90B 0C23 FC43 A545 8D63 7BF8
+      + Khoa vong k_i         : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+      + Het vong 9            : C4F8 7FAA 2376 B5F9 E138 169B C105 32B9
+    [Vong 10 - Vong cuoi (bo qua MixColumns)]
+      + Sau SubBytes          : 1C41 D2AC 2638 D599 F807 4714 786B 2356
+      + Sau ShiftRows         : 1C38 4756 2607 23AC F86B D299 7841 D514
+      + Khoa vong k_10        : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+      + Het vong 10 (Dau ra)  : A8D7 1C9D 1895 C1BD DB82 8356 17CE CD9A
+    Ma tran trang thai cuoi cung:
+        [ A8 18 DB 17 ]
+        [ D7 95 82 CE ]
+        [ 1C C1 83 CD ]
+        [ 9D BD 56 9A ]
+
+  Keystream E_k(Ctr) : A8D7 1C9D 1895 C1BD DB82 8356 17CE CD9A
+  => Ban ma c_1      : EA B6 75 BD 6C F4 B1 9D B7 ED ED 76 5A AF B9 BA 
+
+========================================================================
+[AES-CTR ENC | Khoi 2 (16 byte)]
+  Counter_2          : F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0001
+  Ban ro m_2         : 6D 61 20 76 61 20 41 6E 20 74 6F 61 6E 20 6D 61 
+
+  --- [MO RONG KHOA AES-128 - KEY EXPANSION] ---
+    Khoa vong k_0  : 0000 0000 0000 0000 0000 0000 0000 0000
+    Khoa vong k_1  : 6263 6363 6263 6363 6263 6363 6263 6363
+    Khoa vong k_2  : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+    Khoa vong k_3  : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+    Khoa vong k_4  : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+    Khoa vong k_5  : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+    Khoa vong k_6  : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+    Khoa vong k_7  : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+    Khoa vong k_8  : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+    Khoa vong k_9  : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+    Khoa vong k_10 : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+
+  --- [MA HOA AES-128: KHOI TAO & 10 VONG BIEN DOI] ---
+      + Dau vao (128-bit)     : F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0001
+    Ma tran trang thai ban dau (nap theo cot):
+        [ F0 F4 00 00 ]
+        [ F1 F5 00 00 ]
+        [ F2 F6 00 00 ]
+        [ F3 F7 00 01 ]
+    [Khoi tao] Cong khoa dau k_0:
+      + Dau vao ^ k_0         : F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0001
+    [Vong  1]
+      + Sau SubBytes          : 8CA1 890D BFE6 4268 6363 6363 6363 637C
+      + Sau ShiftRows         : 8CE6 637C BF63 630D 6363 8968 63A1 4263
+      + Sau MixColumns        : 2D82 28F2 AED1 0DC0 824D B19F 1F9F E380
+      + Khoa vong k_i         : 6263 6363 6263 6363 6263 6363 6263 6363
+      + Het vong 1            : 4FE1 4B91 CCB2 6EA3 E02E D2FC 7DFC 80E3
+    [Vong  2]
+      + Sau SubBytes          : 84F8 B381 4B37 9F0A E131 B5B0 FFB0 CD11
+      + Sau ShiftRows         : 8437 B511 4B31 CD81 E1B0 B30A FFF8 9FB0
+      + Sau MixColumns        : EE3F F137 89E4 6338 AB5E 322F D91E E906
+      + Khoa vong k_i         : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+      + Het vong 2            : 75A7 69FE 701F 9892 30C6 AAE6 20E5 12AC
+    [Vong  3]
+      + Sau SubBytes          : 9D5C F9BB 51C0 464F 04B4 AC8E B7D9 C991
+      + Sau ShiftRows         : 9DC0 AC91 51B4 C9BB 04D9 F94F B75C 468E
+      + Sau MixColumns        : 4778 B6E9 17D9 BAE3 CEF2 E5B2 594B EEDF
+      + Khoa vong k_i         : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+      + Het vong 3            : D7EF 82B9 7EB5 7519 3C06 B281 5244 4246
+    [Vong  4]
+      + Sau SubBytes          : 0EDF 1356 F3D5 9DD4 EB6F 370C 001B 2C5A
+      + Sau ShiftRows         : 0ED5 375A F36F 2C56 EB1B 13D4 00DF 9D0C
+      + Sau MixColumns        : 15BC 5B44 360F 3EE1 273C B19D EB15 EA5A
+      + Khoa vong k_i         : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+      + Het vong 4            : FBBA 813F B165 2B60 52A2 F32F 9584 0471
+    [Vong  5]
+      + Sau SubBytes          : 0FF4 0C75 C84D F1D0 003A 0D15 2A5F F2A3
+      + Sau ShiftRows         : 0F4D 0DA3 C83A F275 005F 0CD0 2AF4 F115
+      + Sau MixColumns        : 6721 A60C 42C4 9261 3D7A 2CE8 B7C4 1851
+      + Khoa vong k_i         : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+      + Het vong 5            : 180F 8D84 BA80 AC68 B0A0 5053 448F 8AC1
+    [Vong  6]
+      + Sau SubBytes          : AD76 5D5F F4CD 9145 E7E0 53ED 1B73 7E78
+      + Sau ShiftRows         : ADCD 5378 F4E0 7E5F E773 5D45 1B76 91ED
+      + Sau MixColumns        : 26A1 4E82 E9F2 0927 58A3 E196 D0B2 780B
+      + Khoa vong k_i         : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+      + Het vong 6            : CAC0 0507 FDD7 7CAB C15C E8A1 BA06 E3AC
+    [Vong  7]
+      + Sau SubBytes          : 74BA 6BC5 540E 1062 784A 9B32 F46F 1191
+      + Sau ShiftRows         : 740E 9B91 544A 11C5 786F 6B62 F4BA 1032
+      + Sau MixColumns        : F04F FF30 A236 6836 4879 6748 0499 38C9
+      + Khoa vong k_i         : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+      + Het vong 7            : D13A E8B7 9766 0A3D E4D6 0C74 C282 C852
+    [Vong  8]
+      + Sau SubBytes          : 3E80 9BA9 8833 6727 69F6 FE92 2513 E800
+      + Sau ShiftRows         : 3E33 FE00 88F6 E8A9 6913 9B27 2580 6792
+      + Sau MixColumns        : D741 EA8F 4BF5 55D4 5BDE 3E7D 2405 C6B7
+      + Khoa vong k_i         : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+      + Het vong 8            : D9B8 E9BC 705C 34EC CCD8 3479 7518 3C28
+    [Vong  9]
+      + Sau SubBytes          : 356C 1E65 514A 18CE 4B61 18B6 9DAD EB34
+      + Sau ShiftRows         : 354A 1834 5161 EB65 4BAD 1ECE 9D6C 18B6
+      + Sau MixColumns        : 98BD 1365 8FD0 52B3 AAE6 93E9 3BDB 00BF
+      + Khoa vong k_i         : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+      + Het vong 9            : 2969 CB87 05AD EB69 B79D 2037 77BD 49FE
+    [Vong 10 - Vong cuoi (bo qua MixColumns)]
+      + Sau SubBytes          : A5F9 1F17 6B95 E9F9 A95E B79A F57A 3BBB
+      + Sau ShiftRows         : A595 B7BB 6B5E 3B17 A97A 1FF9 F5F9 E99A
+      + Khoa vong k_10        : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+      + Het vong 10 (Dau ra)  : 117A EC70 55CC D906 8A93 4E36 9A76 F114
+    Ma tran trang thai cuoi cung:
+        [ 11 55 8A 9A ]
+        [ 7A CC 93 76 ]
+        [ EC D9 4E F1 ]
+        [ 70 06 36 14 ]
+
+  Keystream E_k(Ctr) : 117A EC70 55CC D906 8A93 4E36 9A76 F114
+  => Ban ma c_2      : 7C 1B CC 06 34 EC 98 68 AA E7 21 57 F4 56 9C 75 
+
+========================================================================
+[AES-CTR ENC | Khoi 3 (16 byte)]
+  Counter_3          : F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0002
+  Ban ro m_3         : 6E 67 20 2D 20 4E 68 6F 6D 20 35 20 2D 20 48 6F 
+
+  --- [MO RONG KHOA AES-128 - KEY EXPANSION] ---
+    Khoa vong k_0  : 0000 0000 0000 0000 0000 0000 0000 0000
+    Khoa vong k_1  : 6263 6363 6263 6363 6263 6363 6263 6363
+    Khoa vong k_2  : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+    Khoa vong k_3  : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+    Khoa vong k_4  : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+    Khoa vong k_5  : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+    Khoa vong k_6  : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+    Khoa vong k_7  : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+    Khoa vong k_8  : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+    Khoa vong k_9  : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+    Khoa vong k_10 : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+
+  --- [MA HOA AES-128: KHOI TAO & 10 VONG BIEN DOI] ---
+      + Dau vao (128-bit)     : F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0002
+    Ma tran trang thai ban dau (nap theo cot):
+        [ F0 F4 00 00 ]
+        [ F1 F5 00 00 ]
+        [ F2 F6 00 00 ]
+        [ F3 F7 00 02 ]
+    [Khoi tao] Cong khoa dau k_0:
+      + Dau vao ^ k_0         : F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0002
+    [Vong  1]
+      + Sau SubBytes          : 8CA1 890D BFE6 4268 6363 6363 6363 6377
+      + Sau ShiftRows         : 8CE6 6377 BF63 630D 6363 8968 63A1 4263
+      + Sau MixColumns        : 2689 35E4 AED1 0DC0 824D B19F 1F9F E380
+      + Khoa vong k_i         : 6263 6363 6263 6363 6263 6363 6263 6363
+      + Het vong 1            : 44EA 5687 CCB2 6EA3 E02E D2FC 7DFC 80E3
+    [Vong  2]
+      + Sau SubBytes          : 1B87 B117 4B37 9F0A E131 B5B0 FFB0 CD11
+      + Sau ShiftRows         : 1B37 B511 4B31 CD17 E1B0 B10A FF87 9FB0
+      + Sau MixColumns        : CBA0 6E8D 1F72 C20F A958 362D 58E0 9679
+      + Khoa vong k_i         : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+      + Het vong 2            : 5038 F644 E689 39A5 32C0 AEE4 A11B 6DD3
+    [Vong  3]
+      + Sau SubBytes          : 5307 421B 8EA7 1206 23BA E469 32AF 3C66
+      + Sau ShiftRows         : 53A7 E466 8EBA 3C1B 23AF 4206 3207 1269
+      + Sau MixColumns        : D657 8D7A F5BE 6139 E8A6 0284 1663 AA91
+      + Khoa vong k_i         : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+      + Het vong 3            : 46C0 B92A 9CD2 AEC3 1A52 55B7 1D6C 0608
+    [Vong  4]
+      + Sau SubBytes          : 5ABA 56E5 DEB5 E42E A200 FCA9 A450 6F30
+      + Sau ShiftRows         : 5AB5 FC30 DE00 6FE5 A250 562E A4BA E4A9
+      + Sau MixColumns        : BC04 5CC7 2D8A 34C7 D7D6 2CA7 CB55 2DE0
+      + Khoa vong k_i         : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+      + Het vong 4            : 5202 86BC AAE0 2146 A248 6E15 B5C4 C3CB
+    [Vong  5]
+      + Sau SubBytes          : 0077 4465 ACE1 FD5A 3A52 9F59 D51C 2E1F
+      + Sau ShiftRows         : 00E1 9F1F AC52 2E65 3A1C 445A D577 FD59
+      + Sau MixColumns        : B87C E540 FE1F 0D59 4E94 40A2 8C7E A85C
+      + Khoa vong k_i         : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+      + Het vong 5            : C752 CEC8 065B 3350 C34E 3C19 7F35 3ACC
+    [Vong  6]
+      + Sau SubBytes          : C600 8BE8 6F39 C353 2E2F EBD4 D296 804B
+      + Sau ShiftRows         : C639 EB4B 6F2F 80E8 2E96 8B53 D200 C3D4
+      + Sau MixColumns        : 7CD9 EF15 C742 78D5 25CC 40C9 A858 281D
+      + Khoa vong k_i         : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+      + Het vong 6            : 90B8 A490 D367 0D59 BC33 49FE C2EC B3BA
+    [Vong  7]
+      + Sau SubBytes          : 606C 4960 6685 D7CB 65C3 3BBB 25CE 6DF4
+      + Sau ShiftRows         : 6085 3BF4 66C3 6D60 65CE 49CB 256C D7BB
+      + Sau MixColumns        : 9BC8 94ED 9F2C DFC4 01F2 7FA5 9224 2AB9
+      + Khoa vong k_i         : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+      + Het vong 7            : BABD 836A AA7C BDCF AD5D 1499 543F DA22
+    [Vong  8]
+      + Sau SubBytes          : F47A EC02 AC10 7A8A 954C FAEE 2075 5793
+      + Sau ShiftRows         : F410 FA93 AC4C 5702 9575 EC8A 207A 7AEE
+      + Sau MixColumns        : AA52 A5D0 C2CF 48F0 C8DA A632 5AB4 87A7
+      + Khoa vong k_i         : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+      + Het vong 8            : A4AB A6E3 F966 29C8 5FDC AC36 0BA9 7D38
+    [Vong  9]
+      + Sau SubBytes          : 4962 2411 9933 A5E8 CF86 9105 2BD3 FF07
+      + Sau ShiftRows         : 4933 9107 9986 FF11 CFD3 24E8 2B62 A505
+      + Sau MixColumns        : 5180 4A77 5685 C9EB 27F6 7776 501E 17B0
+      + Khoa vong k_i         : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+      + Het vong 9            : E054 9295 DCF8 7031 3A8D C4A8 1C78 5EF1
+    [Vong 10 - Vong cuoi (bo qua MixColumns)]
+      + Sau SubBytes          : E120 4F2A 8641 51C7 805D 1CC2 9CBC 58A1
+      + Sau ShiftRows         : E141 1CA1 865D 582A 80BC 4FC7 9C20 51C2
+      + Khoa vong k_10        : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+      + Het vong 10 (Dau ra)  : 55AE 476A B8CF BA3B A355 1E08 F3AF 494C
+    Ma tran trang thai cuoi cung:
+        [ 55 B8 A3 F3 ]
+        [ AE CF 55 AF ]
+        [ 47 BA 1E 49 ]
+        [ 6A 3B 08 4C ]
+
+  Keystream E_k(Ctr) : 55AE 476A B8CF BA3B A355 1E08 F3AF 494C
+  => Ban ma c_3      : 3B C9 67 47 98 81 D2 54 CE 75 2B 28 DE 8F 01 23 
+
+========================================================================
+[AES-CTR ENC | Khoi 4 (12 byte)]
+  Counter_4          : F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0003
+  Ban ro m_4         : 61 6E 67 20 47 69 61 20 42 61 6F 21 
+
+  --- [MO RONG KHOA AES-128 - KEY EXPANSION] ---
+    Khoa vong k_0  : 0000 0000 0000 0000 0000 0000 0000 0000
+    Khoa vong k_1  : 6263 6363 6263 6363 6263 6363 6263 6363
+    Khoa vong k_2  : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+    Khoa vong k_3  : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+    Khoa vong k_4  : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+    Khoa vong k_5  : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+    Khoa vong k_6  : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+    Khoa vong k_7  : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+    Khoa vong k_8  : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+    Khoa vong k_9  : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+    Khoa vong k_10 : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+
+  --- [MA HOA AES-128: KHOI TAO & 10 VONG BIEN DOI] ---
+      + Dau vao (128-bit)     : F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0003
+    Ma tran trang thai ban dau (nap theo cot):
+        [ F0 F4 00 00 ]
+        [ F1 F5 00 00 ]
+        [ F2 F6 00 00 ]
+        [ F3 F7 00 03 ]
+    [Khoi tao] Cong khoa dau k_0:
+      + Dau vao ^ k_0         : F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0003
+    [Vong  1]
+      + Sau SubBytes          : 8CA1 890D BFE6 4268 6363 6363 6363 637B
+      + Sau ShiftRows         : 8CE6 637B BF63 630D 6363 8968 63A1 4263
+      + Sau MixColumns        : 2A85 21FC AED1 0DC0 824D B19F 1F9F E380
+      + Khoa vong k_i         : 6263 6363 6263 6363 6263 6363 6263 6363
+      + Het vong 1            : 48E6 429F CCB2 6EA3 E02E D2FC 7DFC 80E3
+    [Vong  2]
+      + Sau SubBytes          : 528E 2CDB 4B37 9F0A E131 B5B0 FFB0 CD11
+      + Sau ShiftRows         : 5237 B511 4B31 CDDB E1B0 2C0A FF8E 9FB0
+      + Sau MixColumns        : 59E9 2756 D3BE 8D8C 34E4 17B0 43F2 9F70
+      + Khoa vong k_i         : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+      + Het vong 2            : C271 BF9F 2A45 7626 AF7C 8F79 BA09 64DA
+    [Vong  3]
+      + Sau SubBytes          : 25A3 08DB E56E 38F7 7910 73B6 F401 4357
+      + Sau ShiftRows         : 256E 7357 E510 43DB 7901 08F7 F4A3 38B6
+      + Sau MixColumns        : DC3B 54DC 79DB 05CA 0E94 6A77 8357 E6EB
+      + Khoa vong k_i         : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+      + Het vong 3            : 4CAC 608C 10B7 CA30 FC60 3D44 8858 4A72
+    [Vong  4]
+      + Sau SubBytes          : 2991 D064 CAA9 7404 B0D0 271B C46A D640
+      + Sau ShiftRows         : 29A9 2740 CAD0 D664 B06A D004 C491 741B
+      + Sau MixColumns        : D549 0E75 5674 018B 110B 6D79 547A 9084
+      + Khoa vong k_i         : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+      + Het vong 4            : 3B4F D40E D11E 140A 6495 2FCB 2AEB 7EAF
+    [Vong  5]
+      + Sau SubBytes          : E284 48AB 3E72 FA67 432A 151F E5E9 F379
+      + Sau ShiftRows         : E272 1579 3E2A F3AB 43E9 4867 E584 FA1F
+      + Sau MixColumns        : 2540 31A8 5ACF 0FD6 8935 93AA A3FC AF74
+      + Khoa vong k_i         : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+      + Het vong 5            : 5A6E 1A20 A28B 31DF 04EF EF11 50B7 3DE4
+    [Vong  6]
+      + Sau SubBytes          : BE9F A2B7 3A3D C79E F2DF DF82 53A9 2769
+      + Sau ShiftRows         : BE3D DF69 3ADF 27B7 F2A9 A29E 539F C782
+      + Sau MixColumns        : 96D7 9DE9 9E41 69C3 23D8 BD21 59A6 C4B2
+      + Khoa vong k_i         : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+      + Het vong 6            : 7AB6 D66C 8A64 1C4F BA27 B416 3312 5F15
+    [Vong  7]
+      + Sau SubBytes          : DA4E F650 7E43 9C84 F4CC 8D47 C3C9 CF59
+      + Sau ShiftRows         : DA43 8D59 7ECC CF50 F4C9 F684 C34E 9C47
+      + Sau MixColumns        : BE89 7309 2CE7 C721 C1F8 5D2B 94A7 6702
+      + Khoa vong k_i         : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+      + Het vong 7            : 9FFC 648E 19B7 A52A 6D57 3617 52BC 9799
+    [Vong  8]
+      + Sau SubBytes          : DBB0 4319 D4A9 06E5 3C5B 05F0 0065 88EE
+      + Sau ShiftRows         : DBA9 05EE D45B 8819 3C65 43E5 00B0 06F0
+      + Sau MixColumns        : A673 511D CFF8 AF86 71D6 EBB3 3D81 B74D
+      + Khoa vong k_i         : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+      + Het vong 8            : A88A 522E F451 CEBE E6D0 E1B7 6C9C 4DD2
+    [Vong  9]
+      + Sau SubBytes          : C27E 0031 BFD1 8BAE 8E70 F8A9 50DE E3B5
+      + Sau ShiftRows         : C2D1 F8B5 BF70 E331 8EDE 00AE 507E 8BA9
+      + Sau MixColumns        : BADD 3C05 2750 412B D087 B910 0083 C34C
+      + Khoa vong k_i         : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+      + Het vong 9            : 0B09 E4E7 AD2D F8F1 CDFC 0ACE 4CE5 8A0D
+    [Vong 10 - Vong cuoi (bo qua MixColumns)]
+      + Sau SubBytes          : 2B01 6994 95D8 41A1 BDB0 678B 29D9 7ED7
+      + Sau ShiftRows         : 2BD8 67D7 95B0 7E94 BDD9 69A1 2901 418B
+      + Khoa vong k_10        : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+      + Het vong 10 (Dau ra)  : 9F37 3C1C AB22 9C85 9E30 386E 468E 5905
+    Ma tran trang thai cuoi cung:
+        [ 9F AB 9E 46 ]
+        [ 37 22 30 8E ]
+        [ 3C 9C 38 59 ]
+        [ 1C 85 6E 05 ]
+
+  Keystream E_k(Ctr) : 9F37 3C1C AB22 9C85 9E30 386E 468E 5905
+  => Ban ma c_4      : FE 59 5B 3C EC 4B FD A5 DC 51 57 4F 
+
+Chuoi ban ma AES-CTR (60 byte Hex): EA B6 75 BD 6C F4 B1 9D B7 ED ED 76 5A AF B9 BA 7C 1B CC 06 34 EC 98 68 AA E7 21 57 F4 56 9C 75 3B C9 67 47 98 81 D2 54 CE 75 2B 28 DE 8F 01 23 FE 59 5B 3C EC 4B FD A5 DC 51 57 4F 
+
+>>> [BAT DAU GIAI MA AES-128-CTR (DUNG LAI HAM MA HOA E_k)] <<<
+Do dai ma  : 60 byte | Counter khoi dau: F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0000
+
+========================================================================
+[AES-CTR DEC | Khoi 1 (16 byte)]
+  Counter_1          : F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0000
+  Ban ma c_1         : EA B6 75 BD 6C F4 B1 9D B7 ED ED 76 5A AF B9 BA 
+
+  --- [MO RONG KHOA AES-128 - KEY EXPANSION] ---
+    Khoa vong k_0  : 0000 0000 0000 0000 0000 0000 0000 0000
+    Khoa vong k_1  : 6263 6363 6263 6363 6263 6363 6263 6363
+    Khoa vong k_2  : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+    Khoa vong k_3  : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+    Khoa vong k_4  : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+    Khoa vong k_5  : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+    Khoa vong k_6  : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+    Khoa vong k_7  : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+    Khoa vong k_8  : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+    Khoa vong k_9  : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+    Khoa vong k_10 : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+
+  --- [MA HOA AES-128: KHOI TAO & 10 VONG BIEN DOI] ---
+      + Dau vao (128-bit)     : F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0000
+    Ma tran trang thai ban dau (nap theo cot):
+        [ F0 F4 00 00 ]
+        [ F1 F5 00 00 ]
+        [ F2 F6 00 00 ]
+        [ F3 F7 00 00 ]
+    [Khoi tao] Cong khoa dau k_0:
+      + Dau vao ^ k_0         : F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0000
+    [Vong  1]
+      + Sau SubBytes          : 8CA1 890D BFE6 4268 6363 6363 6363 6363
+      + Sau ShiftRows         : 8CE6 6363 BF63 630D 6363 8968 63A1 4263
+      + Sau MixColumns        : 329D 09CC AED1 0DC0 824D B19F 1F9F E380
+      + Khoa vong k_i         : 6263 6363 6263 6363 6263 6363 6263 6363
+      + Het vong 1            : 50FE 6AAF CCB2 6EA3 E02E D2FC 7DFC 80E3
+    [Vong  2]
+      + Sau SubBytes          : 53BB 0279 4B37 9F0A E131 B5B0 FFB0 CD11
+      + Sau ShiftRows         : 5337 B511 4B31 CD79 E1B0 020A FFBB 9FB0
+      + Sau MixColumns        : 5BE8 2655 711C 70D3 1A96 4B9E 1C98 AA45
+      + Khoa vong k_i         : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+      + Het vong 2            : C070 BE9C 88E7 8B79 810E D357 E563 51EF
+    [Vong  3]
+      + Sau SubBytes          : BA51 AEDE C494 3DB6 0CAB 665B D9FB D1DF
+      + Sau ShiftRows         : BA94 66DF C4AB D1DE 0CFB AEB6 D951 3D5B
+      + Sau MixColumns        : 71FC 9882 7A3F AF8A 16BE 7136 3C67 1FAA
+      + Khoa vong k_i         : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+      + Het vong 3            : E16B ACD2 1353 6070 E44A 2605 3768 B333
+    [Vong  4]
+      + Sau SubBytes          : F87F 91B5 7DED D051 69D6 F76B 9A45 6DC3
+      + Sau ShiftRows         : F8ED F7C3 7DD6 6DB5 6945 9151 9A7F D06B
+      + Sau MixColumns        : F3F8 BE94 43C8 B54D DD1A E6CD 1564 E3CC
+      + Khoa vong k_i         : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+      + Het vong 4            : 1DFE 64EF C4A2 A0CC A884 A47F 6BF5 0DE7
+    [Vong  5]
+      + Sau SubBytes          : A4BB 43DF 1C3A E04B C25F 49D2 7FE6 D794
+      + Sau ShiftRows         : A43A 4994 1C5F D7DF C2E6 434B 7FBB E0D2
+      + Sau MixColumns        : C09F ABB7 D11F 8C09 A69B 7F6E 1AFB 7265
+      + Khoa vong k_i         : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+      + Het vong 5            : BFB1 803F 295B B200 2B41 03D5 E9B0 E0F5
+    [Vong  6]
+      + Sau SubBytes          : 08C8 CD75 A539 3763 F183 7B03 1EE7 E1E6
+      + Sau ShiftRows         : 0839 7BE6 A583 E175 F1E7 CD63 1EC8 3703
+      + Sau MixColumns        : C611 F68D 5BF5 607C 650B 32E4 4BCF BDDB
+      + Khoa vong k_i         : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+      + Het vong 6            : 2A70 BD08 4FD0 15F0 FCF4 3BD3 217B 267C
+    [Vong  7]
+      + Sau SubBytes          : E551 7A30 8470 598C B0BF E266 FD21 F710
+      + Sau ShiftRows         : E570 E210 84BF F730 B021 7A8C FD51 5966
+      + Sau MixColumns        : B328 7A86 0ED3 9EBF EEF0 EA93 2DD2 B4D8
+      + Khoa vong k_i         : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+      + Het vong 7            : 925D 6D01 3B83 FCB4 425F 81AF EBC9 4443
+    [Vong  8]
+      + Sau SubBytes          : 4F4C 3C7C E2EC B08D 2CCF 0C79 E9DD 1B1A
+      + Sau ShiftRows         : 4FEC 0C1A E2CF 1B7C 2CDD 3C8D E94C B079
+      + Sau MixColumns        : A782 9505 F236 9F11 9544 0594 D4C3 552E
+      + Khoa vong k_i         : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+      + Het vong 8            : A97B 9636 C99F FE29 0242 0F90 85DE AFB1
+    [Vong  9]
+      + Sau SubBytes          : D321 9005 DDDB BBA5 772C 7660 971D 79C8
+      + Sau ShiftRows         : D3DB 76C8 DD2C 7905 771D 90A5 9721 BB60
+      + Sau MixColumns        : 752C A748 A90B 0C23 FC43 A545 8D63 7BF8
+      + Khoa vong k_i         : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+      + Het vong 9            : C4F8 7FAA 2376 B5F9 E138 169B C105 32B9
+    [Vong 10 - Vong cuoi (bo qua MixColumns)]
+      + Sau SubBytes          : 1C41 D2AC 2638 D599 F807 4714 786B 2356
+      + Sau ShiftRows         : 1C38 4756 2607 23AC F86B D299 7841 D514
+      + Khoa vong k_10        : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+      + Het vong 10 (Dau ra)  : A8D7 1C9D 1895 C1BD DB82 8356 17CE CD9A
+    Ma tran trang thai cuoi cung:
+        [ A8 18 DB 17 ]
+        [ D7 95 82 CE ]
+        [ 1C C1 83 CD ]
+        [ 9D BD 56 9A ]
+
+  Keystream E_k(Ctr) : A8D7 1C9D 1895 C1BD DB82 8356 17CE CD9A
+  => Ban ro m_1      : 42 61 69 20 74 61 70 20 6C 6F 6E 20 4D 61 74 20 
+
+========================================================================
+[AES-CTR DEC | Khoi 2 (16 byte)]
+  Counter_2          : F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0001
+  Ban ma c_2         : 7C 1B CC 06 34 EC 98 68 AA E7 21 57 F4 56 9C 75 
+
+  --- [MO RONG KHOA AES-128 - KEY EXPANSION] ---
+    Khoa vong k_0  : 0000 0000 0000 0000 0000 0000 0000 0000
+    Khoa vong k_1  : 6263 6363 6263 6363 6263 6363 6263 6363
+    Khoa vong k_2  : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+    Khoa vong k_3  : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+    Khoa vong k_4  : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+    Khoa vong k_5  : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+    Khoa vong k_6  : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+    Khoa vong k_7  : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+    Khoa vong k_8  : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+    Khoa vong k_9  : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+    Khoa vong k_10 : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+
+  --- [MA HOA AES-128: KHOI TAO & 10 VONG BIEN DOI] ---
+      + Dau vao (128-bit)     : F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0001
+    Ma tran trang thai ban dau (nap theo cot):
+        [ F0 F4 00 00 ]
+        [ F1 F5 00 00 ]
+        [ F2 F6 00 00 ]
+        [ F3 F7 00 01 ]
+    [Khoi tao] Cong khoa dau k_0:
+      + Dau vao ^ k_0         : F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0001
+    [Vong  1]
+      + Sau SubBytes          : 8CA1 890D BFE6 4268 6363 6363 6363 637C
+      + Sau ShiftRows         : 8CE6 637C BF63 630D 6363 8968 63A1 4263
+      + Sau MixColumns        : 2D82 28F2 AED1 0DC0 824D B19F 1F9F E380
+      + Khoa vong k_i         : 6263 6363 6263 6363 6263 6363 6263 6363
+      + Het vong 1            : 4FE1 4B91 CCB2 6EA3 E02E D2FC 7DFC 80E3
+    [Vong  2]
+      + Sau SubBytes          : 84F8 B381 4B37 9F0A E131 B5B0 FFB0 CD11
+      + Sau ShiftRows         : 8437 B511 4B31 CD81 E1B0 B30A FFF8 9FB0
+      + Sau MixColumns        : EE3F F137 89E4 6338 AB5E 322F D91E E906
+      + Khoa vong k_i         : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+      + Het vong 2            : 75A7 69FE 701F 9892 30C6 AAE6 20E5 12AC
+    [Vong  3]
+      + Sau SubBytes          : 9D5C F9BB 51C0 464F 04B4 AC8E B7D9 C991
+      + Sau ShiftRows         : 9DC0 AC91 51B4 C9BB 04D9 F94F B75C 468E
+      + Sau MixColumns        : 4778 B6E9 17D9 BAE3 CEF2 E5B2 594B EEDF
+      + Khoa vong k_i         : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+      + Het vong 3            : D7EF 82B9 7EB5 7519 3C06 B281 5244 4246
+    [Vong  4]
+      + Sau SubBytes          : 0EDF 1356 F3D5 9DD4 EB6F 370C 001B 2C5A
+      + Sau ShiftRows         : 0ED5 375A F36F 2C56 EB1B 13D4 00DF 9D0C
+      + Sau MixColumns        : 15BC 5B44 360F 3EE1 273C B19D EB15 EA5A
+      + Khoa vong k_i         : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+      + Het vong 4            : FBBA 813F B165 2B60 52A2 F32F 9584 0471
+    [Vong  5]
+      + Sau SubBytes          : 0FF4 0C75 C84D F1D0 003A 0D15 2A5F F2A3
+      + Sau ShiftRows         : 0F4D 0DA3 C83A F275 005F 0CD0 2AF4 F115
+      + Sau MixColumns        : 6721 A60C 42C4 9261 3D7A 2CE8 B7C4 1851
+      + Khoa vong k_i         : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+      + Het vong 5            : 180F 8D84 BA80 AC68 B0A0 5053 448F 8AC1
+    [Vong  6]
+      + Sau SubBytes          : AD76 5D5F F4CD 9145 E7E0 53ED 1B73 7E78
+      + Sau ShiftRows         : ADCD 5378 F4E0 7E5F E773 5D45 1B76 91ED
+      + Sau MixColumns        : 26A1 4E82 E9F2 0927 58A3 E196 D0B2 780B
+      + Khoa vong k_i         : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+      + Het vong 6            : CAC0 0507 FDD7 7CAB C15C E8A1 BA06 E3AC
+    [Vong  7]
+      + Sau SubBytes          : 74BA 6BC5 540E 1062 784A 9B32 F46F 1191
+      + Sau ShiftRows         : 740E 9B91 544A 11C5 786F 6B62 F4BA 1032
+      + Sau MixColumns        : F04F FF30 A236 6836 4879 6748 0499 38C9
+      + Khoa vong k_i         : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+      + Het vong 7            : D13A E8B7 9766 0A3D E4D6 0C74 C282 C852
+    [Vong  8]
+      + Sau SubBytes          : 3E80 9BA9 8833 6727 69F6 FE92 2513 E800
+      + Sau ShiftRows         : 3E33 FE00 88F6 E8A9 6913 9B27 2580 6792
+      + Sau MixColumns        : D741 EA8F 4BF5 55D4 5BDE 3E7D 2405 C6B7
+      + Khoa vong k_i         : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+      + Het vong 8            : D9B8 E9BC 705C 34EC CCD8 3479 7518 3C28
+    [Vong  9]
+      + Sau SubBytes          : 356C 1E65 514A 18CE 4B61 18B6 9DAD EB34
+      + Sau ShiftRows         : 354A 1834 5161 EB65 4BAD 1ECE 9D6C 18B6
+      + Sau MixColumns        : 98BD 1365 8FD0 52B3 AAE6 93E9 3BDB 00BF
+      + Khoa vong k_i         : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+      + Het vong 9            : 2969 CB87 05AD EB69 B79D 2037 77BD 49FE
+    [Vong 10 - Vong cuoi (bo qua MixColumns)]
+      + Sau SubBytes          : A5F9 1F17 6B95 E9F9 A95E B79A F57A 3BBB
+      + Sau ShiftRows         : A595 B7BB 6B5E 3B17 A97A 1FF9 F5F9 E99A
+      + Khoa vong k_10        : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+      + Het vong 10 (Dau ra)  : 117A EC70 55CC D906 8A93 4E36 9A76 F114
+    Ma tran trang thai cuoi cung:
+        [ 11 55 8A 9A ]
+        [ 7A CC 93 76 ]
+        [ EC D9 4E F1 ]
+        [ 70 06 36 14 ]
+
+  Keystream E_k(Ctr) : 117A EC70 55CC D906 8A93 4E36 9A76 F114
+  => Ban ro m_2      : 6D 61 20 76 61 20 41 6E 20 74 6F 61 6E 20 6D 61 
+
+========================================================================
+[AES-CTR DEC | Khoi 3 (16 byte)]
+  Counter_3          : F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0002
+  Ban ma c_3         : 3B C9 67 47 98 81 D2 54 CE 75 2B 28 DE 8F 01 23 
+
+  --- [MO RONG KHOA AES-128 - KEY EXPANSION] ---
+    Khoa vong k_0  : 0000 0000 0000 0000 0000 0000 0000 0000
+    Khoa vong k_1  : 6263 6363 6263 6363 6263 6363 6263 6363
+    Khoa vong k_2  : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+    Khoa vong k_3  : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+    Khoa vong k_4  : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+    Khoa vong k_5  : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+    Khoa vong k_6  : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+    Khoa vong k_7  : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+    Khoa vong k_8  : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+    Khoa vong k_9  : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+    Khoa vong k_10 : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+
+  --- [MA HOA AES-128: KHOI TAO & 10 VONG BIEN DOI] ---
+      + Dau vao (128-bit)     : F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0002
+    Ma tran trang thai ban dau (nap theo cot):
+        [ F0 F4 00 00 ]
+        [ F1 F5 00 00 ]
+        [ F2 F6 00 00 ]
+        [ F3 F7 00 02 ]
+    [Khoi tao] Cong khoa dau k_0:
+      + Dau vao ^ k_0         : F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0002
+    [Vong  1]
+      + Sau SubBytes          : 8CA1 890D BFE6 4268 6363 6363 6363 6377
+      + Sau ShiftRows         : 8CE6 6377 BF63 630D 6363 8968 63A1 4263
+      + Sau MixColumns        : 2689 35E4 AED1 0DC0 824D B19F 1F9F E380
+      + Khoa vong k_i         : 6263 6363 6263 6363 6263 6363 6263 6363
+      + Het vong 1            : 44EA 5687 CCB2 6EA3 E02E D2FC 7DFC 80E3
+    [Vong  2]
+      + Sau SubBytes          : 1B87 B117 4B37 9F0A E131 B5B0 FFB0 CD11
+      + Sau ShiftRows         : 1B37 B511 4B31 CD17 E1B0 B10A FF87 9FB0
+      + Sau MixColumns        : CBA0 6E8D 1F72 C20F A958 362D 58E0 9679
+      + Khoa vong k_i         : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+      + Het vong 2            : 5038 F644 E689 39A5 32C0 AEE4 A11B 6DD3
+    [Vong  3]
+      + Sau SubBytes          : 5307 421B 8EA7 1206 23BA E469 32AF 3C66
+      + Sau ShiftRows         : 53A7 E466 8EBA 3C1B 23AF 4206 3207 1269
+      + Sau MixColumns        : D657 8D7A F5BE 6139 E8A6 0284 1663 AA91
+      + Khoa vong k_i         : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+      + Het vong 3            : 46C0 B92A 9CD2 AEC3 1A52 55B7 1D6C 0608
+    [Vong  4]
+      + Sau SubBytes          : 5ABA 56E5 DEB5 E42E A200 FCA9 A450 6F30
+      + Sau ShiftRows         : 5AB5 FC30 DE00 6FE5 A250 562E A4BA E4A9
+      + Sau MixColumns        : BC04 5CC7 2D8A 34C7 D7D6 2CA7 CB55 2DE0
+      + Khoa vong k_i         : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+      + Het vong 4            : 5202 86BC AAE0 2146 A248 6E15 B5C4 C3CB
+    [Vong  5]
+      + Sau SubBytes          : 0077 4465 ACE1 FD5A 3A52 9F59 D51C 2E1F
+      + Sau ShiftRows         : 00E1 9F1F AC52 2E65 3A1C 445A D577 FD59
+      + Sau MixColumns        : B87C E540 FE1F 0D59 4E94 40A2 8C7E A85C
+      + Khoa vong k_i         : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+      + Het vong 5            : C752 CEC8 065B 3350 C34E 3C19 7F35 3ACC
+    [Vong  6]
+      + Sau SubBytes          : C600 8BE8 6F39 C353 2E2F EBD4 D296 804B
+      + Sau ShiftRows         : C639 EB4B 6F2F 80E8 2E96 8B53 D200 C3D4
+      + Sau MixColumns        : 7CD9 EF15 C742 78D5 25CC 40C9 A858 281D
+      + Khoa vong k_i         : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+      + Het vong 6            : 90B8 A490 D367 0D59 BC33 49FE C2EC B3BA
+    [Vong  7]
+      + Sau SubBytes          : 606C 4960 6685 D7CB 65C3 3BBB 25CE 6DF4
+      + Sau ShiftRows         : 6085 3BF4 66C3 6D60 65CE 49CB 256C D7BB
+      + Sau MixColumns        : 9BC8 94ED 9F2C DFC4 01F2 7FA5 9224 2AB9
+      + Khoa vong k_i         : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+      + Het vong 7            : BABD 836A AA7C BDCF AD5D 1499 543F DA22
+    [Vong  8]
+      + Sau SubBytes          : F47A EC02 AC10 7A8A 954C FAEE 2075 5793
+      + Sau ShiftRows         : F410 FA93 AC4C 5702 9575 EC8A 207A 7AEE
+      + Sau MixColumns        : AA52 A5D0 C2CF 48F0 C8DA A632 5AB4 87A7
+      + Khoa vong k_i         : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+      + Het vong 8            : A4AB A6E3 F966 29C8 5FDC AC36 0BA9 7D38
+    [Vong  9]
+      + Sau SubBytes          : 4962 2411 9933 A5E8 CF86 9105 2BD3 FF07
+      + Sau ShiftRows         : 4933 9107 9986 FF11 CFD3 24E8 2B62 A505
+      + Sau MixColumns        : 5180 4A77 5685 C9EB 27F6 7776 501E 17B0
+      + Khoa vong k_i         : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+      + Het vong 9            : E054 9295 DCF8 7031 3A8D C4A8 1C78 5EF1
+    [Vong 10 - Vong cuoi (bo qua MixColumns)]
+      + Sau SubBytes          : E120 4F2A 8641 51C7 805D 1CC2 9CBC 58A1
+      + Sau ShiftRows         : E141 1CA1 865D 582A 80BC 4FC7 9C20 51C2
+      + Khoa vong k_10        : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+      + Het vong 10 (Dau ra)  : 55AE 476A B8CF BA3B A355 1E08 F3AF 494C
+    Ma tran trang thai cuoi cung:
+        [ 55 B8 A3 F3 ]
+        [ AE CF 55 AF ]
+        [ 47 BA 1E 49 ]
+        [ 6A 3B 08 4C ]
+
+  Keystream E_k(Ctr) : 55AE 476A B8CF BA3B A355 1E08 F3AF 494C
+  => Ban ro m_3      : 6E 67 20 2D 20 4E 68 6F 6D 20 35 20 2D 20 48 6F 
+
+========================================================================
+[AES-CTR DEC | Khoi 4 (12 byte)]
+  Counter_4          : F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0003
+  Ban ma c_4         : FE 59 5B 3C EC 4B FD A5 DC 51 57 4F 
+
+  --- [MO RONG KHOA AES-128 - KEY EXPANSION] ---
+    Khoa vong k_0  : 0000 0000 0000 0000 0000 0000 0000 0000
+    Khoa vong k_1  : 6263 6363 6263 6363 6263 6363 6263 6363
+    Khoa vong k_2  : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+    Khoa vong k_3  : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+    Khoa vong k_4  : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+    Khoa vong k_5  : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+    Khoa vong k_6  : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+    Khoa vong k_7  : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+    Khoa vong k_8  : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+    Khoa vong k_9  : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+    Khoa vong k_10 : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+
+  --- [MA HOA AES-128: KHOI TAO & 10 VONG BIEN DOI] ---
+      + Dau vao (128-bit)     : F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0003
+    Ma tran trang thai ban dau (nap theo cot):
+        [ F0 F4 00 00 ]
+        [ F1 F5 00 00 ]
+        [ F2 F6 00 00 ]
+        [ F3 F7 00 03 ]
+    [Khoi tao] Cong khoa dau k_0:
+      + Dau vao ^ k_0         : F0F1 F2F3 F4F5 F6F7 0000 0000 0000 0003
+    [Vong  1]
+      + Sau SubBytes          : 8CA1 890D BFE6 4268 6363 6363 6363 637B
+      + Sau ShiftRows         : 8CE6 637B BF63 630D 6363 8968 63A1 4263
+      + Sau MixColumns        : 2A85 21FC AED1 0DC0 824D B19F 1F9F E380
+      + Khoa vong k_i         : 6263 6363 6263 6363 6263 6363 6263 6363
+      + Het vong 1            : 48E6 429F CCB2 6EA3 E02E D2FC 7DFC 80E3
+    [Vong  2]
+      + Sau SubBytes          : 528E 2CDB 4B37 9F0A E131 B5B0 FFB0 CD11
+      + Sau ShiftRows         : 5237 B511 4B31 CDDB E1B0 2C0A FF8E 9FB0
+      + Sau MixColumns        : 59E9 2756 D3BE 8D8C 34E4 17B0 43F2 9F70
+      + Khoa vong k_i         : 9B98 98C9 F9FB FBAA 9B98 98C9 F9FB FBAA
+      + Het vong 2            : C271 BF9F 2A45 7626 AF7C 8F79 BA09 64DA
+    [Vong  3]
+      + Sau SubBytes          : 25A3 08DB E56E 38F7 7910 73B6 F401 4357
+      + Sau ShiftRows         : 256E 7357 E510 43DB 7901 08F7 F4A3 38B6
+      + Sau MixColumns        : DC3B 54DC 79DB 05CA 0E94 6A77 8357 E6EB
+      + Khoa vong k_i         : 9097 3450 696C CFFA F2F4 5733 0B0F AC99
+      + Het vong 3            : 4CAC 608C 10B7 CA30 FC60 3D44 8858 4A72
+    [Vong  4]
+      + Sau SubBytes          : 2991 D064 CAA9 7404 B0D0 271B C46A D640
+      + Sau ShiftRows         : 29A9 2740 CAD0 D664 B06A D004 C491 741B
+      + Sau MixColumns        : D549 0E75 5674 018B 110B 6D79 547A 9084
+      + Khoa vong k_i         : EE06 DA7B 876A 1581 759E 42B2 7E91 EE2B
+      + Het vong 4            : 3B4F D40E D11E 140A 6495 2FCB 2AEB 7EAF
+    [Vong  5]
+      + Sau SubBytes          : E284 48AB 3E72 FA67 432A 151F E5E9 F379
+      + Sau ShiftRows         : E272 1579 3E2A F3AB 43E9 4867 E584 FA1F
+      + Sau MixColumns        : 2540 31A8 5ACF 0FD6 8935 93AA A3FC AF74
+      + Khoa vong k_i         : 7F2E 2B88 F844 3E09 8DDA 7CBB F34B 9290
+      + Het vong 5            : 5A6E 1A20 A28B 31DF 04EF EF11 50B7 3DE4
+    [Vong  6]
+      + Sau SubBytes          : BE9F A2B7 3A3D C79E F2DF DF82 53A9 2769
+      + Sau ShiftRows         : BE3D DF69 3ADF 27B7 F2A9 A29E 539F C782
+      + Sau MixColumns        : 96D7 9DE9 9E41 69C3 23D8 BD21 59A6 C4B2
+      + Khoa vong k_i         : EC61 4B85 1425 758C 99FF 0937 6AB4 9BA7
+      + Het vong 6            : 7AB6 D66C 8A64 1C4F BA27 B416 3312 5F15
+    [Vong  7]
+      + Sau SubBytes          : DA4E F650 7E43 9C84 F4CC 8D47 C3C9 CF59
+      + Sau ShiftRows         : DA43 8D59 7ECC CF50 F4C9 F684 C34E 9C47
+      + Sau MixColumns        : BE89 7309 2CE7 C721 C1F8 5D2B 94A7 6702
+      + Khoa vong k_i         : 2175 1787 3550 620B ACAF 6B3C C61B F09B
+      + Het vong 7            : 9FFC 648E 19B7 A52A 6D57 3617 52BC 9799
+    [Vong  8]
+      + Sau SubBytes          : DBB0 4319 D4A9 06E5 3C5B 05F0 0065 88EE
+      + Sau ShiftRows         : DBA9 05EE D45B 8819 3C65 43E5 00B0 06F0
+      + Sau MixColumns        : A673 511D CFF8 AF86 71D6 EBB3 3D81 B74D
+      + Khoa vong k_i         : 0EF9 0333 3BA9 6138 9706 0A04 511D FA9F
+      + Het vong 8            : A88A 522E F451 CEBE E6D0 E1B7 6C9C 4DD2
+    [Vong  9]
+      + Sau SubBytes          : C27E 0031 BFD1 8BAE 8E70 F8A9 50DE E3B5
+      + Sau ShiftRows         : C2D1 F8B5 BF70 E331 8EDE 00AE 507E 8BA9
+      + Sau MixColumns        : BADD 3C05 2750 412B D087 B910 0083 C34C
+      + Khoa vong k_i         : B1D4 D8E2 8A7D B9DA 1D7B B3DE 4C66 4941
+      + Het vong 9            : 0B09 E4E7 AD2D F8F1 CDFC 0ACE 4CE5 8A0D
+    [Vong 10 - Vong cuoi (bo qua MixColumns)]
+      + Sau SubBytes          : 2B01 6994 95D8 41A1 BDB0 678B 29D9 7ED7
+      + Sau ShiftRows         : 2BD8 67D7 95B0 7E94 BDD9 69A1 2901 418B
+      + Khoa vong k_10        : B4EF 5BCB 3E92 E211 23E9 51CF 6F8F 188E
+      + Het vong 10 (Dau ra)  : 9F37 3C1C AB22 9C85 9E30 386E 468E 5905
+    Ma tran trang thai cuoi cung:
+        [ 9F AB 9E 46 ]
+        [ 37 22 30 8E ]
+        [ 3C 9C 38 59 ]
+        [ 1C 85 6E 05 ]
+
+  Keystream E_k(Ctr) : 9F37 3C1C AB22 9C85 9E30 386E 468E 5905
+  => Ban ro m_4      : 61 6E 67 20 47 69 61 20 42 61 6F 21 
+
+>>> TONG KET AES-CTR: "Bai tap lon Mat ma va An toan mang - Nhom 5 - Hoang Gia Bao!" (60B -> 60B ma -> 60B giai) [PASS]
