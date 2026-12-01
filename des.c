@@ -234,7 +234,7 @@ size_t des_cbc_decrypt(const uint8_t *ct, size_t len, const uint64_t K[16], uint
         fprintf(f, "[CBC giai ma] Khoi %zu: C = %016llX\n", i, (unsigned long long)c);
         uint64_t p = des_block(c, K, 1, f) ^ previous;
         block_to_bytes(p, pt + (8 * i));
-        previous = p;
+        previous = c;
     }
 
     size_t pad = pt[len - 1];

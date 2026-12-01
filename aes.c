@@ -282,7 +282,7 @@ size_t aes_cbc_decrypt(const uint8_t *ct, size_t len, uint8_t w[44][4], const ui
         for(int j = 0; j < 16; j++) {
             pt[(16 * i) + j] = x[j] ^ previous[j];
         }
-        memcpy(previous, pt + (16 * i), 16);
+        memcpy(previous, ct + (16 * i), 16);
     }
 
     size_t pad = pt[len - 1];
@@ -293,7 +293,7 @@ size_t aes_cbc_decrypt(const uint8_t *ct, size_t len, uint8_t w[44][4], const ui
     return len - pad;
 }
 
-void counter(const uint8_t nonce[16], uint64_t i, uint8_t ctr[16]) {
+void counter(const uint8_t nonce[8], uint64_t i, uint8_t ctr[16]) {
     for(int j = 0; j < 8; j++) {
         ctr[j] = nonce[j];
     }

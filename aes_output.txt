@@ -142,444 +142,443 @@ PHAN 1: TEST VECTOR
       00 00 00 11
 
 PHAN 2: CHUOI NHAP
-Chuoi: Xin chao co, em la Nguyen Truong Giang
-Do dai: 38 byte
+Chuoi: Dai hoc Bach Khoa Ha Noi - Ly thuyet mat ma
+Do dai: 43 byte
 Key: 2475A2B33475568831E2120013AA5487
 IV: 00112233445566778899AABBCCDDEEFF
 Nonce: A1B2C3D4E5F607180011223344556677CBC
 [CBC ma hoa] Khoi 0
   Ma hoa - input state
-      58 27 A8 EC
-      78 3D FA B8
-      4C 07 C5 83
-      13 18 97 DF
+      44 2C CA EC
+      70 3A F8 96
+      4B 05 C9 86
+      13 57 D3 90
   Vong 0 (pre-round)
-      7C 13 99 FF
-      0D 48 18 12
-      EE 51 D7 D7
-      A0 90 97 58
+      60 18 FB FF
+      05 4F 1A 3C
+      E9 53 DB D2
+      A0 DF D3 17
   Vong 1
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      10 7D EE 16    10 7D EE 16    B2 F8 CF 17    3B 45 43 88
-      D7 52 AD C9    52 AD C9 D7    CC CE 7F 43    99 EE BD 2B
-      28 D1 0E 0E    0E 0E 28 D1    E0 F7 D7 FB    55 14 26 5E
-      E0 60 88 6A    6A E0 60 88    B8 FF 08 37    76 B9 4E F6
+      D0 AD 0F 16    D0 AD 0F 16    65 E9 B8 1A    EC 54 34 85
+      6B 84 A2 EB    84 A2 EB 6B    E3 D6 7E 8A    B6 F6 BC E2
+      1E ED B9 B5    B9 B5 1E ED    36 45 61 16    83 A6 90 B3
+      E0 9E 66 F0    F0 E0 9E 66    AD 20 C3 70    63 66 85 B1
   Vong 2
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      E2 6E 1A C4    E2 6E 1A C4    12 32 96 6F    DC 41 69 0F
-      EE 28 7A F1    28 7A F1 EE    F2 4A AA 39    A1 39 1B E0
-      FC FA F7 58    F7 58 FC FA    F9 EC F2 B4    34 C2 2D CE
-      38 56 2F 42    42 38 56 2F    66 E0 8F 1D    73 B3 9A C9
+      CE 20 18 97    CE 20 18 97    E9 79 5C 54    27 0A A3 34
+      4E 42 65 98    42 65 98 4E    22 A6 2F F0    71 D5 9E 29
+      EC 24 60 6D    60 6D EC 24    0F 89 16 33    C2 A7 C9 49
+      FB 33 97 C8    C8 FB 33 97    E0 85 3A FD    F5 D6 2F 29
   Vong 3
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      86 83 F9 76    86 83 F9 76    24 F3 A4 27    DB 7F D7 34
-      32 12 AF E1    12 AF E1 32    0C CF 65 C5    85 35 2E 57
-      18 25 D8 8B    D8 8B 18 25    43 AB 9F DD    C6 00 EB D3
-      8F 6D B8 DD    DD 8F 6D B8    FA BF 33 E6    3F 29 B0 B1
+      CC 67 0A 18    CC 67 0A 18    FE 0E 33 87    01 82 40 94
+      A3 03 0B A5    03 0B A5 A3    13 DA C2 B4    9A 20 89 26
+      25 5C DD 3B    DD 3B 25 5C    9A 2B E4 3C    1F 80 90 32
+      E6 F6 15 A5    A5 E6 F6 15    C0 4E 69 FD    05 D8 EA AA
   Vong 4
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      B9 D2 0E 18    B9 D2 0E 18    E9 FF E0 16    51 CB A7 42
-      97 96 31 5B    96 31 5B 97    66 6F DA 6F    44 B7 49 6E
-      B4 63 E9 66    E9 66 B4 63    A5 B0 D2 7B    7B C5 D3 74
-      75 A5 E7 C8    C8 75 A5 E7    24 D0 AC 09    9C FE 01 F3
+      7C 13 09 22    7C 13 09 22    F6 9C B1 DD    4E A8 F6 89
+      B8 B7 A7 F7    B7 A7 F7 B8    05 48 C6 82    27 90 55 83
+      C0 CD 60 23    60 23 C0 CD    E4 4F C6 89    3A 3A C7 86
+      6B 61 87 AC    AC 6B 61 87    10 67 EE 06    A8 49 43 FC
   Vong 5
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      D1 1F 5C 2C    D1 1F 5C 2C    32 3F 98 AF    E6 DF 3F 5C
-      1B A9 3B 9F    A9 3B 9F 1B    3F 1A A1 97    6B 96 BE 89
-      21 A6 66 92    66 92 21 A6    A3 62 57 E4    50 E4 D0 6C
-      DE BB 7C 0D    0D DE BB 7C    BD 2F 37 31    25 99 2C D0
+      2F C2 42 A7    2F C2 42 A7    88 06 10 80    5C E6 B7 73
+      CC 60 FC EC    60 FC EC CC    0E 2F 21 A5    5A A3 3E BB
+      80 80 C6 44    C6 44 80 80    13 EB F8 5E    E0 6D 7F D6
+      C2 3B 1A B0    B0 C2 3B 1A    AC 7A DC 8A    34 CC C7 6B
   Vong 6
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      8E 9E 75 4A    8E 9E 75 4A    AC A1 A5 0D    2A C7 64 3F
-      7F 90 AE A7    90 AE A7 7F    55 16 3B 7E    C5 0A 38 63
-      53 69 70 50    70 50 53 69    6E D1 5D 74    65 5C 57 F6
-      3F EE 71 70    70 3F EE 71    89 39 AC 2A    1C 1A 94 F3
+      4A 8E A9 8F    4A 8E A9 8F    27 24 C6 26    A1 42 07 14
+      BE 0A B2 EA    0A B2 EA BE    4C E8 15 6A    DC F4 16 77
+      E1 3C D2 F6    D2 F6 E1 3C    7E E3 47 18    75 6E 4D 9A
+      18 4B C6 7F    7F 18 4B C6    F8 FD 7D 9F    6D DE 45 46
   Vong 7
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      E5 C6 43 75    E5 C6 43 75    2E 40 7F 73    4C 44 BA 84
-      A6 67 07 FB    67 07 FB A6    CB 92 DB DE    48 0D 47 5F
-      4D 4A 5B 42    5B 42 4D 4A    23 FA DF 21    1D 49 66 1A
-      9C A2 22 0D    0D 9C A2 22    12 37 2C 37    A4 A2 81 43
+      32 2C C5 FA    32 2C C5 FA    07 15 15 8F    65 11 D0 78
+      86 BF 47 F5    BF 47 F5 86    33 4D 95 39    B0 D2 09 B8
+      9D 9F E3 B8    E3 B8 9D 9F    BE 44 36 EB    80 F7 8F D0
+      3C 1D 6E 5A    5A 3C 1D 6E    BE F3 06 D0    08 66 AB A4
   Vong 8
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      29 1B F4 5F    29 1B F4 5F    19 26 27 7F    F7 CC 08 A7
-      52 D7 A0 CF    D7 A0 CF 52    D3 F4 BC BA    B2 0A DE 59
-      A4 3B 33 A2    33 A2 A4 3B    B6 3F 26 6F    1A 20 80 F2
-      49 3A 0C 1A    1A 49 3A 0C    AB BD 18 90    75 F6 FE 02
+      4D 82 70 BC    4D 82 70 BC    64 5C AA 5B    8A B6 85 83
+      E7 B5 01 6C    B5 01 6C E7    E0 20 D7 B3    81 DE B5 50
+      CD 68 73 70    73 70 CD 68    C5 33 C8 2D    69 2C 6E B0
+      30 33 62 49    49 30 33 62    83 8C 57 94    5D C7 B1 06
   Vong 9
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      68 4B 30 5C    68 4B 30 5C    C3 A5 C6 ED    27 AB E7 14
-      37 67 1D CB    67 1D CB 37    9D 6C 02 4B    A2 AD A1 0B
-      A2 B7 CD 89    CD 89 A2 B7    17 E3 62 C8    F4 1F 38 0F
-      9D 42 BB 77    77 9D 42 BB    FC 68 BD 09    43 9C AF 89
+      7E 4E 97 EC    7E 4E 97 EC    2B 53 FF 6E    CF 5D DE 97
+      0C 1D D5 53    1D D5 53 0C    91 81 E7 AF    AE 40 44 EF
+      F9 71 9F E7    9F E7 F9 71    F7 9A 7C 41    14 66 26 86
+      4C C6 C8 6F    6F 4C C6 C8    DE 78 9F D9    61 8C 8D 59
   Vong 10
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      CC 62 94 FA    CC 62 94 FA    CC 62 94 FA    17 B7 60 F7
-      3A 95 32 2B    95 32 2B 3A    95 32 2B 3A    6C 0A B0 E1
-      BF C0 07 76    07 76 BF C0    07 76 BF C0    29 A4 37 8F
-      1A DE 79 A7    A7 1A DE 79    A7 1A DE 79    81 C8 1E 39
+      8A 4C 1D 88    8A 4C 1D 88    8A 4C 1D 88    51 99 E9 85
+      E4 09 1B DF    09 1B DF E4    09 1B DF E4    F0 23 44 3F
+      FA 33 F7 44    F7 44 FA 33    F7 44 FA 33    D9 96 72 7C
+      EF 64 5D CB    CB EF 64 5D    CB EF 64 5D    ED 3D A4 1D
 
 [CBC ma hoa] Khoi 1
   Ma hoa - input state
-      7B D0 0E 82
-      0D 7F 90 8E
-      09 DD 63 E1
-      CF AD 6C 5E
+      30 B9 C9 FC
+      D0 6D 69 1F
+      91 F9 52 08
+      8C 54 E8 75
   Vong 0 (pre-round)
-      5F E4 3F 91
-      78 0A 72 24
-      AB 8B 71 B5
-      7C 25 6C D9
+      14 8D F8 EF
+      A5 18 8B B5
+      33 AF 40 5C
+      3F DC E8 F2
   Vong 1
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      CF 69 75 81    CF 69 75 81    BA D7 ED AB    33 6A 61 34
-      BC 67 40 36    67 40 36 BC    CA 9D 80 F5    9F BD 42 9D
-      62 3D A3 D5    A3 D5 62 3D    AA A8 C6 B7    1F 4B 37 12
-      10 3F 50 35    35 10 3F 50    E4 0E B5 B9    2A 48 F3 78
+      FA 5D 41 DF    FA 5D 41 DF    83 C2 A3 4D    0A 7F 2F D2
+      06 AD 3D D5    AD 3D D5 06    29 8C 28 C3    7C AC EA AB
+      C3 79 09 4A    09 4A C3 79    C5 6B 98 9D    70 88 69 38
+      75 86 9B 89    89 75 86 9B    B8 7A C2 28    76 3C 84 E9
   Vong 2
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      C3 02 EF 18    C3 02 EF 18    35 5C B5 F8    FB 2F 4A 98
-      DB 7A 2C 5E    7A 2C 5E DB    3E FF 5A 76    6D 8C EB AF
-      C0 B3 9A C9    9A C9 C0 B3    49 93 DC A9    84 BD 03 D3
-      E5 52 0D BC    BC E5 52 0D    DD 32 10 5A    C8 61 05 8E
+      67 D2 15 B5    67 D2 15 B5    81 12 36 DA    4F 61 C9 BA
+      10 91 87 62    91 87 62 10    50 F6 C9 9D    03 85 78 44
+      51 C4 F9 07    F9 07 51 C4    3D 13 F3 D7    F0 3D 2C AD
+      38 EB 5F 1E    1E 38 EB 5F    FD 9D C1 AE    E8 CE D4 7A
   Vong 3
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      0F 15 D6 46    0F 15 D6 46    D0 84 8C D9    2F 08 FF CA
-      3C 64 E9 79    64 E9 79 3C    53 9E 2A DB    DA 64 61 49
-      5F 7A 7B 66    7B 66 5F 7A    B6 13 3B 33    33 B8 4F 3D
-      E8 EF 6B 19    19 E8 EF 6B    3C 7B 82 5A    F9 ED 01 0D
+      84 EF DD F4    84 EF DD F4    1A 14 8B 11    E5 98 F8 02
+      7B 97 BC 1B    97 BC 1B 7B    F8 B3 EF 23    71 49 A4 B1
+      8C 27 71 95    71 95 8C 27    84 D4 43 19    01 7F 37 17
+      9B 8B 48 DA    DA 9B 8B 48    DE 2E E6 CB    1B B8 65 9C
   Vong 4
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      15 30 16 74    15 30 16 74    BC F4 F7 01    04 C0 B0 55
-      57 43 EF 3B    43 EF 3B 57    D3 05 6B 12    F1 DD F8 13
-      C3 6C 84 27    84 27 C3 6C    27 21 4F 7F    F9 54 4E 70
-      99 55 7C D7    D7 99 55 7C    4D B1 68 5F    F5 9F C5 A5
+      D9 46 41 77    D9 46 41 77    A0 08 D1 8F    18 3C 96 DB
+      A3 3B 49 C8    3B 49 C8 A3    C4 70 22 0A    E6 A8 B1 0B
+      7C D2 9A F0    9A F0 7C D2    B4 1E C5 BC    6A 6B C4 B3
+      AF 6C 4D DE    DE AF 6C 4D    76 36 AF 72    CE 18 02 88
   Vong 5
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      F2 BA E7 FC    F2 BA E7 FC    8E 1B 10 9D    5A FB B7 6E
-      A1 C1 41 7D    C1 41 7D A1    1C 2D 76 63    48 A1 69 7D
-      99 20 2F 51    2F 51 99 20    67 68 C5 EC    94 EE 42 64
-      E6 DB A6 06    06 E6 DB A6    EF 12 7B C9    77 A4 60 28
+      AD EB 90 B9    AD EB 90 B9    C4 68 E9 E8    10 88 4E 1B
+      8E C2 C8 2B    C2 C8 2B 8E    D2 5C 6D 48    86 D0 72 56
+      02 7F 1C 6D    1C 6D 02 7F    00 7F 53 50    F3 F9 D4 D8
+      8B AD 77 C4    C4 8B AD 77    A1 8E C3 CF    39 38 D8 2E
   Vong 6
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      BE 0F A9 9F    BE 0F A9 9F    29 B8 38 2B    AF DE F9 19
-      52 32 F9 FF    32 F9 FF 52    9A D6 63 93    0A CA 60 8E
-      22 28 2C 43    2C 43 22 28    88 74 C9 F6    83 F9 C3 74
-      F5 49 D0 34    34 F5 49 D0    AF 5A AF 7B    3A 79 97 A2
+      CA C4 2F AF    CA C4 2F AF    66 20 9C 71    E0 46 5D 43
+      44 70 40 B1    70 40 B1 44    C3 F5 46 F6    53 E9 45 EB
+      0D 99 48 61    48 61 0D 99    79 70 8D 61    72 FD 87 E3
+      12 07 61 31    31 12 07 61    1F 52 C3 F5    8A 71 FB 2C
   Vong 7
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      79 1D 99 D4    79 1D 99 D4    7A 43 58 0B    18 47 9D FC
-      67 74 D0 19    74 D0 19 67    D9 8B 32 22    5A 14 AE A3
-      EC 99 2E 92    2E 92 EC 99    1F 69 82 19    21 DA 3B 22
-      80 B6 88 3A    3A 80 B6 88    A5 7E 32 92    13 EB 9F E6
+      E1 5A 4C 1A    E1 5A 4C 1A    9D 69 5B 43    FF 6D 9E B4
+      ED 1E 6E E9    1E 6E E9 ED    95 CB E6 28    16 54 7A A9
+      40 54 17 11    17 11 40 54    42 94 DB 4E    7C 27 62 75
+      7E A3 0F 71    71 7E A3 0F    D3 6D 20 89    65 F8 8D FD
   Vong 8
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      AD A0 5E B0    AD A0 5E B0    38 82 B6 2E    D6 68 99 F6
-      BE FA E4 0A    FA E4 0A BE    F1 A0 BF F5    90 5E DD 16
-      FD 57 E2 93    E2 93 FD 57    01 FE 95 D6    AD E1 33 4B
-      7D E9 DB 8E    8E 7D E9 DB    F3 76 DC 8F    2D 3D 3A 1D
+      16 3C 0B 8D    16 3C 0B 8D    B2 DD 29 59    5C 37 06 81
+      47 20 DA D3    20 DA D3 47    E7 62 C7 11    86 9C A5 F2
+      10 CC AA 9D    AA 9D 10 CC    85 10 3B AE    29 0F 9D 33
+      4D 41 5D 54    54 4D 41 5D    18 99 5C BD    C6 D2 BA 2F
   Vong 9
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      F6 45 EE 42    F6 45 EE 42    78 B9 BC 5C    9C B7 9D A5
-      60 58 C1 47    58 C1 47 60    BC CA E3 11    83 0B 40 51
-      95 F8 C3 B3    C3 B3 95 F8    C4 8A F1 52    27 76 AB 95
-      D8 27 80 A4    A4 D8 27 80    C9 16 B5 45    76 E2 A7 C5
+      4A 9A 6F 0C    4A 9A 6F 0C    A6 52 4E 56    42 5C 6F AF
+      44 DE 06 89    DE 06 89 44    1A 7C 27 EA    25 BD 84 AA
+      A5 76 5E C3    5E C3 A5 76    17 C6 73 A3    F4 3A 29 64
+      B4 B5 F4 15    15 B4 B5 F4    74 03 EC D5    CB F7 FE 55
   Vong 10
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      DE A9 5E 06    DE A9 5E 06    DE A9 5E 06    05 7C AA 0B
-      EC 2B 09 D1    2B 09 D1 EC    2B 09 D1 EC    D2 31 4A 37
-      CC 38 62 2A    62 2A CC 38    62 2A CC 38    4C F8 44 77
-      38 98 5C A6    A6 38 98 5C    A6 38 98 5C    80 EA 58 1C
+      2C 4A A8 79    2C 4A A8 79    2C 4A A8 79    F7 9F 5C 74
+      3F 7A 5F AC    7A 5F AC 3F    7A 5F AC 3F    83 67 37 E4
+      BF 80 A5 43    A5 43 BF 80    A5 43 BF 80    8B 91 37 CF
+      1F 68 BB FC    FC 1F 68 BB    FC 1F 68 BB    DA CD A8 FB
 
 [CBC ma hoa] Khoi 2
   Ma hoa - input state
-      25 12 A0 01
-      95 56 40 3D
-      25 F2 4E 7D
-      E1 E0 52 16
+      82 BF 7C 71
+      FA 0A 5A E1
+      EE F0 56 CA
+      AE B9 AD FE
   Vong 0 (pre-round)
-      01 26 91 12
-      E0 23 A2 97
-      87 A4 5C 29
-      52 68 52 91
+      A6 8B 4D 62
+      8F 7F B8 4B
+      4C A6 44 9E
+      1D 31 AD 79
   Vong 1
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      7C F7 81 C9    7C F7 81 C9    59 1E C8 F8    D0 A3 44 67
-      E1 26 3A 88    26 3A 88 E1    6F 77 F6 CB    3A 57 34 A3
-      17 49 4A A5    4A A5 17 49    56 9C E8 BA    E3 7F 19 1F
-      00 45 00 81    81 00 45 00    F1 9D 8D E8    3F DB CB 29
+      24 3D E3 AA    24 3D E3 AA    88 61 FD 6B    01 DC 71 F4
+      73 D2 6C B3    D2 6C B3 73    00 5C 22 B5    55 7C E0 DD
+      29 24 1B 0B    1B 0B 29 24    01 B0 50 35    B4 53 A1 90
+      A4 C7 95 B6    B6 A4 C7 95    D2 73 31 83    1C 35 77 42
   Vong 2
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      70 0A 1B 85    70 0A 1B 85    7C 89 80 47    B2 FA 7F 27
-      80 5B 18 0A    5B 18 0A 80    04 14 85 EC    57 67 34 35
-      11 D2 D4 C0    D4 C0 11 D2    6C 16 E3 9B    A1 38 3C E1
-      75 B9 1F A5    A5 75 B9 1F    4E 2C 5F F8    5B 7F 4A 2C
+      7C 86 A3 BF    7C 86 A3 BF    D6 D3 1E 62    18 A0 E1 02
+      FC 10 E1 C1    10 E1 C1 FC    26 63 20 85    75 10 91 5C
+      8D ED 32 60    32 60 8D ED    7C 18 C2 86    B1 36 1D FC
+      9C 96 F5 2C    2C 9C 96 F5    FE 33 85 3A    EB 60 90 EE
   Vong 3
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      37 2D D2 CC    37 2D D2 CC    60 B3 FE BF    9F 3F 8D AC
-      5B 85 18 96    85 18 96 5B    71 37 61 A5    F8 CD 2A 37
-      32 07 EB F8    EB F8 32 07    EC 95 4D F8    69 3E 39 F6
-      39 D2 D6 71    71 39 D2 D6    D5 E5 76 A4    10 73 F5 F3
+      AD E0 F8 77    AD E0 F8 77    88 1A 2D 37    77 96 5E 24
+      9D CA 81 4A    CA 81 4A 9D    FD DB FF 39    74 21 B4 AB
+      C8 05 A4 B0    A4 B0 C8 05    4C 3A 52 40    C9 91 26 4E
+      E9 D0 60 28    28 E9 D0 60    D2 C3 2A C1    17 55 A9 96
   Vong 4
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      DB 75 5D 91    DB 75 5D 91    6E 56 79 AE    D6 62 3E FA
-      41 BD E5 9A    BD E5 9A 41    81 A8 ED 38    A3 70 7E 39
-      F9 B2 12 42    12 42 F9 B2    55 51 A4 9E    8B 24 A5 91
-      CA 8F E6 0D    0D CA 8F E6    C3 B7 81 8C    7B 99 2C 76
+      F5 90 58 36    F5 90 58 36    8A 68 37 93    32 5C 70 C7
+      92 FD 8D 62    FD 8D 62 92    86 10 1C 42    A4 C8 8F 43
+      DD 81 F7 2F    F7 2F DD 81    56 48 84 D3    88 3D 85 DC
+      F0 FC D3 90    90 F0 FC D3    35 F2 B4 F4    8D DC 19 0E
   Vong 5
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      F6 AA B2 2D    F6 AA B2 2D    3A E1 9A 03    EE 01 3D F0
-      0A 51 F3 12    51 F3 12 0A    66 EE 3F 12    32 62 20 0C
-      3D 36 06 81    06 81 3D 36    E3 23 F3 D8    10 A5 74 50
-      21 EE 71 38    38 21 EE 71    26 D5 25 A9    BE 63 3E 48
+      23 4A 51 C6    23 4A 51 C6    59 DA CE BF    8D 3A 69 4C
+      49 E8 73 1A    E8 73 1A 49    E1 60 B4 E9    B5 EC AB F7
+      C4 27 97 86    97 86 C4 27    18 C9 49 A6    EB 4F CE 2E
+      5D 86 D4 AB    AB 5D 86 D4    57 91 3A 8C    CF 27 21 6D
   Vong 6
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      28 7C 27 8C    28 7C 27 8C    75 C7 66 D2    F3 A1 A7 E0
-      23 AA B7 FE    AA B7 FE 23    98 52 7E 72    08 4E 7D 6F
-      CA 06 92 53    92 53 CA 06    4B 84 40 6E    40 09 4A EC
-      AE FB B2 52    52 AE FB B2    E4 27 B0 D5    71 04 88 0C
+      5D 80 F9 29    5D 80 F9 29    44 06 74 4F    C2 60 B5 7D
+      D5 CE 62 68    CE 62 68 D5    60 9D C5 F2    F0 81 C6 EF
+      E9 84 8B 31    8B 31 E9 84    DA 05 17 F3    D1 88 1D 71
+      8A CC FD 3C    3C 8A CC FD    DA C7 12 CB    4F E4 2A 12
   Vong 7
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      0D 32 5C E1    0D 32 5C E1    43 13 A0 4C    21 17 65 BB
-      30 2F FF A8    2F FF A8 30    CC 3D FE 46    4F A2 62 C7
-      09 01 D6 CE    D6 CE 09 01    8C B4 EB 84    B2 07 52 BF
-      A3 F2 C4 FE    FE A3 F2 C4    09 3A BA 9A    BF AF 17 EE
+      25 D0 D5 FF    25 D0 D5 FF    33 5B 9C 4B    51 5F 59 BC
+      8C 0C B4 DF    0C B4 DF 8C    03 D9 5B 4E    80 46 C7 CF
+      3E C4 A4 A3    A4 A3 3E C4    3A AE CD D4    04 1D 74 EF
+      84 69 E5 C9    C9 84 69 E5    4E 6F 57 83    F8 FA FA F7
   Vong 8
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      FD F0 4D EA    FD F0 4D EA    87 1E 85 6D    69 F4 AA B5
-      84 3A AA C6    3A AA C6 84    A1 AF FA 5D    C0 51 98 BE
-      37 C5 00 08    00 08 37 C5    BF 52 6E F4    13 4D C8 69
-      08 79 F0 28    28 08 79 F0    76 B9 D4 9F    A8 F2 32 0D
+      D1 CF CB 65    D1 CF CB 65    AD 4A D7 0F    43 A0 F8 D7
+      CD 5A C6 8A    5A C6 8A CD    A0 63 E4 3E    C1 9D 86 DD
+      F2 A4 92 DF    92 DF F2 A4    0C 6F C9 8C    A0 70 6F 11
+      41 2D 2D 68    68 41 2D 2D    70 D1 64 9C    AE 9A 82 0E
   Vong 9
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      F9 BF AC D5    F9 BF AC D5    BE 94 5E A4    5A 9A 7F 5D
-      BA D1 46 AE    D1 46 AE BA    B4 E1 E5 A7    8B 20 46 E7
-      7D E3 E8 F9    E8 F9 7D E3    81 4D 78 D7    62 B1 22 10
-      C2 89 23 D7    D7 C2 89 23    9C FA 35 7B    23 0E 27 FB
+      1A E0 41 0E    1A E0 41 0E    D5 71 82 D6    31 7F A3 2F
+      78 5E 44 C1    5E 44 C1 78    EE 11 5B 1E    D1 D0 F8 5E
+      E0 51 A8 82    A8 82 E0 51    E9 8C 88 E1    0A 70 D2 26
+      E4 B8 13 AB    AB E4 B8 13    95 2E 89 1D    2A DA 9B 9D
   Vong 10
       SubBytes       ShiftRows      MixColumns     AddRoundKey    
-      BE B8 D2 4C    BE B8 D2 4C    BE B8 D2 4C    65 6D 26 41
-      3D B7 5A 94    B7 5A 94 3D    B7 5A 94 3D    4E 62 0F E6
-      AA C8 93 CA    93 CA AA C8    93 CA AA C8    BD 18 22 87
-      26 AB CC 0F    0F 26 AB CC    0F 26 AB CC    29 F4 6B 8C
+      C7 D2 0A 15    C7 D2 0A 15    C7 D2 0A 15    1C 07 FE 18
+      3E 70 41 58    70 41 58 3E    70 41 58 3E    89 79 C3 E5
+      67 51 B5 F7    B5 F7 67 51    B5 F7 67 51    9B 25 EF 1E
+      E5 57 14 5E    5E E5 57 14    5E E5 57 14    78 37 97 54
 
 [CBC giai ma] Khoi 0
   Giai ma - input state
-      17 B7 60 F7
-      6C 0A B0 E1
-      29 A4 37 8F
-      81 C8 1E 39
+      51 99 E9 85
+      F0 23 44 3F
+      D9 96 72 7C
+      ED 3D A4 1D
   Vong 10
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      CC 62 94 FA    CC 62 94 FA    CC 62 94 FA    27 AB E7 14
-      95 32 2B 3A    95 32 2B 3A    3A 95 32 2B    A2 AD A1 0B
-      07 76 BF C0    07 76 BF C0    BF C0 07 76    F4 1F 38 0F
-      A7 1A DE 79    A7 1A DE 79    1A DE 79 A7    43 9C AF 89
+      8A 4C 1D 88    8A 4C 1D 88    8A 4C 1D 88    CF 5D DE 97
+      09 1B DF E4    09 1B DF E4    E4 09 1B DF    AE 40 44 EF
+      F7 44 FA 33    F7 44 FA 33    FA 33 F7 44    14 66 26 86
+      CB EF 64 5D    CB EF 64 5D    EF 64 5D CB    61 8C 8D 59
   Vong 9
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      C3 A5 C6 ED    68 4B 30 5C    68 4B 30 5C    F7 CC 08 A7
-      9D 6C 02 4B    67 1D CB 37    37 67 1D CB    B2 0A DE 59
-      17 E3 62 C8    CD 89 A2 B7    A2 B7 CD 89    1A 20 80 F2
-      FC 68 BD 09    77 9D 42 BB    9D 42 BB 77    75 F6 FE 02
+      2B 53 FF 6E    7E 4E 97 EC    7E 4E 97 EC    8A B6 85 83
+      91 81 E7 AF    1D D5 53 0C    0C 1D D5 53    81 DE B5 50
+      F7 9A 7C 41    9F E7 F9 71    F9 71 9F E7    69 2C 6E B0
+      DE 78 9F D9    6F 4C C6 C8    4C C6 C8 6F    5D C7 B1 06
   Vong 8
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      19 26 27 7F    29 1B F4 5F    29 1B F4 5F    4C 44 BA 84
-      D3 F4 BC BA    D7 A0 CF 52    52 D7 A0 CF    48 0D 47 5F
-      B6 3F 26 6F    33 A2 A4 3B    A4 3B 33 A2    1D 49 66 1A
-      AB BD 18 90    1A 49 3A 0C    49 3A 0C 1A    A4 A2 81 43
+      64 5C AA 5B    4D 82 70 BC    4D 82 70 BC    65 11 D0 78
+      E0 20 D7 B3    B5 01 6C E7    E7 B5 01 6C    B0 D2 09 B8
+      C5 33 C8 2D    73 70 CD 68    CD 68 73 70    80 F7 8F D0
+      83 8C 57 94    49 30 33 62    30 33 62 49    08 66 AB A4
   Vong 7
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      2E 40 7F 73    E5 C6 43 75    E5 C6 43 75    2A C7 64 3F
-      CB 92 DB DE    67 07 FB A6    A6 67 07 FB    C5 0A 38 63
-      23 FA DF 21    5B 42 4D 4A    4D 4A 5B 42    65 5C 57 F6
-      12 37 2C 37    0D 9C A2 22    9C A2 22 0D    1C 1A 94 F3
+      07 15 15 8F    32 2C C5 FA    32 2C C5 FA    A1 42 07 14
+      33 4D 95 39    BF 47 F5 86    86 BF 47 F5    DC F4 16 77
+      BE 44 36 EB    E3 B8 9D 9F    9D 9F E3 B8    75 6E 4D 9A
+      BE F3 06 D0    5A 3C 1D 6E    3C 1D 6E 5A    6D DE 45 46
   Vong 6
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      AC A1 A5 0D    8E 9E 75 4A    8E 9E 75 4A    E6 DF 3F 5C
-      55 16 3B 7E    90 AE A7 7F    7F 90 AE A7    6B 96 BE 89
-      6E D1 5D 74    70 50 53 69    53 69 70 50    50 E4 D0 6C
-      89 39 AC 2A    70 3F EE 71    3F EE 71 70    25 99 2C D0
+      27 24 C6 26    4A 8E A9 8F    4A 8E A9 8F    5C E6 B7 73
+      4C E8 15 6A    0A B2 EA BE    BE 0A B2 EA    5A A3 3E BB
+      7E E3 47 18    D2 F6 E1 3C    E1 3C D2 F6    E0 6D 7F D6
+      F8 FD 7D 9F    7F 18 4B C6    18 4B C6 7F    34 CC C7 6B
   Vong 5
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      32 3F 98 AF    D1 1F 5C 2C    D1 1F 5C 2C    51 CB A7 42
-      3F 1A A1 97    A9 3B 9F 1B    1B A9 3B 9F    44 B7 49 6E
-      A3 62 57 E4    66 92 21 A6    21 A6 66 92    7B C5 D3 74
-      BD 2F 37 31    0D DE BB 7C    DE BB 7C 0D    9C FE 01 F3
+      88 06 10 80    2F C2 42 A7    2F C2 42 A7    4E A8 F6 89
+      0E 2F 21 A5    60 FC EC CC    CC 60 FC EC    27 90 55 83
+      13 EB F8 5E    C6 44 80 80    80 80 C6 44    3A 3A C7 86
+      AC 7A DC 8A    B0 C2 3B 1A    C2 3B 1A B0    A8 49 43 FC
   Vong 4
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      E9 FF E0 16    B9 D2 0E 18    B9 D2 0E 18    DB 7F D7 34
-      66 6F DA 6F    96 31 5B 97    97 96 31 5B    85 35 2E 57
-      A5 B0 D2 7B    E9 66 B4 63    B4 63 E9 66    C6 00 EB D3
-      24 D0 AC 09    C8 75 A5 E7    75 A5 E7 C8    3F 29 B0 B1
+      F6 9C B1 DD    7C 13 09 22    7C 13 09 22    01 82 40 94
+      05 48 C6 82    B7 A7 F7 B8    B8 B7 A7 F7    9A 20 89 26
+      E4 4F C6 89    60 23 C0 CD    C0 CD 60 23    1F 80 90 32
+      10 67 EE 06    AC 6B 61 87    6B 61 87 AC    05 D8 EA AA
   Vong 3
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      24 F3 A4 27    86 83 F9 76    86 83 F9 76    DC 41 69 0F
-      0C CF 65 C5    12 AF E1 32    32 12 AF E1    A1 39 1B E0
-      43 AB 9F DD    D8 8B 18 25    18 25 D8 8B    34 C2 2D CE
-      FA BF 33 E6    DD 8F 6D B8    8F 6D B8 DD    73 B3 9A C9
+      FE 0E 33 87    CC 67 0A 18    CC 67 0A 18    27 0A A3 34
+      13 DA C2 B4    03 0B A5 A3    A3 03 0B A5    71 D5 9E 29
+      9A 2B E4 3C    DD 3B 25 5C    25 5C DD 3B    C2 A7 C9 49
+      C0 4E 69 FD    A5 E6 F6 15    E6 F6 15 A5    F5 D6 2F 29
   Vong 2
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      12 32 96 6F    E2 6E 1A C4    E2 6E 1A C4    3B 45 43 88
-      F2 4A AA 39    28 7A F1 EE    EE 28 7A F1    99 EE BD 2B
-      F9 EC F2 B4    F7 58 FC FA    FC FA F7 58    55 14 26 5E
-      66 E0 8F 1D    42 38 56 2F    38 56 2F 42    76 B9 4E F6
+      E9 79 5C 54    CE 20 18 97    CE 20 18 97    EC 54 34 85
+      22 A6 2F F0    42 65 98 4E    4E 42 65 98    B6 F6 BC E2
+      0F 89 16 33    60 6D EC 24    EC 24 60 6D    83 A6 90 B3
+      E0 85 3A FD    C8 FB 33 97    FB 33 97 C8    63 66 85 B1
   Vong 1
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      B2 F8 CF 17    10 7D EE 16    10 7D EE 16    7C 13 99 FF
-      CC CE 7F 43    52 AD C9 D7    D7 52 AD C9    0D 48 18 12
-      E0 F7 D7 FB    0E 0E 28 D1    28 D1 0E 0E    EE 51 D7 D7
-      B8 FF 08 37    6A E0 60 88    E0 60 88 6A    A0 90 97 58
+      65 E9 B8 1A    D0 AD 0F 16    D0 AD 0F 16    60 18 FB FF
+      E3 D6 7E 8A    84 A2 EB 6B    6B 84 A2 EB    05 4F 1A 3C
+      36 45 61 16    B9 B5 1E ED    1E ED B9 B5    E9 53 DB D2
+      AD 20 C3 70    F0 E0 9E 66    E0 9E 66 F0    A0 DF D3 17
   Go vong 0 (AddRoundKey K0)
-      58 27 A8 EC
-      78 3D FA B8
-      4C 07 C5 83
-      13 18 97 DF
+      44 2C CA EC
+      70 3A F8 96
+      4B 05 C9 86
+      13 57 D3 90
 
 [CBC giai ma] Khoi 1
   Giai ma - input state
-      05 7C AA 0B
-      D2 31 4A 37
-      4C F8 44 77
-      80 EA 58 1C
+      F7 9F 5C 74
+      83 67 37 E4
+      8B 91 37 CF
+      DA CD A8 FB
   Vong 10
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      DE A9 5E 06    DE A9 5E 06    DE A9 5E 06    9C B7 9D A5
-      2B 09 D1 EC    2B 09 D1 EC    EC 2B 09 D1    83 0B 40 51
-      62 2A CC 38    62 2A CC 38    CC 38 62 2A    27 76 AB 95
-      A6 38 98 5C    A6 38 98 5C    38 98 5C A6    76 E2 A7 C5
+      2C 4A A8 79    2C 4A A8 79    2C 4A A8 79    42 5C 6F AF
+      7A 5F AC 3F    7A 5F AC 3F    3F 7A 5F AC    25 BD 84 AA
+      A5 43 BF 80    A5 43 BF 80    BF 80 A5 43    F4 3A 29 64
+      FC 1F 68 BB    FC 1F 68 BB    1F 68 BB FC    CB F7 FE 55
   Vong 9
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      78 B9 BC 5C    F6 45 EE 42    F6 45 EE 42    D6 68 99 F6
-      BC CA E3 11    58 C1 47 60    60 58 C1 47    90 5E DD 16
-      C4 8A F1 52    C3 B3 95 F8    95 F8 C3 B3    AD E1 33 4B
-      C9 16 B5 45    A4 D8 27 80    D8 27 80 A4    2D 3D 3A 1D
+      A6 52 4E 56    4A 9A 6F 0C    4A 9A 6F 0C    5C 37 06 81
+      1A 7C 27 EA    DE 06 89 44    44 DE 06 89    86 9C A5 F2
+      17 C6 73 A3    5E C3 A5 76    A5 76 5E C3    29 0F 9D 33
+      74 03 EC D5    15 B4 B5 F4    B4 B5 F4 15    C6 D2 BA 2F
   Vong 8
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      38 82 B6 2E    AD A0 5E B0    AD A0 5E B0    18 47 9D FC
-      F1 A0 BF F5    FA E4 0A BE    BE FA E4 0A    5A 14 AE A3
-      01 FE 95 D6    E2 93 FD 57    FD 57 E2 93    21 DA 3B 22
-      F3 76 DC 8F    8E 7D E9 DB    7D E9 DB 8E    13 EB 9F E6
+      B2 DD 29 59    16 3C 0B 8D    16 3C 0B 8D    FF 6D 9E B4
+      E7 62 C7 11    20 DA D3 47    47 20 DA D3    16 54 7A A9
+      85 10 3B AE    AA 9D 10 CC    10 CC AA 9D    7C 27 62 75
+      18 99 5C BD    54 4D 41 5D    4D 41 5D 54    65 F8 8D FD
   Vong 7
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      7A 43 58 0B    79 1D 99 D4    79 1D 99 D4    AF DE F9 19
-      D9 8B 32 22    74 D0 19 67    67 74 D0 19    0A CA 60 8E
-      1F 69 82 19    2E 92 EC 99    EC 99 2E 92    83 F9 C3 74
-      A5 7E 32 92    3A 80 B6 88    80 B6 88 3A    3A 79 97 A2
+      9D 69 5B 43    E1 5A 4C 1A    E1 5A 4C 1A    E0 46 5D 43
+      95 CB E6 28    1E 6E E9 ED    ED 1E 6E E9    53 E9 45 EB
+      42 94 DB 4E    17 11 40 54    40 54 17 11    72 FD 87 E3
+      D3 6D 20 89    71 7E A3 0F    7E A3 0F 71    8A 71 FB 2C
   Vong 6
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      29 B8 38 2B    BE 0F A9 9F    BE 0F A9 9F    5A FB B7 6E
-      9A D6 63 93    32 F9 FF 52    52 32 F9 FF    48 A1 69 7D
-      88 74 C9 F6    2C 43 22 28    22 28 2C 43    94 EE 42 64
-      AF 5A AF 7B    34 F5 49 D0    F5 49 D0 34    77 A4 60 28
+      66 20 9C 71    CA C4 2F AF    CA C4 2F AF    10 88 4E 1B
+      C3 F5 46 F6    70 40 B1 44    44 70 40 B1    86 D0 72 56
+      79 70 8D 61    48 61 0D 99    0D 99 48 61    F3 F9 D4 D8
+      1F 52 C3 F5    31 12 07 61    12 07 61 31    39 38 D8 2E
   Vong 5
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      8E 1B 10 9D    F2 BA E7 FC    F2 BA E7 FC    04 C0 B0 55
-      1C 2D 76 63    C1 41 7D A1    A1 C1 41 7D    F1 DD F8 13
-      67 68 C5 EC    2F 51 99 20    99 20 2F 51    F9 54 4E 70
-      EF 12 7B C9    06 E6 DB A6    E6 DB A6 06    F5 9F C5 A5
+      C4 68 E9 E8    AD EB 90 B9    AD EB 90 B9    18 3C 96 DB
+      D2 5C 6D 48    C2 C8 2B 8E    8E C2 C8 2B    E6 A8 B1 0B
+      00 7F 53 50    1C 6D 02 7F    02 7F 1C 6D    6A 6B C4 B3
+      A1 8E C3 CF    C4 8B AD 77    8B AD 77 C4    CE 18 02 88
   Vong 4
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      BC F4 F7 01    15 30 16 74    15 30 16 74    2F 08 FF CA
-      D3 05 6B 12    43 EF 3B 57    57 43 EF 3B    DA 64 61 49
-      27 21 4F 7F    84 27 C3 6C    C3 6C 84 27    33 B8 4F 3D
-      4D B1 68 5F    D7 99 55 7C    99 55 7C D7    F9 ED 01 0D
+      A0 08 D1 8F    D9 46 41 77    D9 46 41 77    E5 98 F8 02
+      C4 70 22 0A    3B 49 C8 A3    A3 3B 49 C8    71 49 A4 B1
+      B4 1E C5 BC    9A F0 7C D2    7C D2 9A F0    01 7F 37 17
+      76 36 AF 72    DE AF 6C 4D    AF 6C 4D DE    1B B8 65 9C
   Vong 3
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      D0 84 8C D9    0F 15 D6 46    0F 15 D6 46    FB 2F 4A 98
-      53 9E 2A DB    64 E9 79 3C    3C 64 E9 79    6D 8C EB AF
-      B6 13 3B 33    7B 66 5F 7A    5F 7A 7B 66    84 BD 03 D3
-      3C 7B 82 5A    19 E8 EF 6B    E8 EF 6B 19    C8 61 05 8E
+      1A 14 8B 11    84 EF DD F4    84 EF DD F4    4F 61 C9 BA
+      F8 B3 EF 23    97 BC 1B 7B    7B 97 BC 1B    03 85 78 44
+      84 D4 43 19    71 95 8C 27    8C 27 71 95    F0 3D 2C AD
+      DE 2E E6 CB    DA 9B 8B 48    9B 8B 48 DA    E8 CE D4 7A
   Vong 2
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      35 5C B5 F8    C3 02 EF 18    C3 02 EF 18    33 6A 61 34
-      3E FF 5A 76    7A 2C 5E DB    DB 7A 2C 5E    9F BD 42 9D
-      49 93 DC A9    9A C9 C0 B3    C0 B3 9A C9    1F 4B 37 12
-      DD 32 10 5A    BC E5 52 0D    E5 52 0D BC    2A 48 F3 78
+      81 12 36 DA    67 D2 15 B5    67 D2 15 B5    0A 7F 2F D2
+      50 F6 C9 9D    91 87 62 10    10 91 87 62    7C AC EA AB
+      3D 13 F3 D7    F9 07 51 C4    51 C4 F9 07    70 88 69 38
+      FD 9D C1 AE    1E 38 EB 5F    38 EB 5F 1E    76 3C 84 E9
   Vong 1
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      BA D7 ED AB    CF 69 75 81    CF 69 75 81    5F E4 3F 91
-      CA 9D 80 F5    67 40 36 BC    BC 67 40 36    78 0A 72 24
-      AA A8 C6 B7    A3 D5 62 3D    62 3D A3 D5    AB 8B 71 B5
-      E4 0E B5 B9    35 10 3F 50    10 3F 50 35    7C 25 6C D9
+      83 C2 A3 4D    FA 5D 41 DF    FA 5D 41 DF    14 8D F8 EF
+      29 8C 28 C3    AD 3D D5 06    06 AD 3D D5    A5 18 8B B5
+      C5 6B 98 9D    09 4A C3 79    C3 79 09 4A    33 AF 40 5C
+      B8 7A C2 28    89 75 86 9B    75 86 9B 89    3F DC E8 F2
   Go vong 0 (AddRoundKey K0)
-      7B D0 0E 82
-      0D 7F 90 8E
-      09 DD 63 E1
-      CF AD 6C 5E
+      30 B9 C9 FC
+      D0 6D 69 1F
+      91 F9 52 08
+      8C 54 E8 75
 
 [CBC giai ma] Khoi 2
   Giai ma - input state
-      65 6D 26 41
-      4E 62 0F E6
-      BD 18 22 87
-      29 F4 6B 8C
+      1C 07 FE 18
+      89 79 C3 E5
+      9B 25 EF 1E
+      78 37 97 54
   Vong 10
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      BE B8 D2 4C    BE B8 D2 4C    BE B8 D2 4C    5A 9A 7F 5D
-      B7 5A 94 3D    B7 5A 94 3D    3D B7 5A 94    8B 20 46 E7
-      93 CA AA C8    93 CA AA C8    AA C8 93 CA    62 B1 22 10
-      0F 26 AB CC    0F 26 AB CC    26 AB CC 0F    23 0E 27 FB
+      C7 D2 0A 15    C7 D2 0A 15    C7 D2 0A 15    31 7F A3 2F
+      70 41 58 3E    70 41 58 3E    3E 70 41 58    D1 D0 F8 5E
+      B5 F7 67 51    B5 F7 67 51    67 51 B5 F7    0A 70 D2 26
+      5E E5 57 14    5E E5 57 14    E5 57 14 5E    2A DA 9B 9D
   Vong 9
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      BE 94 5E A4    F9 BF AC D5    F9 BF AC D5    69 F4 AA B5
-      B4 E1 E5 A7    D1 46 AE BA    BA D1 46 AE    C0 51 98 BE
-      81 4D 78 D7    E8 F9 7D E3    7D E3 E8 F9    13 4D C8 69
-      9C FA 35 7B    D7 C2 89 23    C2 89 23 D7    A8 F2 32 0D
+      D5 71 82 D6    1A E0 41 0E    1A E0 41 0E    43 A0 F8 D7
+      EE 11 5B 1E    5E 44 C1 78    78 5E 44 C1    C1 9D 86 DD
+      E9 8C 88 E1    A8 82 E0 51    E0 51 A8 82    A0 70 6F 11
+      95 2E 89 1D    AB E4 B8 13    E4 B8 13 AB    AE 9A 82 0E
   Vong 8
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      87 1E 85 6D    FD F0 4D EA    FD F0 4D EA    21 17 65 BB
-      A1 AF FA 5D    3A AA C6 84    84 3A AA C6    4F A2 62 C7
-      BF 52 6E F4    00 08 37 C5    37 C5 00 08    B2 07 52 BF
-      76 B9 D4 9F    28 08 79 F0    08 79 F0 28    BF AF 17 EE
+      AD 4A D7 0F    D1 CF CB 65    D1 CF CB 65    51 5F 59 BC
+      A0 63 E4 3E    5A C6 8A CD    CD 5A C6 8A    80 46 C7 CF
+      0C 6F C9 8C    92 DF F2 A4    F2 A4 92 DF    04 1D 74 EF
+      70 D1 64 9C    68 41 2D 2D    41 2D 2D 68    F8 FA FA F7
   Vong 7
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      43 13 A0 4C    0D 32 5C E1    0D 32 5C E1    F3 A1 A7 E0
-      CC 3D FE 46    2F FF A8 30    30 2F FF A8    08 4E 7D 6F
-      8C B4 EB 84    D6 CE 09 01    09 01 D6 CE    40 09 4A EC
-      09 3A BA 9A    FE A3 F2 C4    A3 F2 C4 FE    71 04 88 0C
+      33 5B 9C 4B    25 D0 D5 FF    25 D0 D5 FF    C2 60 B5 7D
+      03 D9 5B 4E    0C B4 DF 8C    8C 0C B4 DF    F0 81 C6 EF
+      3A AE CD D4    A4 A3 3E C4    3E C4 A4 A3    D1 88 1D 71
+      4E 6F 57 83    C9 84 69 E5    84 69 E5 C9    4F E4 2A 12
   Vong 6
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      75 C7 66 D2    28 7C 27 8C    28 7C 27 8C    EE 01 3D F0
-      98 52 7E 72    AA B7 FE 23    23 AA B7 FE    32 62 20 0C
-      4B 84 40 6E    92 53 CA 06    CA 06 92 53    10 A5 74 50
-      E4 27 B0 D5    52 AE FB B2    AE FB B2 52    BE 63 3E 48
+      44 06 74 4F    5D 80 F9 29    5D 80 F9 29    8D 3A 69 4C
+      60 9D C5 F2    CE 62 68 D5    D5 CE 62 68    B5 EC AB F7
+      DA 05 17 F3    8B 31 E9 84    E9 84 8B 31    EB 4F CE 2E
+      DA C7 12 CB    3C 8A CC FD    8A CC FD 3C    CF 27 21 6D
   Vong 5
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      3A E1 9A 03    F6 AA B2 2D    F6 AA B2 2D    D6 62 3E FA
-      66 EE 3F 12    51 F3 12 0A    0A 51 F3 12    A3 70 7E 39
-      E3 23 F3 D8    06 81 3D 36    3D 36 06 81    8B 24 A5 91
-      26 D5 25 A9    38 21 EE 71    21 EE 71 38    7B 99 2C 76
+      59 DA CE BF    23 4A 51 C6    23 4A 51 C6    32 5C 70 C7
+      E1 60 B4 E9    E8 73 1A 49    49 E8 73 1A    A4 C8 8F 43
+      18 C9 49 A6    97 86 C4 27    C4 27 97 86    88 3D 85 DC
+      57 91 3A 8C    AB 5D 86 D4    5D 86 D4 AB    8D DC 19 0E
   Vong 4
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      6E 56 79 AE    DB 75 5D 91    DB 75 5D 91    9F 3F 8D AC
-      81 A8 ED 38    BD E5 9A 41    41 BD E5 9A    F8 CD 2A 37
-      55 51 A4 9E    12 42 F9 B2    F9 B2 12 42    69 3E 39 F6
-      C3 B7 81 8C    0D CA 8F E6    CA 8F E6 0D    10 73 F5 F3
+      8A 68 37 93    F5 90 58 36    F5 90 58 36    77 96 5E 24
+      86 10 1C 42    FD 8D 62 92    92 FD 8D 62    74 21 B4 AB
+      56 48 84 D3    F7 2F DD 81    DD 81 F7 2F    C9 91 26 4E
+      35 F2 B4 F4    90 F0 FC D3    F0 FC D3 90    17 55 A9 96
   Vong 3
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      60 B3 FE BF    37 2D D2 CC    37 2D D2 CC    B2 FA 7F 27
-      71 37 61 A5    85 18 96 5B    5B 85 18 96    57 67 34 35
-      EC 95 4D F8    EB F8 32 07    32 07 EB F8    A1 38 3C E1
-      D5 E5 76 A4    71 39 D2 D6    39 D2 D6 71    5B 7F 4A 2C
+      88 1A 2D 37    AD E0 F8 77    AD E0 F8 77    18 A0 E1 02
+      FD DB FF 39    CA 81 4A 9D    9D CA 81 4A    75 10 91 5C
+      4C 3A 52 40    A4 B0 C8 05    C8 05 A4 B0    B1 36 1D FC
+      D2 C3 2A C1    28 E9 D0 60    E9 D0 60 28    EB 60 90 EE
   Vong 2
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      7C 89 80 47    70 0A 1B 85    70 0A 1B 85    D0 A3 44 67
-      04 14 85 EC    5B 18 0A 80    80 5B 18 0A    3A 57 34 A3
-      6C 16 E3 9B    D4 C0 11 D2    11 D2 D4 C0    E3 7F 19 1F
-      4E 2C 5F F8    A5 75 B9 1F    75 B9 1F A5    3F DB CB 29
+      D6 D3 1E 62    7C 86 A3 BF    7C 86 A3 BF    01 DC 71 F4
+      26 63 20 85    10 E1 C1 FC    FC 10 E1 C1    55 7C E0 DD
+      7C 18 C2 86    32 60 8D ED    8D ED 32 60    B4 53 A1 90
+      FE 33 85 3A    2C 9C 96 F5    9C 96 F5 2C    1C 35 77 42
   Vong 1
       AddRoundKey    InvMixColumns  InvShiftRows   InvSubBytes    
-      59 1E C8 F8    7C F7 81 C9    7C F7 81 C9    01 26 91 12
-      6F 77 F6 CB    26 3A 88 E1    E1 26 3A 88    E0 23 A2 97
-      56 9C E8 BA    4A A5 17 49    17 49 4A A5    87 A4 5C 29
-      F1 9D 8D E8    81 00 45 00    00 45 00 81    52 68 52 91
+      88 61 FD 6B    24 3D E3 AA    24 3D E3 AA    A6 8B 4D 62
+      00 5C 22 B5    D2 6C B3 73    73 D2 6C B3    8F 7F B8 4B
+      01 B0 50 35    1B 0B 29 24    29 24 1B 0B    4C A6 44 9E
+      D2 73 31 83    B6 A4 C7 95    A4 C7 95 B6    1D 31 AD 79
   Go vong 0 (AddRoundKey K0)
-      25 12 A0 01
-      95 56 40 3D
-      25 F2 4E 7D
-      E1 E0 52 16
+      82 BF 7C 71
+      FA 0A 5A E1
+      EE F0 56 CA
+      AE B9 AD FE
 
-Loi: byte dem khong hop le (104)
 CTR
 [CTR ma hoa] Khoi 0
   Ma hoa - input state
