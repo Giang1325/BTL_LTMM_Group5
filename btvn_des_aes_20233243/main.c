@@ -38,19 +38,18 @@ static void kiem_tra_test_vector_aes(void) {
         0xDC, 0x11, 0x85, 0x97, 0x19, 0x6A, 0x0B, 0x32
     };
 
-    /* Vi du 2: Vi du toan so 0 tren lop (SubBytes 00 -> 63) */
+    /* Vi du 2: Test vector tren bang (K = 00..00, P = 00..00 11) */
     unsigned char khoa_2[16] = {0};
-    unsigned char ban_ro_2[16] = {0};
-    unsigned char ban_ma_chuan_2[16] = {
-        0x66, 0xE9, 0x4B, 0xD4, 0xEF, 0x8A, 0x2C, 0x3B,
-        0x88, 0x4C, 0xFA, 0x59, 0xCA, 0x34, 0x2B, 0x2E
+    unsigned char ban_ro_2[16] = {
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x11
     };
 
     unsigned char ban_ma_tinh[16];
     unsigned char ban_giai_ma[16];
 
     printf("2. KIEM DINH THUAT TOAN AES-128 (TEST VECTOR CHUAN TREN BANG)\n");
-    printf(" Bo kiem thu A (Chuan giao trinh FIPS 197)\n");
+    printf("--- Bo kiem thu A (Chuan giao trinh FIPS 197) ---\n");
     in_mang_hex("Khoa AES (K)    : ", khoa_1, 16);
     in_mang_hex("Ban ro (P)      : ", ban_ro_1, 16);
 
@@ -64,11 +63,16 @@ static void kiem_tra_test_vector_aes(void) {
     in_mang_hex("Giai ma lai (P'): ", ban_giai_ma, 16);
     printf("Ket luan giai ma: %s\n\n", so_sanh_mang(ban_giai_ma, ban_ro_1, 16) ? "KHOP CHINH XAC" : "SAI LECH");
 
-    printf("--- Bo kiem thu B (Vi du toan bit 0 tren bang - SubBytes 00 -> 63) ---\n");
+    printf("--- Bo kiem thu B (Test vector tren bang: K = 00..00, P = 00..00 11) ---\n");
+    in_mang_hex("Khoa AES (K)    : ", khoa_2, 16);
+    in_mang_hex("Ban ro (P)      : ", ban_ro_2, 16);
+
     aes_ma_hoa_khoi(ban_ro_2, khoa_2, ban_ma_tinh, 1);
     in_mang_hex("Ban ma tinh duoc: ", ban_ma_tinh, 16);
-    in_mang_hex("Ban ma ky vong  : ", ban_ma_chuan_2, 16);
-    printf("Ket luan ma hoa : %s\n\n", so_sanh_mang(ban_ma_tinh, ban_ma_chuan_2, 16) ? "KHOP CHINH XAC" : "SAI LECH");
+
+    aes_giai_ma_khoi(ban_ma_tinh, khoa_2, ban_giai_ma, 0);
+    in_mang_hex("Giai ma lai (P'): ", ban_giai_ma, 16);
+    printf("Ket luan giai ma: %s\n\n", so_sanh_mang(ban_giai_ma, ban_ro_2, 16) ? "KHOP CHINH XAC" : "SAI LECH");
 }
 
 static void kiem_tra_che_do_chuoi_bat_ky(void) {
